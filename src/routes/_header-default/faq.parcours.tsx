@@ -50,7 +50,6 @@ function RouteComponent() {
   return (
     <>
       <h1>Nous écrire</h1>
-      <strong>Vous êtes :</strong>
       <ParcoursQuestions
         initialQuestionType={questionType}
         initialUserType={userType}
