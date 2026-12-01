@@ -22,7 +22,12 @@
         "useNamedCaptureGroup": "off",
         "useReduceTypeParameter": "off",
         "useThisInClassMethods": "off",
-        "useUnicodeRegex": "off"
+        "useUnicodeRegex": "off",
+        // Ultracite 8.3 switched to "separatedType" and enabled one class per file
+        "useImportType": { "level": "error", "options": { "style": "auto" } },
+        "noExcessiveClassesPerFile": "off",
+        // Biome 2.6.9 reports more CSS selectors; reordering rules can change rendering
+        "noDescendingSpecificity": "off"
       },
       "suspicious": {
         "noExplicitAny": "off",
@@ -33,7 +38,9 @@
         "noUnnecessaryConditions": "off",
         "noEqualsToNull": "off",
         "noDuplicateSelectors": "off",
-        "useBaseline": "off"
+        "useBaseline": "off",
+        // enabled by Ultracite 8.3
+        "noImportCycles": "off"
       },
       "performance": {
         "useTopLevelRegex": "off",
@@ -55,6 +62,10 @@
         "useIframeSandbox": "off"
       }
     }
+  },
+  "markdown": {
+    // enabled by Ultracite 8.3
+    "formatter": { "enabled": false }
   },
   "yaml": {
     "formatter": { "enabled": false }
