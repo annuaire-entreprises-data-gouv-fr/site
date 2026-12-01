@@ -162,12 +162,11 @@ export const TabsReminder = ({ uniteLegale, user }: ITabsReminderProps) => {
           À découvrir aussi pour cette structure&nbsp;:
         </h2>
         <ul className={styles.cards}>
-          {tabs.map(({ ficheType, label, noFollow, params, to }) => (
+          {tabs.map(({ ficheType, label, params, to }) => (
             <li key={ficheType}>
               <Link
                 className={`${styles.card} no-style-link`}
                 params={params}
-                rel={noFollow ? "nofollow" : undefined}
                 to={to}
               >
                 <h3>{label}</h3>
