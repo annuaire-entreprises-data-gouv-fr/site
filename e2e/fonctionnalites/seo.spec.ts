@@ -58,8 +58,8 @@ test.describe("SEO Index or noindex", () => {
       page.locator('meta[name="robots"][content*="noindex"]')
     ).toHaveCount(1);
     await expect(
-      page.locator('meta[name="robots"][content*="follow"]')
-    ).toHaveCount(1);
+      page.locator('meta[name="robots"][content*="nofollow"]')
+    ).toHaveCount(0);
   });
 
   test("cannot index auto entreprise page", async ({ page }) => {
@@ -68,8 +68,8 @@ test.describe("SEO Index or noindex", () => {
       page.locator('meta[name="robots"][content*="noindex"]')
     ).toHaveCount(1);
     await expect(
-      page.locator('meta[name="robots"][content*="follow"]')
-    ).toHaveCount(1);
+      page.locator('meta[name="robots"][content*="nofollow"]')
+    ).toHaveCount(0);
   });
 
   test("can index protected siren entreprise page", async ({ page }) => {
