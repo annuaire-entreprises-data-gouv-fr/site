@@ -15,6 +15,7 @@ Disallow: /`;
           robots = `User-agent: *
 
 Disallow: /api/*
+Disallow: /_serverFn/*
 Disallow: /admin/*
 
 Disallow: /rechercher?
