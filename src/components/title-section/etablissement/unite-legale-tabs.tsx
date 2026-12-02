@@ -27,9 +27,9 @@ export const TabsForEtablissement: React.FC<{
     <ul className={styles.titleTabsEtablissement}>
       {tabs
         .filter(({ shouldDisplay }) => shouldDisplay)
-        .map(({ to, params, label, noFollow }) => (
+        .map(({ to, params, label }) => (
           <li key={label}>
-            <Link params={params} rel={noFollow ? "nofollow" : ""} to={to}>
+            <Link params={params} to={to}>
               <h2>{label}</h2>
             </Link>
           </li>

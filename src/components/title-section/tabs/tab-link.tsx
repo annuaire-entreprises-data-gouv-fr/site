@@ -7,13 +7,11 @@ interface IProps extends ComponentProps<typeof Link> {
   active: boolean;
   className?: string;
   label: string;
-  noFollow?: boolean;
   width?: string;
 }
 export default function TabLink({
   active,
   label,
-  noFollow,
   width,
   className,
   ...props
@@ -21,7 +19,6 @@ export default function TabLink({
   return (
     <Link
       className={clsx(active && styles.activeLink, "no-style-link", className)}
-      rel={noFollow ? "nofollow" : ""}
       resetScroll={false}
       style={{ width }}
       {...props}

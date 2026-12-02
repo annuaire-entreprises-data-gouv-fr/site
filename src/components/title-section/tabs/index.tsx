@@ -44,7 +44,6 @@ export interface ITab {
   className?: string;
   ficheType: FICHE;
   label: string;
-  noFollow: boolean;
   params: ComponentProps<typeof Link>["params"];
   shouldDisplay: boolean;
   to: ComponentProps<typeof Link>["to"];
@@ -73,7 +72,6 @@ export const getUniteLegaleTabs = (
         slug: uniteLegale.chemin,
       },
       to: "/entreprise/$slug",
-      noFollow: false,
       shouldDisplay: true,
       width: "80px",
     },
@@ -81,7 +79,6 @@ export const getUniteLegaleTabs = (
       ficheType: FICHE.DIRIGEANTS,
       params: { slug: uniteLegale.siren },
       to: "/entreprise/$slug/dirigeants",
-      noFollow: false,
       shouldDisplay: true,
       ...(isCollectiviteTerritoriale(uniteLegale)
         ? { label: "Élus & organigramme", width: "120px" }
@@ -97,7 +94,6 @@ export const getUniteLegaleTabs = (
       label: "Documents",
       params: { slug: uniteLegale.siren },
       to: "/entreprise/$slug/documents",
-      noFollow: false,
       shouldDisplay: true,
       width: "95px",
     },
@@ -106,7 +102,6 @@ export const getUniteLegaleTabs = (
       label: "Données financières",
       params: { slug: uniteLegale.siren },
       to: "/entreprise/$slug/donnees-financieres",
-      noFollow: false,
       shouldDisplay: shouldDisplayFinances,
       width: "100px",
     },
@@ -117,7 +112,6 @@ export const getUniteLegaleTabs = (
       label: `Annonces${
         uniteLegale.dateMiseAJourInpi ? " et observations" : ""
       }`,
-      noFollow: false,
       shouldDisplay: true,
       width: uniteLegale.dateMiseAJourInpi ? "130px" : "90px",
     },
@@ -126,7 +120,6 @@ export const getUniteLegaleTabs = (
       params: { slug: uniteLegale.siren },
       to: "/entreprise/$slug/effectifs",
       label: "Effectifs",
-      noFollow: false,
       shouldDisplay: hasRights({ user }, ApplicationRights.effectifs),
       width: "90px",
     },
@@ -137,7 +130,6 @@ export const getUniteLegaleTabs = (
       label: `${
         checkHasQuality(uniteLegale) ? "Qualités, l" : "L"
       }abels et certificats`,
-      noFollow: false,
       shouldDisplay:
         checkHasLabelsAndCertificates(uniteLegale) ||
         hasRights({ user }, ApplicationRights.protectedCertificats),
@@ -148,7 +140,6 @@ export const getUniteLegaleTabs = (
       params: { slug: uniteLegale.siren },
       to: "/entreprise/$slug/etablissements-scolaires",
       label: "Établissements scolaires",
-      noFollow: false,
       shouldDisplay: uniteLegale.complements.estUai,
     },
     {
@@ -156,7 +147,6 @@ export const getUniteLegaleTabs = (
       params: { slug: uniteLegale.siren },
       to: "/entreprise/$slug/divers",
       label: "Conventions collectives",
-      noFollow: false,
       shouldDisplay: (uniteLegale.listeIdcc || []).length > 0,
       width: "130px",
     },
@@ -165,7 +155,6 @@ export const getUniteLegaleTabs = (
       params: { slug: uniteLegale.siren },
       to: "/collectivite/$slug/identite",
       label: "Collectivité",
-      noFollow: false,
       shouldDisplay:
         !options.hideCollectiviteTab &&
         isCollectiviteTerritoriale(uniteLegale) &&
@@ -200,21 +189,12 @@ export const Tabs: React.FC<{
         {tabs
           .filter(({ shouldDisplay }) => shouldDisplay)
           .map(
-            ({
-              to,
-              params,
-              ficheType,
-              label,
-              noFollow,
-              width = "auto",
-              className,
-            }) => (
+            ({ to, params, ficheType, label, width = "auto", className }) => (
               <TabLink
                 active={currentFicheType === ficheType}
                 className={className}
                 key={label}
                 label={label}
-                noFollow={noFollow}
                 params={params}
                 search={(search) => ({ from: search.from })}
                 to={to}

@@ -33,7 +33,6 @@ export const getFondationTabs = (
   const tabs: Omit<ITab, "ficheType">[] = fondationTabs.map((tab) => ({
     ...tab,
     params: { slug: fondationRNF },
-    noFollow: false,
     shouldDisplay: true,
   }));
 
@@ -65,7 +64,7 @@ export function TabsFondation({
       <div className={styles.titleTabs}>
         {tabs
           .filter(({ shouldDisplay }) => shouldDisplay)
-          .map(({ to, params: tabParams, label, noFollow, width = "auto" }) => (
+          .map(({ to, params: tabParams, label, width = "auto" }) => (
             <TabLink
               active={
                 pathname.replace(/\/$/, "") ===
@@ -76,7 +75,6 @@ export function TabsFondation({
               }
               key={label}
               label={label}
-              noFollow={noFollow}
               params={tabParams}
               search={(search) => ({ from: search.from })}
               to={to}

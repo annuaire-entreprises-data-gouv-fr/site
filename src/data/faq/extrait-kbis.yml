@@ -14,7 +14,7 @@
 administrations:
   - inpi
   - infogreffe
-group: defaults
+group: default
 title: Comment télécharger un extrait Kbis ?
 seo:
   description: Quelles sont les différentes solutions pour se procurer un extrait Kbis ?
