@@ -37,6 +37,10 @@ export const Route = createFileRoute("/api/auth/agent-connect/callback")({
 
           await setAgentSession(agentInfo, session);
 
+          console.log(
+            `[AgentConnectCallback] An agent connected with email domain: <${agentInfo.email?.split("@")[1] ?? "unknown"}>`
+          );
+
           const pathFrom = decodeURIComponent(getPathFrom(session) || "");
 
           let path = "/";
@@ -46,7 +50,7 @@ export const Route = createFileRoute("/api/auth/agent-connect/callback")({
           }
 
           setCookie("user-was-logged-in", "true", {
-            maxAge: 60 * 60 * 24 * 30,
+            maxAge: 60 * 60 * 24 * 30, // 30 days
             path: "/",
             sameSite: "strict",
           });
