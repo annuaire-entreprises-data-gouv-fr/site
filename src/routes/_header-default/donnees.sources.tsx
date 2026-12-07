@@ -110,7 +110,7 @@ function RouteComponent() {
                     body={[
                       [
                         "Données",
-                        <ul>
+                        <ul className="no-style">
                           {(data || []).map(({ label: dataLabel }) => (
                             <li key={dataLabel}>
                               <Tag>{dataLabel}</Tag>

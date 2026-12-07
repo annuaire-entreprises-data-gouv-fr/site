@@ -1,5 +1,8 @@
 import type React from "react";
 import { Section } from "#/components/section";
+import { Icon } from "#/components-ui/icon/wrapper";
+import InformationTooltip from "#/components-ui/information-tooltip";
+import constants from "#/models/constants";
 import type { IMonitoringWithMetaData, IRatio } from "#/models/monitoring";
 import styles from "./styles.module.css";
 
@@ -66,7 +69,7 @@ const Metric = ({ series }: { series: IRatio[] }) => (
         ))}
       </div>
     </div>
-    <details>
+    <details className="fr-mt-1w fr-mb-2w">
       <summary>Consulter l’historique de disponibilité dans un tableau</summary>
       <div className="fr-table">
         <table>
@@ -118,11 +121,21 @@ const ApiMonitoring: React.FC<IMonitoringWithMetaData> = ({
           </p>
         )}
         <div className={styles["metrics-title"]}>
-          <h5>Historique de disponibilité</h5>
-          <p>
-            Ces données sont obtenues via un robot qui interroge la source de
-            données toutes les minutes.
-          </p>
+          <InformationTooltip
+            ariaRelation="describedby"
+            horizontalOrientation="center"
+            label="Ces données sont obtenues via un robot qui interroge la source de données toutes les minutes"
+            tabIndex={0}
+          >
+            <h5>
+              Historique de disponibilité{" "}
+              <Icon
+                color={constants.colors.frBlue}
+                size={16}
+                slug="information"
+              />
+            </h5>
+          </InformationTooltip>
           <Metric series={series} />
           <h5>Statistiques moyennes</h5>
           <dl className={styles["mean-stats"]}>
