@@ -145,9 +145,9 @@ export const NpsStats: React.FC<{
         <AccessibleTable
           body={monthlyNps.map((item) => [
             item.label,
-            totalAvg,
-            item.values.all?.[statsType],
-            item.values["Agent public"]?.[statsType],
+            totalAvg.toFixed(1),
+            item.values.all?.[statsType]?.toFixed(1),
+            item.values["Agent public"]?.[statsType]?.toFixed(1),
           ])}
           caption={npsPrefixLabel}
           head={[
@@ -202,7 +202,9 @@ export const NpsStats: React.FC<{
         <AccessibleTable
           body={monthlyNps.map((item, index) => [
             item.label,
-            ...userTypesData.datasets.map((dataset) => dataset.data[index]?.y),
+            ...userTypesData.datasets.map((dataset) =>
+              dataset.data[index]?.y.toFixed(2)
+            ),
           ])}
           caption="Répartition des répondants (%)"
           head={["Mois", ...userTypes.map((type) => type.label)]}
