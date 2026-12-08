@@ -6,9 +6,15 @@ export default function EtatCivilInfos({
 }: {
   dirigeant: IEtatCivil;
 }) {
-  const nomComplet = `${dirigeant.prenoms || ""}${
-    dirigeant.prenoms && dirigeant.nom ? " " : ""
-  }${(dirigeant.nom || "").toUpperCase()}`;
+  const nomComplet = [
+    dirigeant.prenoms,
+    dirigeant.nomUsage?.toUpperCase() || dirigeant.nom?.toUpperCase(),
+    dirigeant.nomUsage && dirigeant.nom
+      ? `(${dirigeant.nom.toUpperCase()})`
+      : null,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <span>

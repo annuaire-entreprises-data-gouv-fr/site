@@ -174,7 +174,9 @@ const isDirigeantProtected = (
 
   return protectedSiren.dirigeants.some(
     (protectedDirigeant) =>
-      normalizeName(protectedDirigeant.nom) === normalizeName(dirigeant.nom) &&
+      (normalizeName(protectedDirigeant.nom) === normalizeName(dirigeant.nom) ||
+        normalizeName(protectedDirigeant.nom) ===
+          normalizeName(dirigeant.nomUsage)) &&
       normalizePrenoms(protectedDirigeant.prenoms) ===
         normalizePrenoms(dirigeant.prenoms) &&
       protectedDirigeant.dateDeNaissance === dirigeant.dateNaissancePartial
@@ -190,6 +192,7 @@ const anonymiseDirigeant = <T extends IEtatCivil>(dirigeant: T): T => ({
   nationalite: undefined,
   isProtected: true,
   nom: nonDiffusibleDataFormatter("identité protégée"),
+  nomUsage: "",
   prenom: "",
   prenoms: "",
   role: dirigeant.role,

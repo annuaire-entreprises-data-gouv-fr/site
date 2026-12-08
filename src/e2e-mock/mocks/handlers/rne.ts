@@ -4,6 +4,7 @@ import type { IRNEProxyResponse } from "#/clients/api-proxy/rne/types";
 const dirigeants: IRNEProxyResponse["dirigeants"] = [
   {
     nom: "Le Moine",
+    nomUsage: "",
     prenom: "Élodie, Anne",
     dateNaissancePartial: "1978-04",
     role: "Présidente",
@@ -12,6 +13,7 @@ const dirigeants: IRNEProxyResponse["dirigeants"] = [
   },
   {
     nom: "Le Moine",
+    nomUsage: "",
     prenom: "Élodie",
     dateNaissancePartial: "1983-09",
     role: "Directrice",

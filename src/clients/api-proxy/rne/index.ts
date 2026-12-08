@@ -96,6 +96,7 @@ const mapToDomainObject = ({
       return {
         sexe: null,
         nom: formatLastName(etatCivil.nom),
+        nomUsage: formatLastName(etatCivil.nomUsage),
         dateNaissance: "",
         dateNaissancePartial: etatCivil.dateNaissancePartial,
         prenom,
