@@ -39,8 +39,8 @@ export const EtablissementDescription: React.FC<IProps> = ({
     : null;
 
   const ageFermeture =
-    etablissement.dateDebutActivite && !estActif(etablissement)
-      ? formatAge(etablissement.dateDebutActivite)
+    etablissement.dateFermeture && !estActif(etablissement)
+      ? formatAge(etablissement.dateFermeture)
       : null;
 
   return (
@@ -83,12 +83,10 @@ export const EtablissementDescription: React.FC<IProps> = ({
                 {ageCreation && <>, il y a {ageCreation}</>}.{" "}
               </>
             )}
-            {etablissement.dateDebutActivite && !estActif(etablissement) && (
+            {etablissement.dateFermeture && !estActif(etablissement) && (
               <>
-                Il a été fermée le{" "}
-                <strong>
-                  {formatDateLong(etablissement.dateDebutActivite)}
-                </strong>
+                Il a été fermé le{" "}
+                <strong>{formatDateLong(etablissement.dateFermeture)}</strong>
                 {ageFermeture && <>, il y a {ageFermeture}</>}.{" "}
               </>
             )}
