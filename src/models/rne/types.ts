@@ -27,6 +27,7 @@ export interface IEtatCivil {
   lieuNaissance?: string;
   nationalite?: string;
   nom: string;
+  nomUsage?: string;
   prenom: string;
   prenoms: string;
   role: string | null;

@@ -86,6 +86,7 @@ export interface IAPIEntrepriseExtraitKbisData {
   date_immatriculation: NullableString;
   date_radiation: NullableString;
   etablissement_principal: IAPIEntrepriseExtraitKbisEtablissementPrincipal;
+  euid: NullableString;
   greffe: IAPIEntrepriseExtraitKbisGreffe;
   mandataires_sociaux: IAPIEntrepriseExtraitKbisMandataireSocial[];
   nom_commercial: NullableString;
