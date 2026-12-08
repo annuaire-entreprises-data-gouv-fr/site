@@ -6,6 +6,33 @@ import viteReact from "@vitejs/plugin-react";
 import { nitro } from "nitro/vite";
 import { defineConfig } from "vite";
 
+/**
+ * Server function ids are the bare function name, so that they stay readable
+ * and stable across deploys. TanStack Start silently suffixes a duplicate name
+ * with `_1`, and which function gets the suffix depends on the build order: a
+ * client from a previous deploy could then call the wrong server function.
+ * Fail the build instead.
+ */
+const serverFnFilenames = new Map<string, string>();
+
+const generateServerFnId = ({
+  filename,
+  functionName,
+}: {
+  filename: string;
+  functionName: string;
+}) => {
+  const id = functionName.replace("_createServerFn_handler", "");
+  const knownFilename = serverFnFilenames.get(id);
+  if (knownFilename && knownFilename !== filename) {
+    throw new Error(
+      `Duplicate server function name "${id}" in ${knownFilename} and ${filename}. Server function names must be unique.`
+    );
+  }
+  serverFnFilenames.set(id, filename);
+  return id;
+};
+
 const config = defineConfig({
   css: {
     lightningcss: {
@@ -17,8 +44,7 @@ const config = defineConfig({
     devtools(),
     tanstackStart({
       serverFns: {
-        generateFunctionId: ({ functionName }) =>
-          functionName.replace("_createServerFn_handler", ""),
+        generateFunctionId: generateServerFnId,
       },
     }),
     viteReact(),
