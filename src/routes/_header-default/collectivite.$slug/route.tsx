@@ -45,7 +45,7 @@ import {
 import { getCodeInseeToUse } from "#/utils/helpers/collectivites";
 import { HeaderDefaultError } from "../-error";
 
-const loadEntreprisePage = createServerFn({ method: "POST" })
+const loadCollectivitePage = createServerFn({ method: "POST" })
   .validator(
     z.object({
       slug: z.string(),
@@ -100,7 +100,7 @@ export const Route = createFileRoute("/_header-default/collectivite/$slug")({
     }
   },
   loader: async ({ params }) => {
-    const result = await loadEntreprisePage({
+    const result = await loadCollectivitePage({
       data: {
         slug: params.slug,
       },
