@@ -2,6 +2,7 @@ import type { PropsWithChildren } from "react";
 import { Link } from "#/components/link";
 import ButtonLink from "#/components-ui/button";
 import constants from "#/models/constants";
+import { isUnexpectedServerFnResponseError } from "#/server-functions/unexpected-response-middleware";
 import { formatIntFr } from "#/utils/helpers";
 import { INSEE } from "../administrations";
 
@@ -45,6 +46,20 @@ const ClientErrorExplanations = ({ error }: { error?: unknown }) => (
           Si la situation perdure, merci de{" "}
           <Link to={constants.links.parcours.contact}>nous contacter</Link> pour
           que nous puissions trouver la panne 🕵️‍♀️.
+        </p>
+      </>
+    ) : isUnexpectedServerFnResponseError(error) ? (
+      <>
+        <h1>Erreur lors du chargement de la page</h1>
+        <p>
+          Le chargement de la page a été interrompu avant d’arriver jusqu’à
+          votre navigateur. Recharger la page suffit généralement à résoudre le
+          problème.
+        </p>
+        <p>
+          <ButtonLink onClick={() => window.location.reload()} type="button">
+            Recharger la page
+          </ButtonLink>
         </p>
       </>
     ) : (
