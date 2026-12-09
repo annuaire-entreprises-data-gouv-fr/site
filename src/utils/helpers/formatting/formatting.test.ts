@@ -2,6 +2,8 @@ import {
   escapeString,
   formatAdresse,
   formatCurrency,
+  formatDate,
+  formatDateLong,
   formatFirstNames,
   formatLastName,
   removeSpecialChars,
@@ -138,5 +140,29 @@ describe("Check formatFirstNames", () => {
     });
     expect(formatLastName("Monnier")).toStrictEqual("MONNIER");
     expect(formatLastName("")).toStrictEqual("");
+  });
+});
+
+describe("Check formatDate", () => {
+  // Browsers east of UTC parsed date-times without a time zone on the
+  // previous day: run in such a time zone whatever the machine's
+  const initialTimeZone = process.env.TZ;
+  beforeAll(() => {
+    process.env.TZ = "Asia/Tokyo";
+  });
+  afterAll(() => {
+    process.env.TZ = initialTimeZone;
+  });
+
+  test("Date-time without a time zone keeps its date in any time zone", () => {
+    expect(formatDate("2025-12-06T00:30:00")).toBe("06/12/2025");
+    expect(formatDate("2025-12-06T23:59:59.123")).toBe("06/12/2025");
+    expect(formatDateLong("2025-12-06T00:30")).toBe("6 décembre 2025");
+  });
+
+  test("Date and date-time with a time zone", () => {
+    expect(formatDate("2025-12-06")).toBe("06/12/2025");
+    expect(formatDate("2025-12-05T23:30:00Z")).toBe("05/12/2025");
+    expect(formatDate("2025-12-06T00:30:00+01:00")).toBe("05/12/2025");
   });
 });
