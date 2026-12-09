@@ -10,5 +10,6 @@ dataSources:
     apiSlug: api-entreprise
     data:
       - label: mandataires RCS
+      - label: EUID (European Unique Identifier)
 description: |
   Infogreffe est le Groupement d’Intérêt Economique (G.I.E.) regroupant les 141 greffes des tribunaux de commerce.
