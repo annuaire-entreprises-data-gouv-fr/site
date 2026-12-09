@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 env:
-  node-version: 24.22.1
+  node-version: 24.24.0
 
 jobs:
   build:
