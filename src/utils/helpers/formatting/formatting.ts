@@ -35,8 +35,22 @@ const safe =
     }
   };
 
-const castDate = (date: string | Date) =>
-  typeof date === "string" ? new Date(date) : date;
+/** Date and time without a time zone, e.g. 2025-12-06T00:30:00 */
+const DATE_TIME_WITHOUT_TIME_ZONE =
+  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/;
+
+/**
+ * Date-times without a time zone are parsed as UTC, like date-only strings.
+ * `new Date` would read them in the local time zone, which differs between
+ * the server and the browser: dates are formatted in UTC, so the date shown
+ * could change between server rendering and hydration.
+ */
+const castDate = (date: string | Date) => {
+  if (typeof date !== "string") {
+    return date;
+  }
+  return new Date(DATE_TIME_WITHOUT_TIME_ZONE.test(date) ? `${date}Z` : date);
+};
 
 const longDateOptions: Intl.DateTimeFormatOptions = {
   year: "numeric",
