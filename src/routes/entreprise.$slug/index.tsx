@@ -23,7 +23,6 @@ import { NotFound } from "#/components/screens/not-found";
 import ServicePublicSection from "#/components/service-public-section";
 import { HorizontalSeparator } from "#/components-ui/horizontal-separator";
 import { useAuth } from "#/contexts/auth.context";
-import { isAPINotResponding } from "#/models/api-not-responding";
 import {
   ApplicationRights,
   hasRights,
@@ -36,8 +35,6 @@ import {
   isFondation,
   isServicePublic,
 } from "#/models/core/types";
-import { getExtraitKbis } from "#/models/espace-agent/extrait-kbis";
-import { Exception } from "#/models/exceptions";
 import { getProtectedSiren } from "#/models/protected-siren";
 import { getRechercheEntrepriseSourcesLastModified } from "#/models/recherche-entreprise-modified";
 import { getFeatureFlagFn } from "#/server-functions/public/feature-flags";
@@ -53,9 +50,7 @@ import {
   libelleFromDepartement,
 } from "#/utils/helpers/formatting/labels";
 import { verifySiren } from "#/utils/helpers/siren-and-siret";
-import { logErrorInSentry } from "#/utils/sentry";
 import { meta } from "#/utils/seo";
-import getSession from "#/utils/server-side-helper/get-session";
 import isUserAgentABot from "#/utils/user-agent";
 import { HeaderDefaultError } from "../_header-default/-error";
 
@@ -64,19 +59,10 @@ const loadEntreprisePage = createServerFn({ method: "POST" })
     z.object({
       siren: z.string().transform(verifySiren),
       isRedirected: z.boolean(),
-      estPersonneMorale: z.boolean(),
-      estRadieBodacc: z.boolean(),
-      dateRadiationBodacc: z.string().nullable(),
     })
   )
   .handler(async ({ data }) => {
-    const {
-      siren,
-      isRedirected,
-      estPersonneMorale,
-      estRadieBodacc,
-      dateRadiationBodacc,
-    } = data;
+    const { siren, isRedirected } = data;
     const [sourcesLastModified, protectedSiren] = await Promise.all([
       getRechercheEntrepriseSourcesLastModified(),
       getProtectedSiren(siren),
@@ -90,38 +76,6 @@ const loadEntreprisePage = createServerFn({ method: "POST" })
 
     const userAgent = getRequestHeader("user-agent") || "";
     const isBot = isUserAgentABot(userAgent);
-
-    if (estRadieBodacc) {
-      const session = await getSession();
-      if (session?.user) {
-        getExtraitKbis(siren, null)
-          .then((extraitKbis) => {
-            if (isAPINotResponding(extraitKbis)) {
-              return;
-            }
-            if (
-              (estPersonneMorale && !extraitKbis.dateRadiation) ||
-              (!estPersonneMorale &&
-                extraitKbis.dateRadiation !== dateRadiationBodacc)
-            ) {
-              logErrorInSentry(
-                new Exception({
-                  name: "ExtraitKbisDateRadiationMismatch",
-                  message: "Extrait Kbis date radiation mismatch",
-                  context: {
-                    siren,
-                    dateRadiationRCS: extraitKbis.dateRadiation ?? "null",
-                    dateRadiationBodacc: dateRadiationBodacc ?? "null",
-                  },
-                })
-              );
-            }
-          })
-          .catch(() => {
-            // ignore error
-          });
-      }
-    }
 
     return {
       triggerRedirectedEvent,
@@ -191,9 +145,6 @@ export const Route = createFileRoute("/entreprise/$slug/")({
       data: {
         siren: uniteLegale.siren,
         isRedirected,
-        estPersonneMorale: uniteLegale.complements.estPersonneMorale,
-        estRadieBodacc: uniteLegale.bodacc?.radiation?.estRadie ?? false,
-        dateRadiationBodacc: uniteLegale.bodacc?.radiation?.date ?? null,
       },
     });
 

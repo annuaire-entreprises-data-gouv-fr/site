@@ -22,6 +22,7 @@ import { getLiassesFiscalesProtected } from "#/models/espace-agent/dgfip/liasses
 import { getDirigeantsProtected } from "#/models/espace-agent/dirigeants-protected";
 import { getEffectifsAnnuelsProtected } from "#/models/espace-agent/effectifs/annuels";
 import { getEffectifsMensuelsProtected } from "#/models/espace-agent/effectifs/mensuels";
+import { getExtraitKbis } from "#/models/espace-agent/extrait-kbis";
 import { getFondationsRestreintes } from "#/models/espace-agent/fondations-restreintes";
 import { getLiensCapitalistiquesProtected } from "#/models/espace-agent/liens-capitalistiques";
 import { getDocumentsRNEProtected } from "#/models/espace-agent/rne-protected/documents";
@@ -48,6 +49,7 @@ import {
   getAgentDocumentsRNEProtectedSchema,
   getAgentEffectifsAnnuelsProtectedSchema,
   getAgentEffectifsMensuelsProtectedSchema,
+  getAgentExtraitKbisSchema,
   getAgentFondationsRestreintesSchema,
   getAgentLiassesFiscalesProtectedSchema,
   getAgentLiensCapitalistiquesProtectedSchema,
@@ -214,6 +216,14 @@ export const getAgentQualifelecFn = createServerFn()
   .handler(async ({ data }) => {
     const { siret } = data;
     return await getQualifelec(siret);
+  });
+
+export const getAgentExtraitKbisFn = createServerFn()
+  .middleware([agentFnMiddleware, withRateLimiting])
+  .validator(getAgentExtraitKbisSchema)
+  .handler(async ({ data }) => {
+    const { siren } = data;
+    return await getExtraitKbis(siren, null);
   });
 
 export const getAgentDirigeantsProtectedFn = createServerFn()
