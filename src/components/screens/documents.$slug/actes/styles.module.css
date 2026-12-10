@@ -1,0 +1,7 @@
+.banner {
+  background-color: var(--annuaire-colors-pastelBlue);
+}
+
+.bannerIcon {
+  margin-right: 0.5rem;
+}
