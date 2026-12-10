@@ -88,7 +88,11 @@ const UniteLegaleSummarySection: React.FC<{
     ...(user
       ? [
           [
-            "EUID (European Unique Identifier)",
+            <FAQLink tooltipLabel="EUID">
+              EUID (European Unique Identifier) est un numéro d'identification
+              normalisé attribué à chaque entreprise inscrite dans un registre
+              du commerce de l'Union européenne.
+            </FAQLink>,
             <EUIDCell siren={uniteLegale.siren} />,
           ],
         ]
