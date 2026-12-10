@@ -11,6 +11,11 @@
 #   site: true
 
 ---
+- date: 09/12/2026
+  target:
+    agent: true
+  body: |
+    Ajout de l’EUID (European Unique Identifier) issu de l’extrait RCS d’Infogreffe dans la fiche résumé des entreprises.
 - date: 19/11/2026
   target:
     site: true
