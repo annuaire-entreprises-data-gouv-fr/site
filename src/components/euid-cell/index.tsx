@@ -35,7 +35,7 @@ export default function EUIDCell({ siren }: IProps) {
         horizontalOrientation="left"
         label={
           <>
-            Nous n’avons pas pu récupérer l’extrait Kbis à cause d’une erreur de
+            Nous n’avons pas pu récupérer l’EUID à cause d’une erreur de
             connexion. Vous pouvez essayer de rafraichir la page, ou revenir
             plus tard.
           </>
@@ -56,9 +56,9 @@ export default function EUIDCell({ siren }: IProps) {
         horizontalOrientation="left"
         label={
           <>
-            Nous n’avons pas pu récupérer l’extrait Kbis car le téléservice ne
+            Nous n’avons pas pu récupérer l’EUID car le téléservice ne
             fonctionne pas actuellement. Merci de ré-essayer plus tard pour
-            vérifier si cette structure possède un EUID
+            vérifier si cette structure possède un EUID.
           </>
         }
         left="5px"
@@ -75,6 +75,6 @@ export default function EUIDCell({ siren }: IProps) {
       {extraitKbis.euid}
     </CopyPaste>
   ) : (
-    <i>Pas de EUID</i>
+    <i>Pas de EUID valide</i>
   );
 }
