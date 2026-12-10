@@ -18,8 +18,8 @@ export function LiensFondationContent({
   return (
     <>
       <p>
-        Organismes issus d’une transformation, d’une fusion ou d’une scission,
-        déclarés au Répertoire national des fondations (RNF).
+        Organismes dont la fondation est issue, déclarés au Répertoire national
+        des fondations (RNF).
       </p>
       <FullTable
         body={filiation.map(({ typeOperation, identifiant }) => [
@@ -40,10 +40,7 @@ export function LiensFondationContent({
             <NonRenseigne />
           ),
         ])}
-        head={[
-          "Type d’opération",
-          "Identifiant de l’organisme issu de l’opération",
-        ]}
+        head={["Type d’opération", "Identifiant de l’organisme d’origine"]}
       />
     </>
   );

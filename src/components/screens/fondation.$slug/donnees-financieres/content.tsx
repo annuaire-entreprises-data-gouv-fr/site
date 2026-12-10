@@ -1,5 +1,4 @@
 import { TwoColumnTable } from "#/components/table/simple";
-import { Tag } from "#/components-ui/tag";
 import type { IFondationsRestreintes } from "#/models/espace-agent/fondations-restreintes/types";
 
 const formatAnnees = (annees: number[]) =>
@@ -10,10 +9,6 @@ export const NoIndicateursFinanciersFondation = () => (
     Les indicateurs financiers du RNF n’ont pas été retrouvés pour cette
     fondation.
   </p>
-);
-
-export const NoConformiteComptableFondation = () => (
-  <p>La conformité comptable n’a pas été retrouvée pour cette fondation.</p>
 );
 
 export function IndicateursFinanciersFondationContent({
@@ -33,52 +28,27 @@ export function IndicateursFinanciersFondationContent({
             "Subventions publiques",
             formatAnnees(situationFinanciere.anneesSubventionsPubliques),
           ],
-          [
-            "Appel à la générosité publique",
-            formatAnnees(situationFinanciere.anneesAppelGenerositePublique),
-          ],
-          [
-            "Financements étrangers",
-            formatAnnees(situationFinanciere.anneesFinancementsEtrangers),
-          ],
+          ...(situationFinanciere.anneesAppelGenerositePublique
+            ? [
+                [
+                  "Appel à la générosité publique",
+                  formatAnnees(
+                    situationFinanciere.anneesAppelGenerositePublique
+                  ),
+                ],
+              ]
+            : []),
+          ...(situationFinanciere.anneesFinancementsEtrangers
+            ? [
+                [
+                  "Financements étrangers",
+                  formatAnnees(situationFinanciere.anneesFinancementsEtrangers),
+                ],
+              ]
+            : []),
         ]}
         firstColumnWidth="50%"
       />
-    </>
-  );
-}
-
-export function ConformiteComptableFondationContent({
-  conformiteComptable,
-}: Pick<IFondationsRestreintes, "conformiteComptable">) {
-  const { etatTransmissionComptes, anneesExercicesComptablesTransmis } =
-    conformiteComptable;
-
-  return (
-    <>
-      <p>État du dépôt des comptes annuels enregistré au RNF.</p>
-      <TwoColumnTable
-        body={[
-          [
-            "État de transmission des comptes",
-            <Tag
-              color={
-                etatTransmissionComptes === "En règle" ? "success" : "warning"
-              }
-            >
-              {etatTransmissionComptes}
-            </Tag>,
-          ],
-          [
-            "Exercices comptables transmis",
-            formatAnnees(anneesExercicesComptablesTransmis),
-          ],
-        ]}
-        firstColumnWidth="50%"
-      />
-      {etatTransmissionComptes === "En défaut" && (
-        <p>Le RNF signale un retard dans le dépôt des comptes annuels.</p>
-      )}
     </>
   );
 }

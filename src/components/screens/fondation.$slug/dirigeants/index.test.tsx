@@ -70,7 +70,7 @@ const user: IAgentInfo = {
 
 beforeEach(() => {
   fetchData.mockReset();
-  fetchData.mockReturnValue({ dirigeants: [] });
+  fetchData.mockReturnValue({ dirigeants: [], beneficiairesEffectifs: null });
 });
 afterEach(cleanup);
 
@@ -127,10 +127,10 @@ describe("foundation dirigeants access", () => {
 });
 
 describe("foundation dirigeants content", () => {
-  it("shows identity, mandate and represented organisation while preserving false values", () => {
+  it("shows the full identity of beneficiaires effectifs while preserving false values", () => {
     render(
       <DirigeantsFondationContent
-        dirigeants={[
+        beneficiairesEffectifs={[
           {
             prenom: "Marie",
             nom: "Dupont",
@@ -141,38 +141,66 @@ describe("foundation dirigeants content", () => {
             dateNaissance: "1975-04-12",
             nationalite: "Française",
             adresseDomiciliation: {
-              complement: "Bâtiment A",
-              numeroVoie: "28",
-              typeVoie: "Rue",
-              libelleVoie: "Saint-Dominique",
-              codePostal: "75007",
-              commune: "Paris",
-            },
-            personneMorale: {
-              nom: "Organisation exemple",
-              identifiant: "784308934",
+              adresseComplete: "28 Rue Saint-Dominique 75007 Paris",
+              pays: "France",
             },
           },
         ]}
+        dirigeants={[{ prenom: "Paul", nom: "Martin" }]}
       />
     );
     expect(screen.getByRole("heading", { name: "Marie DUPONT" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "Paul MARTIN" })).toBeNull();
+    expect(screen.getByText(/anciens dirigeants/)).toBeTruthy();
     expect(screen.getByText("Présidente")).toBeTruthy();
     expect(screen.getByText("Non")).toBeTruthy();
     expect(
-      screen.getByText("Bâtiment A, 28 Rue Saint-Dominique, 75007 Paris")
+      screen.getByText("28 Rue Saint-Dominique 75007 Paris, France")
     ).toBeTruthy();
-    expect(screen.getByText("Organisation exemple")).toBeTruthy();
     expect(screen.getByText("Date de sortie de fonction")).toBeTruthy();
     expect(screen.queryByText("Profession")).toBeNull();
   });
 
+  it("falls back to current dirigeants when beneficiaires effectifs are not available", () => {
+    render(
+      <DirigeantsFondationContent
+        beneficiairesEffectifs={null}
+        dirigeants={[
+          {
+            prenom: "Paul",
+            nom: "Martin",
+            fonction: "Trésorier",
+            qualite: "Membre du conseil d'administration",
+          },
+        ]}
+      />
+    );
+    expect(screen.getByRole("heading", { name: "Paul MARTIN" })).toBeTruthy();
+    expect(screen.getByText(/1 dirigeant en fonction/)).toBeTruthy();
+    expect(screen.getByText("Trésorier")).toBeTruthy();
+    expect(screen.queryByText("Date de naissance")).toBeNull();
+  });
+
+  it("shows an empty state when the beneficiaires effectifs list is empty", () => {
+    render(
+      <DirigeantsFondationContent
+        beneficiairesEffectifs={[]}
+        dirigeants={[{ nom: "Martin" }]}
+      />
+    );
+    expect(screen.getByText(/Aucun dirigeant/)).toBeTruthy();
+  });
+
   it("handles an entirely missing identity without rendering empty details", () => {
-    render(<DirigeantsFondationContent dirigeants={[{}]} />);
+    render(
+      <DirigeantsFondationContent
+        beneficiairesEffectifs={null}
+        dirigeants={[{}]}
+      />
+    );
     expect(
       screen.getByRole("heading", { name: "Identité non renseignée" })
     ).toBeTruthy();
     expect(screen.queryByRole("table")).toBeNull();
-    expect(screen.queryByText("Personne morale représentée")).toBeNull();
   });
 });
