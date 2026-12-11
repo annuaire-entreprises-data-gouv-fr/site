@@ -97,3 +97,7 @@ export const getAgentEffectifsMensuelsProtectedSchema = z.object({
 export const getSubventionsAssociationSchema = z.object({
   slug: z.string().min(1, "Slug is required"),
 });
+
+export const getAgentExtraitKbisSchema = z.object({
+  siren: z.string().min(1, "Siren is required"),
+});

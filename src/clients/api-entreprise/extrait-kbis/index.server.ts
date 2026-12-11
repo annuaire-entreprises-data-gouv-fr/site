@@ -101,6 +101,7 @@ export type IAPIEntrepriseExtraitKbis =
 
 export interface IExtraitKbis {
   dateRadiation: string | null;
+  euid: string | null;
 }
 
 /**
@@ -120,4 +121,5 @@ const mapToDomainObject = (
   response: IAPIEntrepriseExtraitKbis
 ): IExtraitKbis => ({
   dateRadiation: response.data.date_radiation,
+  euid: response.data.euid,
 });
