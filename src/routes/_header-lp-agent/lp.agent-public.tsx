@@ -143,7 +143,7 @@ function RouteComponent() {
                     <h4>Identité & informations officielles</h4>
                     <ul>
                       <li>Dénomination, adresse etc.</li>
-                      <li>N° TVA et EORI</li>
+                      <li>N° TVA, EORI et EUID</li>
                       <li>Justificatifs d’existence</li>
                       <li>Annonces légales</li>
                       <li>Entreprises en diffusion partielle</li>

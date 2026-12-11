@@ -31,23 +31,39 @@ seo:
   title: Rechercher un organisme philanthropique
   description: Retrouvez les informations légales des fondations en France
 reassurance:
-  - title: 'Fondation : définition'
+  - title: 'Fonds et fondations : définition'
     body: |
-      Une fondation est une personne morale de droit privé à but non lucratif.
-      
-      Une fondation a pour but la cession irrévocable de ressources, de biens ou de droits, par une ou plusieurs personnes physiques ou morales, en vue de réaliser une œuvre d'intérêt général.
-  - title: Bénéficier des informations officielles les plus à jour
+      Les fonds de dotation, fondations d’entreprise et fondations reconnues d’utilité publique sont des organismes à but non lucratif qui poursuivent une mission d’intérêt général. Ces organismes mobilisent des ressources privées pour soutenir des projets et des actions dans des domaines variés (santé, recherche, éducation, culture, patrimoine, environnement, etc.).
+  - title: Bénéficier de la base de donnée publique la plus récente
     body: |
-      - SIRET
-      - SIREN
-      - Numéro de TVA
-      - Code NAF / APE
-      - Avis de situation
-      - Extrait d’Immatriculation au RNE
-  - title: 'Entrepreneurs : pourquoi utiliser l’Annuaire dans vos démarches ?'
+      Accédez aux principales informations administratives concernant les fonds et fondations référencés :
+      - La dénomination officielle de l’organisme
+      - Son numéro d’immatriculation au RNF (Registre national des fonds et fondations)
+      - Sa date de création
+      - Sa forme juridique
+      - Son objet social
+      - Son adresse postale
+      - Son secteur d’activité
+  - title: 'Comment ça marche ?'
     body: |
-      [L'Annuaire des Entreprises](https://annuaire-entreprises.data.gouv.fr) centralise les informations qui sont le plus souvent demandées lors des démarches administratives des entrepreneurs et des indépendants.
+      Depuis juillet 2024 (Décret n° 2024-720 du 5 juillet 2024 portant dématérialisation et simplification des procédures applicables aux organismes philanthropiques), ces organismes ont une obligation d’immatriculation au Registre national des fonds et fondations (RNF).
+      Ils disposent ainsi d’un identifiant qui les suit tout au long de leur existence et qui permet de les retrouver dans les bases de données publiques.
+      L’annuaire des fonds et fondations permet la consultation des données administratives les concernant.
+      Il suffit de saisir le nom d’un fond ou d’une fondation, son numéro RNF ou un autre critère de recherche pour accéder à sa fiche.
 datasources:
   - mi
   - insee
-  - inpi
+body: |
+  ## Que recouvre l’annuaire des fonds et fondations ?
+
+  Il existe plusieurs catégories de fonds et fondations en France, qui se distinguent notamment par leur statut juridique, leur mode de création et leur fonctionnement.
+  Les fondations reconnues d’utilité publique (FRUP) : elles sont créées pour poursuivre une œuvre d’intérêt général et bénéficient d’une reconnaissance accordée par décret.
+  Les fondations d’entreprise (FE) : elles sont créées par une ou plusieurs entreprises pour soutenir des actions d’intérêt général.
+  Les fonds de dotation (FDD) : ils permettent de recevoir et de gérer des biens et des ressources afin de financer des missions ou des organismes d’intérêt général.
+
+  ## Quels sont les critères à respecter pour être recensé par l’annuaire ?
+
+  Les fonds et fondations sont créées à l’issue d’une procédure d’instruction qui varie selon le type d’organisme concerné :
+  Les fondations reconnues d’utilité publique (FRUP) : elles sont créées par décret en Conseil d’Etat après instruction réalisée par les services centraux du ministère de l’intérieur.
+  Les fondations d’entreprise (FE) : elles sont créées par autorisation après examen par les services des préfectures.
+  Les fonds de dotation (FDD) : ils sont créés sur déclaration auprès des services des préfectures.

@@ -9,6 +9,7 @@ import {
 } from "#/components/badges-section/labels-and-certificates";
 import { ProtectedCertificatesBadgesSection } from "#/components/badges-section/labels-and-certificates/protected-certificats";
 import EORICell from "#/components/eori-cell";
+import EUIDCell from "#/components/euid-cell";
 import { Link } from "#/components/link";
 import { Section } from "#/components/section";
 import { TwoColumnTable } from "#/components/table/simple";
@@ -84,6 +85,18 @@ const UniteLegaleSummarySection: React.FC<{
       "SIRET du siège social",
       uniteLegale.siege?.siret && formatSiret(uniteLegale.siege?.siret),
     ],
+    ...(user
+      ? [
+          [
+            <FAQLink tooltipLabel="EUID">
+              EUID (European Unique Identifier) est un numéro d'identification
+              normalisé attribué à chaque entreprise inscrite dans un registre
+              du commerce de l'Union européenne.
+            </FAQLink>,
+            <EUIDCell siren={uniteLegale.siren} />,
+          ],
+        ]
+      : []),
     [
       <Link params={{ slug: "tva-intracommunautaire" }} to="/definitions/$slug">
         N° TVA Intracommunautaire
