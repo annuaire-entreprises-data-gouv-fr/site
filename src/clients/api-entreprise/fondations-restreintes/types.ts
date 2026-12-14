@@ -22,17 +22,17 @@ export type IAPIEntrepriseFondationsRestreintes = IAPIEntrepriseResponse<{
     siret_siege: string | null;
   };
   identite: {
-    service_instructeur: {
-      code: string | null;
-      libelle: string | null;
-    };
     type_fondation: "FRUP" | "FE" | "FDD";
     nom: string;
-    etat: string;
-    date_effet_etat: string | null;
+    etat: {
+      statut: string;
+      date_effet: string | null;
+    };
     date_creation: string | null;
-    duree_determinee: boolean | null;
-    date_terme: string | null;
+    duree: {
+      determinee: boolean | null;
+      date_terme: string | null;
+    };
     cloture_exercice: {
       mois: number | null;
       jour: number | null;
@@ -48,6 +48,10 @@ export type IAPIEntrepriseFondationsRestreintes = IAPIEntrepriseResponse<{
     };
     courriel: string | null;
     telephone: string | null;
+  };
+  service_instructeur: {
+    code: string | null;
+    libelle: string | null;
   };
   activites: {
     objet: string;

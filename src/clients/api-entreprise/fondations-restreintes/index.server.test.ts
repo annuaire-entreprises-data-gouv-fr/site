@@ -11,14 +11,11 @@ const fullResponse: IAPIEntrepriseFondationsRestreintes = {
       siret_siege: "78430893400016",
     },
     identite: {
-      service_instructeur: { code: "21", libelle: "Côte-d'Or" },
       type_fondation: "FRUP",
       nom: "MAISON DE LA CHIMIE",
-      etat: "Active",
-      date_effet_etat: "1928-08-12",
+      etat: { statut: "Active", date_effet: "1928-08-12" },
       date_creation: "1928-08-12",
-      duree_determinee: false,
-      date_terme: null,
+      duree: { determinee: false, date_terme: null },
       cloture_exercice: { mois: null, jour: null },
       adresse_siege: {
         adresse_complete: "28 Rue Saint-Dominique 75007 Paris",
@@ -32,6 +29,7 @@ const fullResponse: IAPIEntrepriseFondationsRestreintes = {
       courriel: "contact@fondation-exemple.fr",
       telephone: "+33123456789",
     },
+    service_instructeur: { code: "75", libelle: "Paris" },
     activites: {
       objet:
         "Contribuer à l'avancement de la science chimique et au développement de ses applications.",
