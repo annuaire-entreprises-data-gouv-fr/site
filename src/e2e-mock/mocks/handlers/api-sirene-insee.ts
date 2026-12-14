@@ -6,7 +6,10 @@ import apiSireneInseeSiren from "../../fixtures/api-sirene-insee-siren.json" wit
   type: "json",
 };
 
-import { strictSiren } from "../../fixtures/diffusion";
+import {
+  diffusionInseeSiretResponse,
+  strictSiren,
+} from "../../fixtures/diffusion";
 
 export const apiSireneInseeSirenHandler: HttpResponseResolver = ({
   request,
@@ -16,8 +19,13 @@ export const apiSireneInseeSirenHandler: HttpResponseResolver = ({
     : HttpResponse.json(apiSireneInseeSiren);
 
 export const apiSireneInseeSiretHandler: HttpResponseResolver = ({
-  request: _request,
-}) => HttpResponse.json(apiSireneInseeSiren);
+  request,
+}) => {
+  const siret = new URL(request.url).pathname.split("/").pop() ?? "";
+  return HttpResponse.json(
+    diffusionInseeSiretResponse(siret) ?? apiSireneInseeSiren
+  );
+};
 
 export const apiSireneInseeAuthHandler: HttpResponseResolver = ({
   request: _request,

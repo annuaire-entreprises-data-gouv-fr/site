@@ -114,3 +114,66 @@ export function diffusionSearchResponse(query: string | null) {
     total_pages: results.length ? 1 : 0,
   };
 }
+
+// Synthetic Sirene INSEE /siret responses for the same establishments. Protected
+// sirens are always checked against INSEE, so their branches need an answer.
+interface RechercheEtablissement {
+  adresse: string;
+  est_siege: boolean;
+  liste_enseignes: string[] | null;
+  siret: string;
+  statut_diffusion_etablissement: string;
+}
+
+function inseeEtablissement(
+  e: RechercheEtablissement,
+  natureJuridique: string
+) {
+  const [, numeroVoie, typeVoie, libelleVoie, codePostal, libelleCommune] =
+    /^(\d+) (\S+) (.+) (\d{5}) (.+)$/.exec(e.adresse) ?? [];
+  return {
+    siret: e.siret,
+    nic: e.siret.slice(9),
+    etablissementSiege: e.est_siege,
+    statutDiffusionEtablissement: e.statut_diffusion_etablissement,
+    dateCreationEtablissement: "2022-01-01",
+    dateDernierTraitementEtablissement: "2026-01-01T00:00:00.000",
+    trancheEffectifsEtablissement: "01",
+    anneeEffectifsEtablissement: "2023",
+    activitePrincipaleNAF25Etablissement: "73.30Y",
+    adresseEtablissement: {
+      numeroVoieEtablissement: numeroVoie,
+      typeVoieEtablissement: typeVoie,
+      libelleVoieEtablissement: libelleVoie,
+      codePostalEtablissement: codePostal,
+      libelleCommuneEtablissement: libelleCommune,
+    },
+    periodesEtablissement: [
+      {
+        dateFin: null,
+        dateDebut: "2022-01-01",
+        etatAdministratifEtablissement: "A",
+        changementEtatAdministratifEtablissement: false,
+        activitePrincipaleEtablissement: "70.21Z",
+        nomenclatureActivitePrincipaleEtablissement: "NAFRev2",
+        enseigne1Etablissement: e.liste_enseignes?.[0] ?? null,
+        denominationUsuelleEtablissement: null,
+      },
+    ],
+    uniteLegale: { categorieJuridiqueUniteLegale: natureJuridique },
+  };
+}
+
+const inseeEtablissements = new Map(
+  companies.flatMap((c) =>
+    [c.siege, ...("etablissements" in c ? c.etablissements : [])].map(
+      (e: RechercheEtablissement) =>
+        [e.siret, inseeEtablissement(e, c.nature_juridique)] as const
+    )
+  )
+);
+
+export function diffusionInseeSiretResponse(siret: string) {
+  const etablissement = inseeEtablissements.get(siret);
+  return etablissement ? { etablissement } : null;
+}
