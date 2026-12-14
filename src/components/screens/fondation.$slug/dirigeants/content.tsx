@@ -79,19 +79,8 @@ export function DirigeantsFondationContent({
   return (
     <>
       <p>
-        {beneficiairesEffectifs ? (
-          <>
-            {personnes.length} personne{plural} enregistrée{plural} au
-            Répertoire national des fondations (RNF), dirigeants en fonction et
-            anciens dirigeants. Toutes ces personnes sont regardées comme
-            bénéficiaires effectifs de la fondation.
-          </>
-        ) : (
-          <>
-            {personnes.length} dirigeant{plural} en fonction enregistré{plural}{" "}
-            au Répertoire national des fondations (RNF).
-          </>
-        )}
+        {personnes.length} dirigeant{plural} en fonction enregistré{plural} au
+        Répertoire national des fondations (RNF).
       </p>
       {personnes.map((dirigeant, index) => (
         <DirigeantFondationCard

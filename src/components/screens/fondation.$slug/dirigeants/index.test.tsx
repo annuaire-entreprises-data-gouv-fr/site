@@ -151,7 +151,6 @@ describe("foundation dirigeants content", () => {
     );
     expect(screen.getByRole("heading", { name: "Marie DUPONT" })).toBeTruthy();
     expect(screen.queryByRole("heading", { name: "Paul MARTIN" })).toBeNull();
-    expect(screen.getByText(/anciens dirigeants/)).toBeTruthy();
     expect(screen.getByText("Présidente")).toBeTruthy();
     expect(screen.getByText("Non")).toBeTruthy();
     expect(
