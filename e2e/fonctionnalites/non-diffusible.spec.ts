@@ -263,7 +263,8 @@ test.describe("Diffusion", () => {
     {
       protection: "new",
       siret: "99000001000019",
-      address: "12 RUE DES ESSAIS 69003 LYON",
+      // Protected sirens are read from Sirene INSEE, which adds the comma
+      address: "12 RUE DES ESSAIS, 69003 LYON",
     },
   ]) {
     test(`The establishment page applies ${protection} protection`, async ({
