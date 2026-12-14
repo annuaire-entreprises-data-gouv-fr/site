@@ -137,10 +137,14 @@ class UniteLegaleBuilder {
         shouldRetry
       );
 
+    const isProtected = await isProtectedSiren(this._siren);
+
     const useInsee = shouldUseInsee(
       uniteLegaleRechercheEntreprise,
       this._isBot,
-      (ul: IUniteLegale) => !estDiffusible(ul) || isEntrepreneurIndividuel(ul),
+      (ul: IUniteLegale) =>
+        // the ul object does not have statutDiffusion mapped to protected yet, so we need to check if the siren is protected
+        !estDiffusible(ul) || isProtected || isEntrepreneurIndividuel(ul),
       (ul: IUniteLegale) => {
         // checks for inconsistency in recherche response - needs a validation from sirene API
         // - no dateMiseAJourInsee CAN mean there are two siren for this UL

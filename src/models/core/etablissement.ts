@@ -76,11 +76,16 @@ const fetchFromClients = async (
   const etablissementRechercheEntreprise =
     await fetchEtablissementFromRechercheEntreprise(siret);
 
+  const isProtected = await isProtectedSiren(extractSirenFromSiret(siret));
+
   const useInsee = shouldUseInsee(
     etablissementRechercheEntreprise,
     isBot,
     (e: IEtablissement) =>
-      !estDiffusible(e) || e.complements.estEntrepreneurIndividuel
+      // the e object does not have statutDiffusion mapped to protected yet, so we need to check if the siren is protected
+      !estDiffusible(e) ||
+      isProtected ||
+      e.complements.estEntrepreneurIndividuel
   );
 
   if (!useInsee) {
