@@ -17,8 +17,9 @@ export const clientProfessionnelBio = async (
 ): Promise<IEtablissementsBio> => {
   const route = routes.certifications.bio.api;
   // siret actually accept both siren and siret
+  // nb is capped at 1000 by the API (it answers 400 above)
   const data = await httpGet<IBioResponse>(route, {
-    params: { siret: siren, nb: 1500 },
+    params: { siret: siren, nb: 1000 },
   });
   const msgNotFound = `No certifications bio found for : ${siren}`;
 
