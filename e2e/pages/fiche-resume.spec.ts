@@ -47,36 +47,37 @@ test.describe("Fiche résumé DANONE", () => {
     ).toBeVisible();
   });
 
-  test("Should link the reminder cards to the available tabs", async ({
-    page,
-  }) => {
-    await goto(page, "/entreprise/danone-552032534");
+  // TODO enable if TabsReminder wins AB test
+  // test("Should link the reminder cards to the available tabs", async ({
+  //   page,
+  // }) => {
+  //   await goto(page, "/entreprise/danone-552032534");
 
-    const reminder = page.getByRole("region", {
-      name: "À découvrir aussi pour cette structure :",
-    });
-    await expect(reminder.getByRole("link")).toHaveCount(6);
-    await expect(
-      reminder.getByRole("link", { name: /Dirigeants inscrits au RNE/ })
-    ).toHaveAttribute("href", "/entreprise/552032534/dirigeants");
-    await expect(
-      reminder.getByRole("link", { name: /Justificatifs d’immatriculation/ })
-    ).toHaveAttribute("href", "/entreprise/552032534/documents");
-    await expect(
-      reminder.getByRole("link", { name: /^Effectifs\b/ })
-    ).toHaveCount(0);
-    await expect(
-      reminder.getByRole("img", { name: "Réservé aux agents publics" })
-    ).toHaveCount(3);
-    await expect(
-      reminder
-        .getByRole("link", { name: /^Documents/ })
-        .getByRole("img", { name: "Réservé aux agents publics" })
-    ).toBeVisible();
+  //   const reminder = page.getByRole("region", {
+  //     name: "À découvrir aussi pour cette structure :",
+  //   });
+  //   await expect(reminder.getByRole("link")).toHaveCount(6);
+  //   await expect(
+  //     reminder.getByRole("link", { name: /Dirigeants inscrits au RNE/ })
+  //   ).toHaveAttribute("href", "/entreprise/552032534/dirigeants");
+  //   await expect(
+  //     reminder.getByRole("link", { name: /Justificatifs d’immatriculation/ })
+  //   ).toHaveAttribute("href", "/entreprise/552032534/documents");
+  //   await expect(
+  //     reminder.getByRole("link", { name: /^Effectifs\b/ })
+  //   ).toHaveCount(0);
+  //   await expect(
+  //     reminder.getByRole("img", { name: "Réservé aux agents publics" })
+  //   ).toHaveCount(3);
+  //   await expect(
+  //     reminder
+  //       .getByRole("link", { name: /^Documents/ })
+  //       .getByRole("img", { name: "Réservé aux agents publics" })
+  //   ).toBeVisible();
 
-    await reminder.getByText("Justificatifs d’immatriculation").click();
-    await expect(page).toHaveURL(/\/entreprise\/552032534\/documents$/);
-  });
+  //   await reminder.getByText("Justificatifs d’immatriculation").click();
+  //   await expect(page).toHaveURL(/\/entreprise\/552032534\/documents$/);
+  // });
 
   test("[LOGGED] Should display basic infos", async ({ page, context }) => {
     await login(page, context);
@@ -94,18 +95,19 @@ test.describe("Fiche résumé DANONE", () => {
       page.getByText("Consulter les Actes et les Statuts constitutifs")
     ).toBeVisible();
 
-    const reminder = page.getByRole("region", {
-      name: "À découvrir aussi pour cette structure :",
-    });
-    await expect(reminder.getByRole("link")).toHaveCount(7);
-    await expect(
-      reminder.getByRole("img", { name: "Réservé aux agents publics" })
-    ).toHaveCount(4);
-    await expect(
-      reminder
-        .getByRole("link", { name: /^Effectifs/ })
-        .getByRole("img", { name: "Réservé aux agents publics" })
-    ).toBeVisible();
+    // TODO enable if TabsReminder wins AB test
+    // const reminder = page.getByRole("region", {
+    //   name: "À découvrir aussi pour cette structure :",
+    // });
+    // await expect(reminder.getByRole("link")).toHaveCount(7);
+    // await expect(
+    //   reminder.getByRole("img", { name: "Réservé aux agents publics" })
+    // ).toHaveCount(4);
+    // await expect(
+    //   reminder
+    //     .getByRole("link", { name: /^Effectifs/ })
+    //     .getByRole("img", { name: "Réservé aux agents publics" })
+    // ).toBeVisible();
   });
 });
 
