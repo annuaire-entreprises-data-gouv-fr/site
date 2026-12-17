@@ -114,10 +114,10 @@ export const getDirigeantsProtected = async (
     if (params.isEI) {
       if (rcsData.length === 0) {
         // Ignore IG
-        dirigeantMerged = mergeDirigeants({ rne: rneData, rcs: rneData });
+        dirigeantMerged = mergeDirigeants({ rne: rneData, rcs: [] });
       } else {
         // Ignore INPI
-        dirigeantMerged = mergeDirigeants({ rne: rcsData, rcs: rcsData });
+        dirigeantMerged = mergeDirigeants({ rne: [], rcs: rcsData });
       }
     } else {
       dirigeantMerged = mergeDirigeants({ rne: rneData, rcs: rcsData });

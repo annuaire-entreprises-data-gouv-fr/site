@@ -32,11 +32,20 @@ describe("mergeDirigeants", () => {
 
     const merged = mergeDirigeants({ rcs: dirigeantsRCS, rne: dirigeantsRNE });
 
-    expect(merged).toHaveLength(1);
+    expect(merged).toHaveLength(2);
     expect(merged[0]).toEqual(
       expect.objectContaining({ isInIg: true, isInInpi: false })
     );
     expect(merged[0].roles).toEqual(
+      expect.arrayContaining([
+        { label: "Président", isInIg: true, isInInpi: false },
+        { label: "Directeur Général", isInIg: true, isInInpi: false },
+      ])
+    );
+    expect(merged[1]).toEqual(
+      expect.objectContaining({ isInIg: true, isInInpi: false })
+    );
+    expect(merged[1].roles).toEqual(
       expect.arrayContaining([
         { label: "Président", isInIg: true, isInInpi: false },
         { label: "Directeur Général", isInIg: true, isInInpi: false },
@@ -117,11 +126,19 @@ describe("mergeDirigeants", () => {
 
     const merged = mergeDirigeants({ rcs: dirigeantsRCS, rne: dirigeantsRNE });
 
-    expect(merged).toHaveLength(1);
+    expect(merged).toHaveLength(2);
     expect(merged[0]).toEqual(
       expect.objectContaining({ isInIg: true, isInInpi: false })
     );
     expect(merged[0].roles).toEqual(
+      expect.arrayContaining([
+        { label: "Président", isInIg: true, isInInpi: false },
+      ])
+    );
+    expect(merged[1]).toEqual(
+      expect.objectContaining({ isInIg: true, isInInpi: false })
+    );
+    expect(merged[1].roles).toEqual(
       expect.arrayContaining([
         { label: "Président", isInIg: true, isInInpi: false },
       ])

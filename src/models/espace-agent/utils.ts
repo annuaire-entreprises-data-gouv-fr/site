@@ -62,62 +62,86 @@ export const mergeDirigeants = ({
   rne: IDirigeants;
   rcs: IDirigeants;
 }): IDirigeantsMergedIGInpi => {
-  const mergedDirigeants: Record<
-    string,
-    IEtatCivilMergedIGInpi | IPersonneMoraleMergedIGInpi
-  > = {};
-  const mergerolesData: Record<string, Record<string, IRole>> = {};
+  const mergeRolesData: Record<string, Record<string, IRole>> = {};
 
-  const dirigeants = [
-    ...dirigeantsRCS.map((d) => ({ ...d, isInIg: true, isInInpi: false })),
-    ...dirigeantsRNE.map((d) => ({ ...d, isInIg: false, isInInpi: true })),
-  ] as (IEtatCivilMergedIGInpi | IPersonneMoraleMergedIGInpi)[];
+  const dirigeantsRNEResult: (
+    | IEtatCivilMergedIGInpi
+    | IPersonneMoraleMergedIGInpi
+  )[] = [];
+  const dirigeantsRCSResult: (
+    | IEtatCivilMergedIGInpi
+    | IPersonneMoraleMergedIGInpi
+  )[] = [];
 
-  for (const dirigeant of dirigeants) {
-    const { isInInpi, isInIg } = dirigeant;
+  for (const dirigeant of dirigeantsRCS) {
+    const currentDirigeantKey = createUniqueKey(dirigeant);
     const role = dirigeant.role || "";
 
-    const currentDirigeantKey = createUniqueKey(dirigeant);
+    dirigeantsRCSResult.push({
+      ...dirigeant,
+      isInIg: true,
+      isInInpi: false,
+      roles: [],
+    });
 
-    const foundDirigeant = mergedDirigeants[currentDirigeantKey];
-    if (!foundDirigeant) {
-      mergedDirigeants[currentDirigeantKey] = {
-        ...dirigeant,
-        isInInpi,
-        isInIg,
-      };
-      mergerolesData[currentDirigeantKey] = {};
-    } else if (isInInpi) {
-      foundDirigeant.isInInpi = true;
-      if (!(isPersonneMorale(dirigeant) || isPersonneMorale(foundDirigeant))) {
-        foundDirigeant.nom = dirigeant.nom;
-      }
-    } else if (isInIg) {
-      foundDirigeant.isInIg = true;
-      if (!(isPersonneMorale(dirigeant) || isPersonneMorale(foundDirigeant))) {
-        foundDirigeant.dateNaissance = dirigeant.dateNaissance;
-        foundDirigeant.lieuNaissance = dirigeant.lieuNaissance;
-      }
+    if (!mergeRolesData[currentDirigeantKey]) {
+      mergeRolesData[currentDirigeantKey] = {};
     }
-
-    const foundCleanedRole = mergerolesData[currentDirigeantKey][role];
+    const foundCleanedRole = mergeRolesData[currentDirigeantKey][role];
     if (role !== "") {
-      if (!foundCleanedRole) {
-        mergerolesData[currentDirigeantKey][role] = {
-          label: role,
-          isInInpi,
-          isInIg,
-        };
-      } else if (isInInpi) {
-        foundCleanedRole.isInInpi = true;
-      } else if (isInIg) {
+      if (foundCleanedRole) {
         foundCleanedRole.isInIg = true;
+      } else {
+        mergeRolesData[currentDirigeantKey][role] = {
+          label: role,
+          isInInpi: false,
+          isInIg: true,
+        };
       }
     }
   }
 
-  return Object.values(mergedDirigeants).map((dirigeant) => ({
+  for (const dirigeant of dirigeantsRNE) {
+    const currentDirigeantKey = createUniqueKey(dirigeant);
+    const role = dirigeant.role || "";
+
+    const foundDirigeant = dirigeantsRCSResult.find(
+      (d) => createUniqueKey(d) === currentDirigeantKey
+    );
+
+    if (foundDirigeant) {
+      foundDirigeant.isInInpi = true;
+      if (!(isPersonneMorale(dirigeant) || isPersonneMorale(foundDirigeant))) {
+        foundDirigeant.nom = dirigeant.nom;
+      }
+    } else {
+      dirigeantsRNEResult.push({
+        ...dirigeant,
+        isInInpi: true,
+        isInIg: false,
+        roles: [],
+      });
+    }
+
+    if (!mergeRolesData[currentDirigeantKey]) {
+      mergeRolesData[currentDirigeantKey] = {};
+    }
+    const foundCleanedRole = mergeRolesData[currentDirigeantKey][role];
+    if (role !== "") {
+      if (foundCleanedRole) {
+        foundCleanedRole.isInInpi = true;
+      } else {
+        mergeRolesData[currentDirigeantKey][role] = {
+          label: role,
+          isInInpi: true,
+          isInIg: false,
+        };
+      }
+    }
+  }
+
+  return [...dirigeantsRNEResult, ...dirigeantsRCSResult].map((dirigeant) => ({
     ...dirigeant,
-    roles: Object.values(mergerolesData[createUniqueKey(dirigeant)]),
+    roles: Object.values(mergeRolesData[createUniqueKey(dirigeant)]),
   }));
 };
