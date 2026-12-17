@@ -2,6 +2,7 @@ import { Link } from "#/components/link";
 import { FICHE, getUniteLegaleTabs } from "#/components/title-section/tabs";
 import { Icon } from "#/components-ui/icon/wrapper";
 import { PrintNever } from "#/components-ui/print-visibility";
+import { useTabsReminderAbTest } from "#/hooks/use-ab-test";
 import { useFeatureFlag } from "#/hooks/use-feature-flag";
 import type { IAgentInfo } from "#/models/authentication/agent";
 import {
@@ -140,6 +141,7 @@ const getTabPreview = (
 };
 
 export const TabsReminder = ({ uniteLegale, user }: ITabsReminderProps) => {
+  const tabsReminderVariation = useTabsReminderAbTest();
   const isCollectiviteTerritorialeEnabled = useFeatureFlag(
     "collectivite_territoriale_enabled"
   );
@@ -151,6 +153,10 @@ export const TabsReminder = ({ uniteLegale, user }: ITabsReminderProps) => {
     ({ ficheType, shouldDisplay }) =>
       shouldDisplay && ficheType !== FICHE.INFORMATION
   );
+
+  if (tabsReminderVariation === "original") {
+    return null;
+  }
 
   return (
     <PrintNever>

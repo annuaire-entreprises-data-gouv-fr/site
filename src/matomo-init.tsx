@@ -104,6 +104,38 @@ export function useMatomoInit({ user }: IUseMatomoInitProps) {
       },
     ]);
 
+    window._paq.push([
+      "AbTesting::create",
+      {
+        name: "TabsReminder",
+        percentage: 100,
+        includedTargets: [
+          { attribute: "url", inverted: "0", type: "any", value: "" },
+        ],
+        excludedTargets: [],
+        variations: [
+          {
+            name: "original",
+            activate() {
+              window.matomoAbTesting?.setVariation("TabsReminder", "original");
+            },
+          },
+          {
+            name: "VariationA",
+            activate() {
+              window.matomoAbTesting?.setVariation(
+                "TabsReminder",
+                "VariationA"
+              );
+            },
+          },
+        ],
+        trigger() {
+          return true;
+        },
+      },
+    ]);
+
     window._paq.push(["trackPageView"]);
   }, []);
 
@@ -111,6 +143,7 @@ export function useMatomoInit({ user }: IUseMatomoInitProps) {
     window.matomoAbTesting = {
       variations: {
         AgentWall: "original",
+        TabsReminder: "original",
       },
       getVariation(name) {
         return this.variations[name] ?? "original";

@@ -4,6 +4,7 @@ export type Entries<T> = {
 
 export interface MatomoAbTestVariations {
   AgentWall: "original" | "VariationA" | "VariationB";
+  TabsReminder: "original" | "VariationA";
 }
 
 declare global {

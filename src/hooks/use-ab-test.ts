@@ -31,3 +31,7 @@ function useAbTest<T extends keyof MatomoAbTestVariations>({
 export function useAgentWallAbTest() {
   return useAbTest({ name: "AgentWall" });
 }
+
+export function useTabsReminderAbTest() {
+  return useAbTest({ name: "TabsReminder" });
+}
