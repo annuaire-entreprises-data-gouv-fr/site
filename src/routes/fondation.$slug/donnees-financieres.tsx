@@ -6,7 +6,6 @@ import {
 import z from "zod";
 import DonneesFinancieresAssociation from "#/components/screens/donnees-financieres.$slug/donnees-financieres-association";
 import DonneesFinancieresSociete from "#/components/screens/donnees-financieres.$slug/donnees-financieres-societe";
-import ConformiteComptableFondationSection from "#/components/screens/fondation.$slug/donnees-financieres/conformite-comptable";
 import IndicateursFinanciersFondationSection from "#/components/screens/fondation.$slug/donnees-financieres/indicateurs-financiers";
 import { NotFound } from "#/components/screens/not-found";
 import { useAuth } from "#/contexts/auth.context";
@@ -71,28 +70,16 @@ function RouteComponent() {
   const { user } = useAuth();
 
   const summaryItems = (
-    <>
-      <li>
-        <a href="#indicateurs-financiers-rnf">Indicateurs financiers du RNF</a>
-      </li>
-      <li>
-        <a href="#conformite-comptable-rnf">Conformité comptable</a>
-      </li>
-    </>
+    <li>
+      <a href="#indicateurs-financiers-rnf">Indicateurs financiers du RNF</a>
+    </li>
   );
   const rnfSections = (
-    <>
-      <IndicateursFinanciersFondationSection
-        fondation={fondation}
-        key={`indicateurs-${fondation.id}`}
-        user={user}
-      />
-      <ConformiteComptableFondationSection
-        fondation={fondation}
-        key={`conformite-${fondation.id}`}
-        user={user}
-      />
-    </>
+    <IndicateursFinanciersFondationSection
+      fondation={fondation}
+      key={`indicateurs-${fondation.id}`}
+      user={user}
+    />
   );
 
   if (!uniteLegale) {

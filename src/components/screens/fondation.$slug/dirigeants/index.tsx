@@ -30,8 +30,11 @@ function ProtectedDirigeantsFondationSection({
       sources={sources}
       title={title}
     >
-      {({ dirigeants }) => (
-        <DirigeantsFondationContent dirigeants={dirigeants} />
+      {({ dirigeants, beneficiairesEffectifs }) => (
+        <DirigeantsFondationContent
+          beneficiairesEffectifs={beneficiairesEffectifs}
+          dirigeants={dirigeants}
+        />
       )}
     </AsyncDataSectionClient>
   );

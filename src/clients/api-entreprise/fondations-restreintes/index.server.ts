@@ -1,6 +1,9 @@
 import routes from "#/clients/routes";
 import type { IAgentScope } from "#/models/authentication/agent/scopes/constants";
-import type { IFondationsRestreintes } from "#/models/espace-agent/fondations-restreintes/types";
+import type {
+  IDirigeantFondation,
+  IFondationsRestreintes,
+} from "#/models/espace-agent/fondations-restreintes/types";
 import type { UseCase } from "#/models/use-cases";
 import clientAPIEntreprise from "../client.server";
 import type { IAPIEntrepriseFondationsRestreintes } from "./types";
@@ -23,67 +26,70 @@ export async function clientApiEntrepriseFondationsRestreintes(
   );
 }
 
-const mapToDomainObject = (
-  response: IAPIEntrepriseFondationsRestreintes
-): IFondationsRestreintes => ({
-  dirigeants: response.data.dirigeants.map((dirigeant) => ({
+const mapDirigeant = (
+  dirigeant: NonNullable<
+    IAPIEntrepriseFondationsRestreintes["data"]["beneficiaires_effectifs"]
+  >[number]
+): IDirigeantFondation => ({
+  nom: dirigeant.nom,
+  prenom: dirigeant.prenom,
+  fonction: dirigeant.fonction,
+  qualite: dirigeant.qualite,
+  dateNaissance: dirigeant.date_naissance,
+  nationalite: dirigeant.nationalite,
+  paysResidence: dirigeant.pays_residence,
+  profession: dirigeant.profession,
+  dateEntreeFonction: dirigeant.date_entree_fonction,
+  dateSortieFonction: dirigeant.date_sortie_fonction,
+  fondateur: dirigeant.fondateur,
+  adresseDomiciliation: dirigeant.adresse_domiciliation
+    ? {
+        adresseComplete: dirigeant.adresse_domiciliation.adresse_complete,
+        pays: dirigeant.adresse_domiciliation.pays,
+      }
+    : undefined,
+});
+
+export const mapToDomainObject = ({
+  data,
+}: IAPIEntrepriseFondationsRestreintes): IFondationsRestreintes => ({
+  dirigeants: data.dirigeants.map((dirigeant) => ({
     nom: dirigeant.nom,
     prenom: dirigeant.prenom,
-    dateNaissance: dirigeant.date_naissance,
-    nationalite: dirigeant.nationalite,
-    adresseDomiciliation: dirigeant.adresse_domiciliation
-      ? {
-          adresseComplete: dirigeant.adresse_domiciliation.adresse_complete,
-          complement: dirigeant.adresse_domiciliation.complement,
-          numeroVoie: dirigeant.adresse_domiciliation.numero_voie,
-          typeVoie: dirigeant.adresse_domiciliation.type_voie,
-          libelleVoie: dirigeant.adresse_domiciliation.libelle_voie,
-          distribution: dirigeant.adresse_domiciliation.distribution,
-          codeInsee: dirigeant.adresse_domiciliation.code_insee,
-          codePostal: dirigeant.adresse_domiciliation.code_postal,
-          commune: dirigeant.adresse_domiciliation.commune,
-          pays: dirigeant.adresse_domiciliation.pays,
-        }
-      : undefined,
-    paysResidence: dirigeant.pays_residence,
-    profession: dirigeant.profession,
-    dateEntreeFonction: dirigeant.date_entree_fonction,
-    dateSortieFonction: dirigeant.date_sortie_fonction,
     fonction: dirigeant.fonction,
     qualite: dirigeant.qualite,
-    fondateur: dirigeant.fondateur,
-    personneMorale: dirigeant.personne_morale
-      ? {
-          type: dirigeant.personne_morale.type,
-          identifiant: dirigeant.personne_morale.identifiant,
-          nom: dirigeant.personne_morale.nom,
-          pays: dirigeant.personne_morale.pays,
-        }
-      : dirigeant.personne_morale,
   })),
-  filiation: response.data.filiation.map((lien) => ({
+  beneficiairesEffectifs:
+    data.beneficiaires_effectifs && data.beneficiaires_effectifs.length > 0
+      ? data.beneficiaires_effectifs.map(mapDirigeant).sort((a, b) => {
+          if (a.dateSortieFonction && !b.dateSortieFonction) {
+            return 1;
+          }
+          if (!a.dateSortieFonction && b.dateSortieFonction) {
+            return -1;
+          }
+          return 0;
+        })
+      : null,
+  filiation: data.filiation.map((lien) => ({
     typeOperation: lien.type_operation,
     identifiant: lien.identifiant,
   })),
   situationFinanciere: {
     anneesSubventionsPubliques:
-      response.data.situation_financiere.annees_subventions_publiques,
+      data.situation_financiere.annees_subventions_publiques,
     anneesAppelGenerositePublique:
-      response.data.situation_financiere.annees_appel_generosite_publique,
+      data.situation_financiere.annees_appel_generosite_publique ?? null,
     anneesFinancementsEtrangers:
-      response.data.situation_financiere.annees_financements_etrangers,
+      data.situation_financiere.annees_financements_etrangers ?? null,
   },
-  conformiteComptable: {
-    etatTransmissionComptes:
-      response.data.conformite_comptable.etat_transmission_comptes,
-    anneesExercicesComptablesTransmis:
-      response.data.conformite_comptable.annees_exercices_comptables_transmis,
-  },
-  documents: response.data.documents.map((document) => ({
+  documents: data.documents.map((document) => ({
     id: document.id,
     type: document.type,
     nomOriginal: document.nom_original,
     typeMime: document.type_mime,
+    taille: document.taille,
+    dateEffet: document.date_effet,
     dateDepot: document.date_depot,
   })),
 });

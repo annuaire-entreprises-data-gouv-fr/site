@@ -35,7 +35,7 @@ export const httpErrorHandler = (
       throw new HttpLocked(statusText || "Resource is locked");
     }
     case 403: {
-      throw new HttpForbiddenError("Forbidden");
+      throw new HttpForbiddenError("Forbidden", { data });
     }
     case 400: {
       throw new HttpBadRequestError(message || "Bad Request", { data });

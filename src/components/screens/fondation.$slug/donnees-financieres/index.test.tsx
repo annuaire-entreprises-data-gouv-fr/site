@@ -1,21 +1,11 @@
-import {
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-  within,
-} from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { PropsWithChildren, ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { IAgentInfo } from "#/models/authentication/agent";
 import { ApplicationRights } from "#/models/authentication/user/rights";
 import type { IFondation } from "#/models/core/fondations.types";
 import { UseCase } from "#/models/use-cases";
-import ConformiteComptableFondationSection from "./conformite-comptable";
-import {
-  ConformiteComptableFondationContent,
-  IndicateursFinanciersFondationContent,
-} from "./content";
+import { IndicateursFinanciersFondationContent } from "./content";
 import IndicateursFinanciersFondationSection from "./indicateurs-financiers";
 
 const { fetchData } = vi.hoisted(() => ({ fetchData: vi.fn() }));
@@ -87,39 +77,19 @@ const situationFinanciere = {
   anneesAppelGenerositePublique: [],
   anneesFinancementsEtrangers: [2021],
 };
-const conformiteComptable = {
-  etatTransmissionComptes: "En défaut" as const,
-  anneesExercicesComptablesTransmis: [2022, 2023],
-};
 beforeEach(() => {
   fetchData.mockReset();
-  fetchData.mockReturnValue({ situationFinanciere, conformiteComptable });
+  fetchData.mockReturnValue({ situationFinanciere });
 });
 afterEach(cleanup);
 
-it("requires an independent use case for each RNF section", () => {
+it("fetches only after selecting a use case", () => {
   render(
-    <>
-      <IndicateursFinanciersFondationSection
-        fondation={fondation}
-        user={user}
-      />
-      <ConformiteComptableFondationSection fondation={fondation} user={user} />
-    </>
+    <IndicateursFinanciersFondationSection fondation={fondation} user={user} />
   );
   expect(fetchData).not.toHaveBeenCalled();
-  const indicateurs = screen
-    .getByRole("heading", { name: "Indicateurs financiers du RNF" })
-    .closest("section");
-  const conformite = screen
-    .getByRole("heading", { name: "Conformité comptable" })
-    .closest("section");
-  if (!(indicateurs && conformite)) {
-    throw new Error("Missing protected sections");
-  }
-  fireEvent.click(
-    within(indicateurs).getByRole("radio", { name: "Marchés publics" })
-  );
+  expect(screen.getAllByRole("radio")).toHaveLength(5);
+  fireEvent.click(screen.getByRole("radio", { name: "Marchés publics" }));
   expect(fetchData).toHaveBeenCalledTimes(1);
   expect(fetchData).toHaveBeenLastCalledWith(
     "fondations",
@@ -127,28 +97,12 @@ it("requires an independent use case for each RNF section", () => {
     ApplicationRights.isAgent,
     { staleTime: 300_000, gcTime: 1_800_000 }
   );
-  expect(within(conformite).getAllByRole("radio")).toHaveLength(5);
-  fireEvent.click(
-    within(conformite).getByRole("radio", { name: "Autre cas d’usage" })
-  );
-  expect(fetchData).toHaveBeenLastCalledWith(
-    "fondations",
-    { idRnf: fondation.id, useCase: UseCase.autre },
-    ApplicationRights.isAgent,
-    { staleTime: 300_000, gcTime: 1_800_000 }
-  );
-  expect(screen.getByText("En défaut")).toBeTruthy();
+  expect(screen.getByText("2024, 2023, 2022")).toBeTruthy();
 });
 
-it("does not fetch either section for visitors", () => {
+it("does not fetch for visitors", () => {
   render(
-    <>
-      <IndicateursFinanciersFondationSection
-        fondation={fondation}
-        user={null}
-      />
-      <ConformiteComptableFondationSection fondation={fondation} user={null} />
-    </>
+    <IndicateursFinanciersFondationSection fondation={fondation} user={null} />
   );
   expect(fetchData).not.toHaveBeenCalled();
   expect(screen.queryByRole("radio")).toBeNull();
@@ -168,27 +122,19 @@ describe("RNF financial information", () => {
       2022, 2024, 2023,
     ]);
   });
-  it("displays the declared accounting status even with no recorded years", () => {
+  it("hides control data that is not available for the use case", () => {
     render(
-      <ConformiteComptableFondationContent
-        conformiteComptable={{
-          etatTransmissionComptes: "En règle",
-          anneesExercicesComptablesTransmis: [],
+      <IndicateursFinanciersFondationContent
+        situationFinanciere={{
+          anneesSubventionsPubliques: [],
+          anneesAppelGenerositePublique: null,
+          anneesFinancementsEtrangers: null,
         }}
       />
     );
-    expect(screen.getByText("En règle")).toBeTruthy();
+    expect(screen.getByText("Subventions publiques")).toBeTruthy();
     expect(screen.getByText("Aucune année déclarée")).toBeTruthy();
-    expect(screen.queryByText(/signale un retard/)).toBeNull();
-  });
-  it("explains late filing and displays filed accounting years", () => {
-    render(
-      <ConformiteComptableFondationContent
-        conformiteComptable={conformiteComptable}
-      />
-    );
-    expect(screen.getByText("En défaut")).toBeTruthy();
-    expect(screen.getByText("2023, 2022")).toBeTruthy();
-    expect(screen.getByText(/signale un retard/)).toBeTruthy();
+    expect(screen.queryByText("Appel à la générosité publique")).toBeNull();
+    expect(screen.queryByText("Financements étrangers")).toBeNull();
   });
 });

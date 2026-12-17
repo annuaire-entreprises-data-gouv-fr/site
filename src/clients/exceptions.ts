@@ -92,7 +92,7 @@ export class HttpUnauthorizedError extends HttpError {
 }
 
 export class HttpForbiddenError extends HttpError {
-  constructor(message: string, options?: ErrorOptions) {
+  constructor(message: string, options?: HttpErrorOptions) {
     super(message, 403, options);
     this.name = "HttpForbiddenError";
   }

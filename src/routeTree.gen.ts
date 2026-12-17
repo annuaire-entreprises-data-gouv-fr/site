@@ -106,6 +106,7 @@ import { Route as ApiAuthFranceConnectLogoutRouteImport } from './routes/api/aut
 import { Route as ApiAuthFranceConnectLogoutCallbackRouteImport } from './routes/api/auth/france-connect/logout-callback'
 import { Route as ApiShareButtonSlugRouteImport } from './routes/api/share/button/$slug'
 import { Route as ApiDownloadEspaceAgentDocumentsSlugRouteImport } from './routes/api/download/espace-agent/documents/$slug'
+import { Route as ApiDownloadEspaceAgentFondationsSlugRouteImport } from './routes/api/download/espace-agent/fondations/$slug'
 
 const HeaderCompteRouteRoute = HeaderCompteRouteRouteImport.update({
   id: '/_header-compte',
@@ -644,6 +645,12 @@ const ApiDownloadEspaceAgentDocumentsSlugRoute =
     path: '/api/download/espace-agent/documents/$slug',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiDownloadEspaceAgentFondationsSlugRoute =
+  ApiDownloadEspaceAgentFondationsSlugRouteImport.update({
+    id: '/api/download/espace-agent/fondations/$slug',
+    path: '/api/download/espace-agent/fondations/$slug',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof HeaderHomeIndexRoute
@@ -735,6 +742,7 @@ export interface FileRoutesByFullPath {
   '/faq/modifier/': typeof HeaderDefaultFaqModifierIndexRoute
   '/formulaire/nps/': typeof HeaderMinimalFormulaireNpsIndexRoute
   '/api/download/espace-agent/documents/$slug': typeof ApiDownloadEspaceAgentDocumentsSlugRoute
+  '/api/download/espace-agent/fondations/$slug': typeof ApiDownloadEspaceAgentFondationsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof HeaderHomeIndexRoute
@@ -824,6 +832,7 @@ export interface FileRoutesByTo {
   '/faq/modifier': typeof HeaderDefaultFaqModifierIndexRoute
   '/formulaire/nps': typeof HeaderMinimalFormulaireNpsIndexRoute
   '/api/download/espace-agent/documents/$slug': typeof ApiDownloadEspaceAgentDocumentsSlugRoute
+  '/api/download/espace-agent/fondations/$slug': typeof ApiDownloadEspaceAgentFondationsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -924,6 +933,7 @@ export interface FileRoutesById {
   '/_header-default/faq/modifier/': typeof HeaderDefaultFaqModifierIndexRoute
   '/_header-minimal/formulaire/nps/': typeof HeaderMinimalFormulaireNpsIndexRoute
   '/api/download/espace-agent/documents/$slug': typeof ApiDownloadEspaceAgentDocumentsSlugRoute
+  '/api/download/espace-agent/fondations/$slug': typeof ApiDownloadEspaceAgentFondationsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -1017,6 +1027,7 @@ export interface FileRouteTypes {
     | '/faq/modifier/'
     | '/formulaire/nps/'
     | '/api/download/espace-agent/documents/$slug'
+    | '/api/download/espace-agent/fondations/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -1106,6 +1117,7 @@ export interface FileRouteTypes {
     | '/faq/modifier'
     | '/formulaire/nps'
     | '/api/download/espace-agent/documents/$slug'
+    | '/api/download/espace-agent/fondations/$slug'
   id:
     | '__root__'
     | '/_header-compte'
@@ -1205,6 +1217,7 @@ export interface FileRouteTypes {
     | '/_header-default/faq/modifier/'
     | '/_header-minimal/formulaire/nps/'
     | '/api/download/espace-agent/documents/$slug'
+    | '/api/download/espace-agent/fondations/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1239,6 +1252,7 @@ export interface RootRouteChildren {
   ApiAuthFranceConnectLogoutCallbackRoute: typeof ApiAuthFranceConnectLogoutCallbackRoute
   ApiShareButtonSlugRoute: typeof ApiShareButtonSlugRoute
   ApiDownloadEspaceAgentDocumentsSlugRoute: typeof ApiDownloadEspaceAgentDocumentsSlugRoute
+  ApiDownloadEspaceAgentFondationsSlugRoute: typeof ApiDownloadEspaceAgentFondationsSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1922,6 +1936,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiDownloadEspaceAgentDocumentsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/download/espace-agent/fondations/$slug': {
+      id: '/api/download/espace-agent/fondations/$slug'
+      path: '/api/download/espace-agent/fondations/$slug'
+      fullPath: '/api/download/espace-agent/fondations/$slug'
+      preLoaderRoute: typeof ApiDownloadEspaceAgentFondationsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -2216,6 +2237,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiShareButtonSlugRoute: ApiShareButtonSlugRoute,
   ApiDownloadEspaceAgentDocumentsSlugRoute:
     ApiDownloadEspaceAgentDocumentsSlugRoute,
+  ApiDownloadEspaceAgentFondationsSlugRoute:
+    ApiDownloadEspaceAgentFondationsSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,9 +1,10 @@
 import { TwoColumnTable } from "#/components/table/simple";
-import type { IFondationsRestreintes } from "#/models/espace-agent/fondations-restreintes/types";
+import type {
+  IDirigeantFondation,
+  IFondationsRestreintes,
+} from "#/models/espace-agent/fondations-restreintes/types";
 import { formatDateLong } from "#/utils/helpers";
 import styles from "./styles.module.css";
-
-type DirigeantFondation = IFondationsRestreintes["dirigeants"][number];
 
 export const NoDirigeantsFondation = () => (
   <p>Aucun dirigeant n’a été retrouvé pour cette fondation.</p>
@@ -12,25 +13,14 @@ export const NoDirigeantsFondation = () => (
 function DirigeantFondationCard({
   dirigeant,
 }: {
-  dirigeant: DirigeantFondation;
+  dirigeant: IDirigeantFondation;
 }) {
   const nomComplet = [dirigeant.prenom, dirigeant.nom?.toUpperCase()]
     .filter(Boolean)
     .join(" ");
-  const adresse = dirigeant.adresseDomiciliation;
   const adresseComplete = [
-    adresse?.adresseComplete ||
-      [
-        adresse?.complement,
-        [adresse?.numeroVoie, adresse?.typeVoie, adresse?.libelleVoie]
-          .filter(Boolean)
-          .join(" "),
-        adresse?.distribution,
-        [adresse?.codePostal, adresse?.commune].filter(Boolean).join(" "),
-      ]
-        .filter(Boolean)
-        .join(", "),
-    adresse?.pays,
+    dirigeant.adresseDomiciliation?.adresseComplete,
+    dirigeant.adresseDomiciliation?.pays,
   ]
     .filter(Boolean)
     .join(", ");
@@ -61,13 +51,6 @@ function DirigeantFondationCard({
     ["Pays de résidence", dirigeant.paysResidence],
     ["Adresse de domiciliation", adresseComplete],
   ].filter(([, value]) => value);
-  const { personneMorale } = dirigeant;
-  const representation = [
-    ["Dénomination", personneMorale?.nom],
-    ["Type d’organisme", personneMorale?.type],
-    ["Identifiant", personneMorale?.identifiant],
-    ["Pays", personneMorale?.pays],
-  ].filter(([, value]) => value);
 
   return (
     <article className={styles.dirigeant}>
@@ -77,31 +60,32 @@ function DirigeantFondationCard({
       ) : (
         <p>Aucune information complémentaire renseignée.</p>
       )}
-      {representation.length > 0 && (
-        <>
-          <h4>Personne morale représentée</h4>
-          <TwoColumnTable body={representation} />
-        </>
-      )}
     </article>
   );
 }
 
 export function DirigeantsFondationContent({
   dirigeants,
-}: Pick<IFondationsRestreintes, "dirigeants">) {
-  if (dirigeants.length === 0) {
+  beneficiairesEffectifs,
+}: Pick<IFondationsRestreintes, "dirigeants" | "beneficiairesEffectifs">) {
+  const personnes = beneficiairesEffectifs ?? dirigeants;
+
+  if (personnes.length === 0) {
     return <NoDirigeantsFondation />;
   }
+
+  const currentDirigeants = personnes.filter(
+    (dirigeant) => !dirigeant.dateSortieFonction
+  );
+  const plural = currentDirigeants.length > 1 ? "s" : "";
 
   return (
     <>
       <p>
-        {dirigeants.length} dirigeant{dirigeants.length > 1 ? "s" : ""}{" "}
-        enregistré{dirigeants.length > 1 ? "s" : ""} au Répertoire national des
-        fondations (RNF).
+        {currentDirigeants.length} dirigeant{plural} en fonction enregistré
+        {plural} au Répertoire national des fondations (RNF).
       </p>
-      {dirigeants.map((dirigeant, index) => (
+      {personnes.map((dirigeant, index) => (
         <DirigeantFondationCard
           dirigeant={dirigeant}
           key={`${dirigeant.nom}-${dirigeant.prenom}-${dirigeant.dateEntreeFonction}-${index}`}

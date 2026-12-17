@@ -149,7 +149,13 @@ describe("RNF documents", () => {
           "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
       },
     ];
-    render(<DocumentsFondationContent documents={documents} />);
+    render(
+      <DocumentsFondationContent
+        documents={documents}
+        idRnf={fondation.id}
+        useCase={UseCase.marches}
+      />
+    );
     const rows = screen.getAllByRole("row");
     expect(rows[1].textContent).toContain("Récent.docx");
     expect(rows[2].textContent).toContain("Ancien.pdf");
@@ -160,10 +166,27 @@ describe("RNF documents", () => {
     expect(screen.queryByRole("link")).toBeNull();
   });
 
+  it("links each identified document to the server download route", () => {
+    render(
+      <DocumentsFondationContent
+        documents={[{ id: "7e7867b6-8fe0", nomOriginal: "Statuts.pdf" }, {}]}
+        idRnf={fondation.id}
+        useCase={UseCase.fraude}
+      />
+    );
+    const links = screen.getAllByRole("link", { name: "Télécharger" });
+    expect(links).toHaveLength(1);
+    expect(links[0].getAttribute("href")).toBe(
+      "/api/download/espace-agent/fondations/075-FRUP-00194-01?document=7e7867b6-8fe0&useCase=D%C3%A9tection+de+la+fraude"
+    );
+  });
+
   it("handles missing metadata and unknown file formats", () => {
     render(
       <DocumentsFondationContent
         documents={[{}, { id: "document-42", typeMime: "application/custom" }]}
+        idRnf={fondation.id}
+        useCase={UseCase.autre}
       />
     );
     expect(screen.getAllByRole("row")).toHaveLength(3);
@@ -172,7 +195,13 @@ describe("RNF documents", () => {
   });
 
   it("shows an empty state instead of an empty table", () => {
-    render(<DocumentsFondationContent documents={[]} />);
+    render(
+      <DocumentsFondationContent
+        documents={[]}
+        idRnf={fondation.id}
+        useCase={UseCase.autre}
+      />
+    );
     expect(screen.getByText(/Aucun document/)).toBeTruthy();
     expect(screen.queryByRole("table")).toBeNull();
   });
