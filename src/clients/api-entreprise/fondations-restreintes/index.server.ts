@@ -59,9 +59,18 @@ export const mapToDomainObject = ({
     fonction: dirigeant.fonction,
     qualite: dirigeant.qualite,
   })),
-  beneficiairesEffectifs: data.beneficiaires_effectifs
-    ? data.beneficiaires_effectifs.map(mapDirigeant)
-    : null,
+  beneficiairesEffectifs:
+    data.beneficiaires_effectifs && data.beneficiaires_effectifs.length > 0
+      ? data.beneficiaires_effectifs.map(mapDirigeant).sort((a, b) => {
+          if (a.dateSortieFonction && !b.dateSortieFonction) {
+            return 1;
+          }
+          if (!a.dateSortieFonction && b.dateSortieFonction) {
+            return -1;
+          }
+          return 0;
+        })
+      : null,
   filiation: data.filiation.map((lien) => ({
     typeOperation: lien.type_operation,
     identifiant: lien.identifiant,
@@ -82,5 +91,6 @@ export const mapToDomainObject = ({
     taille: document.taille,
     dateEffet: document.date_effet,
     dateDepot: document.date_depot,
+    url: document.url,
   })),
 });

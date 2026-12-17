@@ -74,13 +74,16 @@ export function DirigeantsFondationContent({
     return <NoDirigeantsFondation />;
   }
 
-  const plural = personnes.length > 1 ? "s" : "";
+  const currentDirigeants = personnes.filter(
+    (dirigeant) => !dirigeant.dateSortieFonction
+  );
+  const plural = currentDirigeants.length > 1 ? "s" : "";
 
   return (
     <>
       <p>
-        {personnes.length} dirigeant{plural} en fonction enregistré{plural} au
-        Répertoire national des fondations (RNF).
+        {currentDirigeants.length} dirigeant{plural} en fonction enregistré
+        {plural} au Répertoire national des fondations (RNF).
       </p>
       {personnes.map((dirigeant, index) => (
         <DirigeantFondationCard
