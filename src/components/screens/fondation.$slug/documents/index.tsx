@@ -30,7 +30,13 @@ function ProtectedDocumentsFondationSection({
       sources={sources}
       title={title}
     >
-      {({ documents }) => <DocumentsFondationContent documents={documents} />}
+      {({ documents }) => (
+        <DocumentsFondationContent
+          documents={documents}
+          idRnf={fondation.id}
+          useCase={useCase}
+        />
+      )}
     </AsyncDataSectionClient>
   );
 }

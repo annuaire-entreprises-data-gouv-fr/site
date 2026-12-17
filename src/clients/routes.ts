@@ -2,6 +2,7 @@ const routes = {
   espaceAgent: {
     documents: {
       download: "/api/download/espace-agent/documents/",
+      fondationDownload: "/api/download/espace-agent/fondations/",
       inpiPdf: "/api/inpi-pdf",
     },
   },

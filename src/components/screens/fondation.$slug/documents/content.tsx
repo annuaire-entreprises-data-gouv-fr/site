@@ -1,6 +1,9 @@
+import routes from "#/clients/routes";
 import NonRenseigne from "#/components/non-renseigne";
 import { FullTable } from "#/components/table/full";
+import ButtonLink from "#/components-ui/button";
 import type { IFondationsRestreintes } from "#/models/espace-agent/fondations-restreintes/types";
+import type { UseCase } from "#/models/use-cases";
 import { formatDateLong } from "#/utils/helpers";
 
 const documentFormats: Record<string, string> = {
@@ -18,9 +21,23 @@ export const NoDocumentsFondation = () => (
   <p>Aucun document n’a été retrouvé pour cette fondation dans le RNF.</p>
 );
 
+export const fondationDocumentDownloadUrl = (
+  idRnf: string,
+  documentId: string,
+  useCase: UseCase
+) =>
+  `${routes.espaceAgent.documents.fondationDownload}${encodeURIComponent(idRnf)}?${new URLSearchParams(
+    { document: documentId, useCase }
+  )}`;
+
 export function DocumentsFondationContent({
   documents,
-}: Pick<IFondationsRestreintes, "documents">) {
+  idRnf,
+  useCase,
+}: Pick<IFondationsRestreintes, "documents"> & {
+  idRnf: string;
+  useCase: UseCase;
+}) {
   if (documents.length === 0) {
     return <NoDocumentsFondation />;
   }
@@ -50,8 +67,26 @@ export function DocumentsFondationContent({
           ) : (
             <NonRenseigne />
           ),
+          document.id ? (
+            <ButtonLink
+              alt
+              small
+              target="_blank"
+              to={fondationDocumentDownloadUrl(idRnf, document.id, useCase)}
+            >
+              Télécharger
+            </ButtonLink>
+          ) : (
+            <NonRenseigne />
+          ),
         ])}
-        head={["Document", "Type de document", "Date de dépôt", "Format"]}
+        head={[
+          "Document",
+          "Type de document",
+          "Date de dépôt",
+          "Format",
+          "Lien",
+        ]}
         verticalAlign="top"
       />
     </>

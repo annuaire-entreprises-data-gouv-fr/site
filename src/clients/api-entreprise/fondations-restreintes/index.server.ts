@@ -91,6 +91,5 @@ export const mapToDomainObject = ({
     taille: document.taille,
     dateEffet: document.date_effet,
     dateDepot: document.date_depot,
-    url: document.url,
   })),
 });
