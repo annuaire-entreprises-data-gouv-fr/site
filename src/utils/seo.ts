@@ -10,9 +10,6 @@ interface Metadata {
     canonical?: string;
   };
   description?: string;
-  formatDetection?: {
-    telephone?: boolean;
-  };
   openGraph?: {
     title?: string;
     description?: string;
@@ -56,8 +53,6 @@ export function meta(
   obj.openGraph.images ??= OPENGRAPH_IMAGES;
   obj.openGraph.siteName = SITE_NAME;
 
-  obj.formatDetection = { telephone: false };
-
   if (typeof obj.alternates?.canonical === "string") {
     obj.openGraph.url ??= obj.alternates.canonical;
   }
@@ -71,6 +66,12 @@ export function meta(
     {
       name: "viewport",
       content: "width=device-width, initial-scale=1",
+    },
+    {
+      // Safari (iOS) turns numbers that look like phone numbers (siren,
+      // siret...) into links before hydration, which then fails
+      name: "format-detection",
+      content: "telephone=no",
     },
     {
       title: obj.title,
