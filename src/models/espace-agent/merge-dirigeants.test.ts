@@ -2,6 +2,62 @@ import type { IDirigeants } from "#/models/rne/types";
 import { mergeDirigeants } from "./utils";
 
 describe("mergeDirigeants", () => {
+  const dirigeant: IDirigeants[number] = {
+    sexe: "M",
+    nom: "DOE",
+    prenom: "John",
+    prenoms: "John",
+    role: "Président",
+    lieuNaissance: "Paris",
+    dateNaissance: "1980-01-01",
+    estDemissionnaire: false,
+    dateDemission: null,
+  };
+
+  it.each([
+    {
+      source: "RNE",
+      rcs: [],
+      rne: [dirigeant],
+      isInIg: false,
+      isInInpi: true,
+    },
+    {
+      source: "RCS",
+      rcs: [dirigeant],
+      rne: [],
+      isInIg: true,
+      isInInpi: false,
+    },
+  ])(
+    "marks the director and role as $source only",
+    ({ rcs, rne, isInIg, isInInpi }) => {
+      expect(mergeDirigeants({ rcs, rne })).toEqual([
+        expect.objectContaining({
+          isInIg,
+          isInInpi,
+          roles: [{ label: "Président", isInIg, isInInpi }],
+        }),
+      ]);
+    }
+  );
+
+  it("keeps two RNE-only rows for the same dirigeant", () => {
+    const merged = mergeDirigeants({
+      rcs: [],
+      rne: [dirigeant, { ...dirigeant, role: "Directeur Général" }],
+    });
+
+    expect(merged).toHaveLength(2);
+    expect(merged.map(({ role }) => role)).toEqual([
+      "Président",
+      "Directeur Général",
+    ]);
+    for (const row of merged) {
+      expect(row).toMatchObject({ isInIg: false, isInInpi: true });
+    }
+  });
+
   it("same dirigeant, two roles, one source", () => {
     const dirigeantsRCS: IDirigeants = [
       {
@@ -32,11 +88,20 @@ describe("mergeDirigeants", () => {
 
     const merged = mergeDirigeants({ rcs: dirigeantsRCS, rne: dirigeantsRNE });
 
-    expect(merged).toHaveLength(1);
+    expect(merged).toHaveLength(2);
     expect(merged[0]).toEqual(
       expect.objectContaining({ isInIg: true, isInInpi: false })
     );
     expect(merged[0].roles).toEqual(
+      expect.arrayContaining([
+        { label: "Président", isInIg: true, isInInpi: false },
+        { label: "Directeur Général", isInIg: true, isInInpi: false },
+      ])
+    );
+    expect(merged[1]).toEqual(
+      expect.objectContaining({ isInIg: true, isInInpi: false })
+    );
+    expect(merged[1].roles).toEqual(
       expect.arrayContaining([
         { label: "Président", isInIg: true, isInInpi: false },
         { label: "Directeur Général", isInIg: true, isInInpi: false },
@@ -117,11 +182,19 @@ describe("mergeDirigeants", () => {
 
     const merged = mergeDirigeants({ rcs: dirigeantsRCS, rne: dirigeantsRNE });
 
-    expect(merged).toHaveLength(1);
+    expect(merged).toHaveLength(2);
     expect(merged[0]).toEqual(
       expect.objectContaining({ isInIg: true, isInInpi: false })
     );
     expect(merged[0].roles).toEqual(
+      expect.arrayContaining([
+        { label: "Président", isInIg: true, isInInpi: false },
+      ])
+    );
+    expect(merged[1]).toEqual(
+      expect.objectContaining({ isInIg: true, isInInpi: false })
+    );
+    expect(merged[1].roles).toEqual(
       expect.arrayContaining([
         { label: "Président", isInIg: true, isInInpi: false },
       ])
@@ -243,6 +316,8 @@ describe("mergeDirigeants", () => {
       expect.arrayContaining([
         expect.objectContaining({
           siren: "123456789",
+          isInIg: true,
+          isInInpi: false,
           roles: [
             { label: "Directeur Général", isInIg: true, isInInpi: false },
           ],
@@ -250,6 +325,8 @@ describe("mergeDirigeants", () => {
         expect.objectContaining({
           nom: "DOE",
           prenoms: "John",
+          isInIg: false,
+          isInInpi: true,
           roles: [{ label: "Président", isInIg: false, isInInpi: true }],
         }),
       ])
@@ -294,12 +371,16 @@ describe("mergeDirigeants", () => {
           nom: "SMITH",
           prenom: "Jane",
           prenoms: "Jane",
+          isInIg: true,
+          isInInpi: false,
           roles: [{ label: "CTO", isInIg: true, isInInpi: false }],
         }),
         expect.objectContaining({
           nom: "DOE",
           prenom: "John",
           prenoms: "John",
+          isInIg: false,
+          isInInpi: true,
           roles: [{ label: "CEO", isInIg: false, isInInpi: true }],
         }),
       ])
