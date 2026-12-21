@@ -6,10 +6,7 @@ import { isProtectedSiren } from "#/models/protected-siren";
 import { verifySiren } from "#/utils/helpers";
 
 export type IHidePersonalDataRequest =
-  | "PENDING"
-  | "CREATED"
-  | "ACCEPTED"
-  | "DENIED";
+  "PENDING" | "CREATED" | "ACCEPTED" | "DENIED";
 
 export async function requestSirenProtection(
   siren: string,
