@@ -5,6 +5,7 @@ import { Exception } from "#/models/exceptions";
 import { formatDate, type Siren } from "#/utils/helpers";
 import { getFiscalYear } from "#/utils/helpers/formatting/format-fiscal-year";
 import { logWarningInSentry } from "#/utils/sentry";
+import { frenchLongDateToIso } from "./parse-french-date";
 
 type IBodaccRecords = IBodaccA | IBodaccB | IBodaccC;
 
@@ -96,7 +97,7 @@ const extractProcedure = (annonce: IBodaccRecords): any | undefined => {
       const isProcedure = annonce.familleavis_lib === "Procédures collectives";
       if (isProcedure) {
         return {
-          date: jugement.date,
+          date: frenchLongDateToIso(jugement.date),
           details: jugement.nature,
         };
       }
