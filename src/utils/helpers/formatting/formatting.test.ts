@@ -1,6 +1,7 @@
 import {
   escapeString,
   formatAdresse,
+  formatAge,
   formatCurrency,
   formatDate,
   formatDateLong,
@@ -164,5 +165,31 @@ describe("Check formatDate", () => {
     expect(formatDate("2025-12-06")).toBe("06/12/2025");
     expect(formatDate("2025-12-05T23:30:00Z")).toBe("05/12/2025");
     expect(formatDate("2025-12-06T00:30:00+01:00")).toBe("05/12/2025");
+  });
+});
+
+describe("Check formatAge", () => {
+  // Browsers west of UTC read the first day of a month as the previous
+  // month: run in such a time zone whatever the machine's
+  const initialTimeZone = process.env.TZ;
+  beforeAll(() => {
+    process.env.TZ = "America/Martinique";
+  });
+  afterAll(() => {
+    process.env.TZ = initialTimeZone;
+  });
+
+  test("Age is computed from the given date", () => {
+    const now = new Date("2026-12-22T08:00:00Z");
+    expect(formatAge("2001-08-23", now)).toBe("25 ans");
+    expect(formatAge("2025-12-01", now)).toBe("1 an");
+    expect(formatAge("2026-09-01", now)).toBe("3 mois");
+    expect(formatAge("2026-12-01", now)).toBeUndefined();
+  });
+
+  test("Age does not depend on the time zone", () => {
+    expect(formatAge("2026-09-01", new Date("2026-12-15T12:00:00Z"))).toBe(
+      "3 mois"
+    );
   });
 });

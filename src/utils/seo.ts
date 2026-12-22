@@ -74,6 +74,12 @@ export function meta(
       content: "telephone=no",
     },
     {
+      // Chrome (iOS) wraps addresses, dates... in <chrome_annotation> elements,
+      // sometimes before hydration, which then fails
+      name: "chrome",
+      content: "nointentdetection",
+    },
+    {
       title: obj.title,
     },
     {

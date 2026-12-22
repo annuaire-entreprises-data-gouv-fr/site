@@ -1,6 +1,7 @@
 import type React from "react";
 import { Link } from "#/components/link";
 import FAQLink from "#/components-ui/faq-link";
+import { useRenderDate } from "#/hooks/use-render-date";
 import { estNonDiffusibleStrict } from "#/models/core/diffusion";
 import { estActif, IETATADMINSTRATIF } from "#/models/core/etat-administratif";
 import type { IEtablissement, IUniteLegale } from "#/models/core/types";
@@ -34,13 +35,14 @@ export const EtablissementDescription: React.FC<IProps> = ({
   etablissement,
   uniteLegale,
 }) => {
+  const renderDate = useRenderDate();
   const ageCreation = etablissement.dateCreation
-    ? formatAge(etablissement.dateCreation)
+    ? formatAge(etablissement.dateCreation, renderDate)
     : null;
 
   const ageFermeture =
     etablissement.dateFermeture && !estActif(etablissement)
-      ? formatAge(etablissement.dateFermeture)
+      ? formatAge(etablissement.dateFermeture, renderDate)
       : null;
 
   return (

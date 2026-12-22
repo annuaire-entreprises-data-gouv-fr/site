@@ -5,6 +5,7 @@ import { Warning } from "#/components-ui/alerts";
 import { Icon } from "#/components-ui/icon/wrapper";
 import DataSourcesTooltip from "#/components-ui/information-tooltip/data-sources-tooltip";
 import Logo from "#/components-ui/logo";
+import { useRenderDate } from "#/hooks/use-render-date";
 import { administrationsMetaData } from "#/models/administrations";
 import type { EAdministration } from "#/models/administrations/e-administration";
 import constants from "#/models/constants";
@@ -37,8 +38,9 @@ export const Section: React.FC<PropsWithChildren<ISectionProps>> = ({
     (key) => administrationsMetaData[key]
   );
 
-  const isOld = lastModified && isTwoMonthOld(lastModified);
-  const last = lastModified || new Date();
+  const renderDate = useRenderDate();
+  const isOld = lastModified && isTwoMonthOld(lastModified, renderDate);
+  const last = lastModified || renderDate;
 
   const faqLink = dataSources.map((d) => d.slug).join("_");
 

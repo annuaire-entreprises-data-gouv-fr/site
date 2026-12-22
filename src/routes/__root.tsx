@@ -19,7 +19,8 @@ export const Route = createRootRouteWithContext<{
   loader: async () => {
     const user = await getCurrentUserFn();
 
-    return { user };
+    // see useRenderDate
+    return { user, renderedAt: new Date().toISOString() };
   },
   head: () => ({
     meta: meta({}),

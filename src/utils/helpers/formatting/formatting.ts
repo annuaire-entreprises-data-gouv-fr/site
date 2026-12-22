@@ -186,13 +186,16 @@ export const convertDateToAge = safe((d: string) => {
   return age;
 });
 
-export const formatAge = safe((date: string | Date) => {
-  const now = new Date();
+/**
+ * Age of a date, in months or years. Months are compared in UTC, like dates
+ * are formatted, so that the age does not depend on the time zone.
+ */
+export const formatAge = safe((date: string | Date, now: Date = new Date()) => {
   const then = castDate(date);
   const monthDiff =
-    now.getMonth() -
-    then.getMonth() +
-    12 * (now.getFullYear() - then.getFullYear());
+    now.getUTCMonth() -
+    then.getUTCMonth() +
+    12 * (now.getUTCFullYear() - then.getUTCFullYear());
 
   if (monthDiff >= 12) {
     const yearAge = Math.round(monthDiff / 12);
