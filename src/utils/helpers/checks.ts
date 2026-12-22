@@ -17,10 +17,10 @@ export const isPersonneMoraleFromNatureJuridique = (natureJuridique: string) =>
     isSocietePersonnePhysiqueFromNatureJuridique(natureJuridique)
   );
 
-export const isTwoMonthOld = (dateAsString: string) => {
+export const isTwoMonthOld = (dateAsString: string, now = new Date()) => {
   try {
     const date = new Date(dateAsString);
-    const timeDifference = Date.now() - date.getTime();
+    const timeDifference = now.getTime() - date.getTime();
 
     return Math.round(timeDifference / (3600 * 24 * 1000)) > 60;
   } catch {

@@ -1,5 +1,6 @@
 import type React from "react";
 import { Link } from "#/components/link";
+import { useRenderDate } from "#/hooks/use-render-date";
 import type { IUniteLegale } from "#/models/core/types";
 import {
   capitalize,
@@ -15,15 +16,16 @@ import styles from "./styles.module.css";
 export const UniteLegaleDescription: React.FC<{
   uniteLegale: IUniteLegale;
 }> = ({ uniteLegale }) => {
+  const renderDate = useRenderDate();
   const ageCreation =
-    uniteLegale.dateCreation && new Date(uniteLegale.dateCreation) < new Date()
-      ? formatAge(uniteLegale.dateCreation)
+    uniteLegale.dateCreation && new Date(uniteLegale.dateCreation) < renderDate
+      ? formatAge(uniteLegale.dateCreation, renderDate)
       : null;
 
   const ageFermeture =
     uniteLegale.dateFermeture &&
-    new Date(uniteLegale.dateFermeture) < new Date()
-      ? formatAge(uniteLegale.dateFermeture)
+    new Date(uniteLegale.dateFermeture) < renderDate
+      ? formatAge(uniteLegale.dateFermeture, renderDate)
       : null;
 
   return (

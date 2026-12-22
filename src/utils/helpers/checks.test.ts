@@ -3,6 +3,7 @@ import { IETATADMINSTRATIF } from "#/models/core/etat-administratif";
 import { createDefaultUniteLegale } from "../../models/core/types";
 import {
   isEntrepreneurIndividuelFromNatureJuridique,
+  isTwoMonthOld,
   shouldNotIndex,
 } from "./checks";
 import type { Siren } from "./siren-and-siret";
@@ -73,5 +74,13 @@ describe("Check shouldIndex", () => {
     u.complements.estPersonneMorale = true;
     u.statutDiffusion = ISTATUTDIFFUSION.PROTECTED;
     expect(shouldNotIndex(u)).toBe(false);
+  });
+});
+
+describe("Check isTwoMonthOld", () => {
+  test("Compares to the given date", () => {
+    const now = new Date("2026-12-22T08:00:00Z");
+    expect(isTwoMonthOld("2026-10-01", now)).toBe(true);
+    expect(isTwoMonthOld("2026-11-01", now)).toBe(false);
   });
 });
