@@ -5,12 +5,14 @@ import { useRnbBuildings } from "#/components/collectivite/amenagement-et-batime
 import { CollectiviteMap } from "#/components/collectivite/map";
 import { Section } from "#/components/section";
 import { EAdministration } from "#/models/administrations/e-administration";
+import { HeaderDefaultError } from "../_header-default/-error";
 import { Route as CollectiviteRoute } from "./route";
 
 export const Route = createFileRoute(
-  "/_header-default/collectivite/$slug/amenagement-et-batiment"
+  "/collectivite/$slug/amenagement-et-batiment"
 )({
   component: RouteComponent,
+  errorComponent: HeaderDefaultError,
 });
 
 function RouteComponent() {

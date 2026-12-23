@@ -12,10 +12,9 @@ import {
   EntrepriseTitleSkeleton,
 } from "#/components/screens/entreprise.$slug/skeleton";
 import { NotFound } from "#/components/screens/not-found";
-import Title from "#/components/title-section";
-import { FICHE } from "#/components/title-section/tabs";
 import { estNonDiffusibleStrict } from "#/models/core/diffusion";
 import {
+  type IUniteLegale,
   isCollectiviteTerritoriale,
   isCollectiviteTerritorialeCommune,
 } from "#/models/core/types";
@@ -31,19 +30,24 @@ import {
 import { meta } from "#/utils/seo";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "carte-facile/carte-facile.css";
+import type { ReactNode } from "react";
 import { clientGeo } from "#/clients/api-geo";
-import { CollectiviteSidenav } from "#/components/collectivite/sidenav";
+import { BannerManager } from "#/components/banner/banner-manager";
+import { NPSBanner } from "#/components/banner/nps";
+import Footer from "#/components/footer";
+import { Header } from "#/components/header/header";
+import { Question } from "#/components/question";
+import SocialNetworks from "#/components/social-network";
+import { TitleCollectivite } from "#/components/title-collectivite-section";
+import { BackToTop } from "#/components-ui/back-to-top";
 import {
   useCachedUniteLegale,
   useSeedUniteLegaleQueryCache,
 } from "#/hooks/use-unite-legale-query-cache";
 import { getFeatureFlagFn } from "#/server-functions/public/feature-flags";
-import {
-  collectiviteTheme,
-  getUniteLegaleTheme,
-} from "#/utils/get-unite-legale-theme";
+import { collectiviteTheme } from "#/utils/get-unite-legale-theme";
 import { getCodeInseeToUse } from "#/utils/helpers/collectivites";
-import { HeaderDefaultError } from "../-error";
+import { HeaderDefaultError } from "../_header-default/-error";
 
 const loadCollectivitePage = createServerFn({ method: "POST" })
   .validator(
@@ -76,7 +80,7 @@ const loadCollectivitePage = createServerFn({ method: "POST" })
     return { uniteLegale, sourcesLastModified, geoCommune };
   });
 
-export const Route = createFileRoute("/_header-default/collectivite/$slug")({
+export const Route = createFileRoute("/collectivite/$slug")({
   beforeLoad: async ({ params }) => {
     const { slug } = params;
     const sirenOrSiretSlug = extractSirenOrSiretSlugFromUrl(slug);
@@ -138,8 +142,32 @@ export const Route = createFileRoute("/_header-default/collectivite/$slug")({
   pendingMs: 100,
   pendingMinMs: 300,
   pendingComponent: RoutePendingComponent,
-  errorComponent: HeaderDefaultError,
-  notFoundComponent: () => <NotFound withWrapper={false} />,
+  errorComponent: ({ error }) => (
+    <>
+      <BannerManager />
+      <CollectiviteHeader />
+      <main className="fr-container">
+        <HeaderDefaultError error={error} />
+      </main>
+      <SocialNetworks />
+      <Question />
+      <Footer />
+      <BackToTop />
+    </>
+  ),
+  notFoundComponent: () => (
+    <>
+      <BannerManager />
+      <CollectiviteHeader />
+      <main className="fr-container">
+        <NotFound withWrapper={false} />
+      </main>
+      <SocialNetworks />
+      <Question />
+      <Footer />
+      <BackToTop />
+    </>
+  ),
 });
 
 function RoutePendingComponent() {
@@ -150,21 +178,14 @@ function RoutePendingComponent() {
   const cachedUniteLegale = useCachedUniteLegale(siren);
 
   return (
-    <div className="content-container" style={collectiviteTheme}>
+    <CollectiviteLayout uniteLegale={cachedUniteLegale ?? null}>
       {cachedUniteLegale ? (
-        <Title ficheType={FICHE.COLLECTIVITE} uniteLegale={cachedUniteLegale} />
+        <TitleCollectivite uniteLegale={cachedUniteLegale} />
       ) : (
         <EntrepriseTitleSkeleton />
       )}
-      <div className="fr-grid-row fr-grid-row--gutters fr-mt-4w">
-        <div className="fr-col-12 fr-col-md-9">
-          <EntrepriseSectionsSkeleton />
-        </div>
-        <div className="fr-col-12 fr-col-md-3">
-          <CollectiviteSidenav slug={siren} />
-        </div>
-      </div>
-    </div>
+      <EntrepriseSectionsSkeleton />
+    </CollectiviteLayout>
   );
 }
 
@@ -174,20 +195,48 @@ function RouteComponent() {
   useSeedUniteLegaleQueryCache(uniteLegale);
 
   return (
-    <div className="content-container" style={getUniteLegaleTheme(uniteLegale)}>
-      <Title ficheType={FICHE.COLLECTIVITE} uniteLegale={uniteLegale} />
+    <CollectiviteLayout uniteLegale={uniteLegale}>
+      <TitleCollectivite uniteLegale={uniteLegale} />
       {estNonDiffusibleStrict(uniteLegale) ? (
         <NonDiffusibleStrictSection />
       ) : (
-        <div className="fr-grid-row fr-grid-row--gutters fr-mt-4w">
-          <div className="fr-col-12 fr-col-md-9">
-            <Outlet />
-          </div>
-          <div className="fr-col-12 fr-col-md-3">
-            <CollectiviteSidenav slug={uniteLegale.siren} />
-          </div>
-        </div>
+        <Outlet />
       )}
-    </div>
+    </CollectiviteLayout>
+  );
+}
+
+function CollectiviteLayout({
+  children,
+  uniteLegale: _,
+}: {
+  children: ReactNode;
+  uniteLegale: IUniteLegale | null;
+}) {
+  return (
+    <>
+      <NPSBanner />
+      <BannerManager />
+      <CollectiviteHeader />
+      <main className="fr-container" style={collectiviteTheme}>
+        <div className="content-container">{children}</div>
+      </main>
+      <SocialNetworks />
+      <Question />
+      <Footer />
+      <BackToTop />
+    </>
+  );
+}
+
+function CollectiviteHeader() {
+  return (
+    <Header
+      searchPath="/rechercher/collectivites"
+      searchPlaceholder="Chercher une collectivité"
+      useAgentBanner={true}
+      useAgentCTA={true}
+      useSearchBar={true}
+    />
   );
 }

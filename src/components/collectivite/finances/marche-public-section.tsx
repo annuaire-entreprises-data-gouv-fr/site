@@ -14,9 +14,7 @@ import { EAdministration } from "#/models/administrations/e-administration";
 import type { ICollectiviteTerritoriale } from "#/models/core/types";
 import { formatCurrency, formatDate } from "#/utils/helpers";
 
-const financesRoute = getRouteApi(
-  "/_header-default/collectivite/$slug/finances"
-);
+const financesRoute = getRouteApi("/collectivite/$slug/finances");
 
 const NoMarchePublic = ({
   uniteLegale,

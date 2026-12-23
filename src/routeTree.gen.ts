@@ -34,6 +34,7 @@ import { Route as ApiFeatureFlagsRouteImport } from './routes/api/feature-flags'
 import { Route as ApiHidePersonalDataRouteImport } from './routes/api/hide-personal-data'
 import { Route as ApiInpiPdfRouteImport } from './routes/api/inpi-pdf'
 import { Route as ApiProtectedSirenRouteImport } from './routes/api/protected-siren'
+import { Route as CollectiviteSlugRouteRouteImport } from './routes/collectivite.$slug/route'
 import { Route as EntrepriseSlugRouteRouteImport } from './routes/entreprise.$slug/route'
 import { Route as FondationSlugRouteRouteImport } from './routes/fondation.$slug/route'
 import { Route as HeaderCompteCompteAccueilRouteImport } from './routes/_header-compte/compte.accueil'
@@ -45,7 +46,6 @@ import { Route as HeaderDefaultAProposCommentCaMarcheRouteImport } from './route
 import { Route as HeaderDefaultAProposDonneesExtraitKbisRouteImport } from './routes/_header-default/a-propos/donnees-extrait-kbis'
 import { Route as HeaderDefaultAdministrationIndexRouteImport } from './routes/_header-default/administration.index'
 import { Route as HeaderDefaultAdministrationSlugRouteImport } from './routes/_header-default/administration.$slug'
-import { Route as HeaderDefaultCollectiviteSlugRouteRouteImport } from './routes/_header-default/collectivite.$slug/route'
 import { Route as HeaderDefaultDefinitionsIndexRouteImport } from './routes/_header-default/definitions.index'
 import { Route as HeaderDefaultDefinitionsSlugRouteImport } from './routes/_header-default/definitions.$slug'
 import { Route as HeaderDefaultDonneesApiEntreprisesRouteImport } from './routes/_header-default/donnees.api-entreprises'
@@ -63,10 +63,16 @@ import { Route as HeaderPublicAProposStatsRouteImport } from './routes/_header-p
 import { Route as HeaderPublicDonneesApiRouteImport } from './routes/_header-public/donnees.api'
 import { Route as HeaderSearchRechercherIndexRouteImport } from './routes/_header-search/rechercher/index'
 import { Route as HeaderSearchRechercherCarteRouteImport } from './routes/_header-search/rechercher/carte'
+import { Route as HeaderSearchRechercherCollectivitesRouteImport } from './routes/_header-search/rechercher/collectivites'
 import { Route as HeaderSearchRechercherFondationsRouteImport } from './routes/_header-search/rechercher/fondations'
 import { Route as ApiFeedbackNpsRouteImport } from './routes/api/feedback/nps'
 import { Route as ApiPingSlugRouteImport } from './routes/api/ping/$slug'
 import { Route as ApiTestSessionRouteImport } from './routes/api/test/session'
+import { Route as CollectiviteSlugAmenagementEtBatimentRouteImport } from './routes/collectivite.$slug/amenagement-et-batiment'
+import { Route as CollectiviteSlugEconomieLocaleRouteImport } from './routes/collectivite.$slug/economie-locale'
+import { Route as CollectiviteSlugFinancesRouteImport } from './routes/collectivite.$slug/finances'
+import { Route as CollectiviteSlugIdentiteRouteImport } from './routes/collectivite.$slug/identite'
+import { Route as CollectiviteSlugUrbanismeRouteImport } from './routes/collectivite.$slug/urbanisme'
 import { Route as EntrepriseSlugIndexRouteImport } from './routes/entreprise.$slug/index'
 import { Route as EntrepriseSlugAnnoncesRouteImport } from './routes/entreprise.$slug/annonces'
 import { Route as EntrepriseSlugDirigeantsRouteImport } from './routes/entreprise.$slug/dirigeants'
@@ -87,11 +93,6 @@ import { Route as HeaderConnexionConnexionHabilitationPrestatairesRouteImport } 
 import { Route as HeaderConnexionConnexionHabilitationRefuseeRouteImport } from './routes/_header-connexion/connexion.habilitation.refusee'
 import { Route as HeaderConnexionConnexionHabilitationRequiseRouteImport } from './routes/_header-connexion/connexion.habilitation.requise'
 import { Route as HeaderDefaultAProposEquipeIndexRouteImport } from './routes/_header-default/a-propos/equipe/index'
-import { Route as HeaderDefaultCollectiviteSlugAmenagementEtBatimentRouteImport } from './routes/_header-default/collectivite.$slug/amenagement-et-batiment'
-import { Route as HeaderDefaultCollectiviteSlugEconomieLocaleRouteImport } from './routes/_header-default/collectivite.$slug/economie-locale'
-import { Route as HeaderDefaultCollectiviteSlugFinancesRouteImport } from './routes/_header-default/collectivite.$slug/finances'
-import { Route as HeaderDefaultCollectiviteSlugIdentiteRouteImport } from './routes/_header-default/collectivite.$slug/identite'
-import { Route as HeaderDefaultCollectiviteSlugUrbanismeRouteImport } from './routes/_header-default/collectivite.$slug/urbanisme'
 import { Route as HeaderDefaultErreurIntrouvableSlugRouteImport } from './routes/_header-default/erreur.introuvable.$slug'
 import { Route as HeaderDefaultFaqModifierIndexRouteImport } from './routes/_header-default/faq.modifier.index'
 import { Route as HeaderDefaultFaqModifierSlugRouteImport } from './routes/_header-default/faq.modifier.$slug'
@@ -230,6 +231,11 @@ const ApiProtectedSirenRoute = ApiProtectedSirenRouteImport.update({
   path: '/api/protected-siren',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CollectiviteSlugRouteRoute = CollectiviteSlugRouteRouteImport.update({
+  id: '/collectivite/$slug',
+  path: '/collectivite/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EntrepriseSlugRouteRoute = EntrepriseSlugRouteRouteImport.update({
   id: '/entreprise/$slug',
   path: '/entreprise/$slug',
@@ -292,12 +298,6 @@ const HeaderDefaultAdministrationSlugRoute =
   HeaderDefaultAdministrationSlugRouteImport.update({
     id: '/administration/$slug',
     path: '/administration/$slug',
-    getParentRoute: () => HeaderDefaultRouteRoute,
-  } as any)
-const HeaderDefaultCollectiviteSlugRouteRoute =
-  HeaderDefaultCollectiviteSlugRouteRouteImport.update({
-    id: '/collectivite/$slug',
-    path: '/collectivite/$slug',
     getParentRoute: () => HeaderDefaultRouteRoute,
   } as any)
 const HeaderDefaultDefinitionsIndexRoute =
@@ -400,6 +400,12 @@ const HeaderSearchRechercherCarteRoute =
     path: '/rechercher/carte',
     getParentRoute: () => HeaderSearchRouteRoute,
   } as any)
+const HeaderSearchRechercherCollectivitesRoute =
+  HeaderSearchRechercherCollectivitesRouteImport.update({
+    id: '/rechercher/collectivites',
+    path: '/rechercher/collectivites',
+    getParentRoute: () => HeaderSearchRouteRoute,
+  } as any)
 const HeaderSearchRechercherFondationsRoute =
   HeaderSearchRechercherFondationsRouteImport.update({
     id: '/rechercher/fondations',
@@ -421,6 +427,36 @@ const ApiTestSessionRoute = ApiTestSessionRouteImport.update({
   path: '/api/test/session',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CollectiviteSlugAmenagementEtBatimentRoute =
+  CollectiviteSlugAmenagementEtBatimentRouteImport.update({
+    id: '/amenagement-et-batiment',
+    path: '/amenagement-et-batiment',
+    getParentRoute: () => CollectiviteSlugRouteRoute,
+  } as any)
+const CollectiviteSlugEconomieLocaleRoute =
+  CollectiviteSlugEconomieLocaleRouteImport.update({
+    id: '/economie-locale',
+    path: '/economie-locale',
+    getParentRoute: () => CollectiviteSlugRouteRoute,
+  } as any)
+const CollectiviteSlugFinancesRoute =
+  CollectiviteSlugFinancesRouteImport.update({
+    id: '/finances',
+    path: '/finances',
+    getParentRoute: () => CollectiviteSlugRouteRoute,
+  } as any)
+const CollectiviteSlugIdentiteRoute =
+  CollectiviteSlugIdentiteRouteImport.update({
+    id: '/identite',
+    path: '/identite',
+    getParentRoute: () => CollectiviteSlugRouteRoute,
+  } as any)
+const CollectiviteSlugUrbanismeRoute =
+  CollectiviteSlugUrbanismeRouteImport.update({
+    id: '/urbanisme',
+    path: '/urbanisme',
+    getParentRoute: () => CollectiviteSlugRouteRoute,
+  } as any)
 const EntrepriseSlugIndexRoute = EntrepriseSlugIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -532,36 +568,6 @@ const HeaderDefaultAProposEquipeIndexRoute =
     path: '/a-propos/equipe/',
     getParentRoute: () => HeaderDefaultRouteRoute,
   } as any)
-const HeaderDefaultCollectiviteSlugAmenagementEtBatimentRoute =
-  HeaderDefaultCollectiviteSlugAmenagementEtBatimentRouteImport.update({
-    id: '/amenagement-et-batiment',
-    path: '/amenagement-et-batiment',
-    getParentRoute: () => HeaderDefaultCollectiviteSlugRouteRoute,
-  } as any)
-const HeaderDefaultCollectiviteSlugEconomieLocaleRoute =
-  HeaderDefaultCollectiviteSlugEconomieLocaleRouteImport.update({
-    id: '/economie-locale',
-    path: '/economie-locale',
-    getParentRoute: () => HeaderDefaultCollectiviteSlugRouteRoute,
-  } as any)
-const HeaderDefaultCollectiviteSlugFinancesRoute =
-  HeaderDefaultCollectiviteSlugFinancesRouteImport.update({
-    id: '/finances',
-    path: '/finances',
-    getParentRoute: () => HeaderDefaultCollectiviteSlugRouteRoute,
-  } as any)
-const HeaderDefaultCollectiviteSlugIdentiteRoute =
-  HeaderDefaultCollectiviteSlugIdentiteRouteImport.update({
-    id: '/identite',
-    path: '/identite',
-    getParentRoute: () => HeaderDefaultCollectiviteSlugRouteRoute,
-  } as any)
-const HeaderDefaultCollectiviteSlugUrbanismeRoute =
-  HeaderDefaultCollectiviteSlugUrbanismeRouteImport.update({
-    id: '/urbanisme',
-    path: '/urbanisme',
-    getParentRoute: () => HeaderDefaultCollectiviteSlugRouteRoute,
-  } as any)
 const HeaderDefaultErreurIntrouvableSlugRoute =
   HeaderDefaultErreurIntrouvableSlugRouteImport.update({
     id: '/erreur/introuvable/$slug',
@@ -657,6 +663,7 @@ export interface FileRoutesByFullPath {
   '/health': typeof HealthRoute
   '/protected-siren.txt': typeof ProtectedSirenDottxtRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/collectivite/$slug': typeof CollectiviteSlugRouteRouteWithChildren
   '/entreprise/$slug': typeof EntrepriseSlugRouteRouteWithChildren
   '/fondation/$slug': typeof FondationSlugRouteRouteWithChildren
   '/accessibilite': typeof HeaderDefaultAccessibiliteRoute
@@ -672,7 +679,6 @@ export interface FileRoutesByFullPath {
   '/api/hide-personal-data': typeof ApiHidePersonalDataRoute
   '/api/inpi-pdf': typeof ApiInpiPdfRoute
   '/api/protected-siren': typeof ApiProtectedSirenRoute
-  '/collectivite/$slug': typeof HeaderDefaultCollectiviteSlugRouteRouteWithChildren
   '/compte/accueil': typeof HeaderCompteCompteAccueilRoute
   '/compte/mes-groupes': typeof HeaderCompteCompteMesGroupesRoute
   '/connexion/au-revoir': typeof HeaderConnexionConnexionAuRevoirRoute
@@ -695,10 +701,16 @@ export interface FileRoutesByFullPath {
   '/a-propos/stats': typeof HeaderPublicAProposStatsRoute
   '/donnees/api': typeof HeaderPublicDonneesApiRoute
   '/rechercher/carte': typeof HeaderSearchRechercherCarteRoute
+  '/rechercher/collectivites': typeof HeaderSearchRechercherCollectivitesRoute
   '/rechercher/fondations': typeof HeaderSearchRechercherFondationsRoute
   '/api/feedback/nps': typeof ApiFeedbackNpsRoute
   '/api/ping/$slug': typeof ApiPingSlugRoute
   '/api/test/session': typeof ApiTestSessionRoute
+  '/collectivite/$slug/amenagement-et-batiment': typeof CollectiviteSlugAmenagementEtBatimentRoute
+  '/collectivite/$slug/economie-locale': typeof CollectiviteSlugEconomieLocaleRoute
+  '/collectivite/$slug/finances': typeof CollectiviteSlugFinancesRoute
+  '/collectivite/$slug/identite': typeof CollectiviteSlugIdentiteRoute
+  '/collectivite/$slug/urbanisme': typeof CollectiviteSlugUrbanismeRoute
   '/entreprise/$slug/annonces': typeof EntrepriseSlugAnnoncesRoute
   '/entreprise/$slug/dirigeants': typeof EntrepriseSlugDirigeantsRoute
   '/entreprise/$slug/divers': typeof EntrepriseSlugDiversRoute
@@ -722,11 +734,6 @@ export interface FileRoutesByFullPath {
   '/connexion/habilitation/prestataires': typeof HeaderConnexionConnexionHabilitationPrestatairesRoute
   '/connexion/habilitation/refusee': typeof HeaderConnexionConnexionHabilitationRefuseeRoute
   '/connexion/habilitation/requise': typeof HeaderConnexionConnexionHabilitationRequiseRoute
-  '/collectivite/$slug/amenagement-et-batiment': typeof HeaderDefaultCollectiviteSlugAmenagementEtBatimentRoute
-  '/collectivite/$slug/economie-locale': typeof HeaderDefaultCollectiviteSlugEconomieLocaleRoute
-  '/collectivite/$slug/finances': typeof HeaderDefaultCollectiviteSlugFinancesRoute
-  '/collectivite/$slug/identite': typeof HeaderDefaultCollectiviteSlugIdentiteRoute
-  '/collectivite/$slug/urbanisme': typeof HeaderDefaultCollectiviteSlugUrbanismeRoute
   '/erreur/introuvable/$slug': typeof HeaderDefaultErreurIntrouvableSlugRoute
   '/faq/modifier/$slug': typeof HeaderDefaultFaqModifierSlugRoute
   '/api/auth/agent-connect/callback': typeof ApiAuthAgentConnectCallbackRoute
@@ -749,6 +756,7 @@ export interface FileRoutesByTo {
   '/health': typeof HealthRoute
   '/protected-siren.txt': typeof ProtectedSirenDottxtRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/collectivite/$slug': typeof CollectiviteSlugRouteRouteWithChildren
   '/accessibilite': typeof HeaderDefaultAccessibiliteRoute
   '/export-sirene': typeof HeaderDefaultExportSireneRoute
   '/historique-des-modifications': typeof HeaderDefaultHistoriqueDesModificationsRoute
@@ -762,7 +770,6 @@ export interface FileRoutesByTo {
   '/api/hide-personal-data': typeof ApiHidePersonalDataRoute
   '/api/inpi-pdf': typeof ApiInpiPdfRoute
   '/api/protected-siren': typeof ApiProtectedSirenRoute
-  '/collectivite/$slug': typeof HeaderDefaultCollectiviteSlugRouteRouteWithChildren
   '/compte/accueil': typeof HeaderCompteCompteAccueilRoute
   '/compte/mes-groupes': typeof HeaderCompteCompteMesGroupesRoute
   '/connexion/au-revoir': typeof HeaderConnexionConnexionAuRevoirRoute
@@ -785,10 +792,16 @@ export interface FileRoutesByTo {
   '/a-propos/stats': typeof HeaderPublicAProposStatsRoute
   '/donnees/api': typeof HeaderPublicDonneesApiRoute
   '/rechercher/carte': typeof HeaderSearchRechercherCarteRoute
+  '/rechercher/collectivites': typeof HeaderSearchRechercherCollectivitesRoute
   '/rechercher/fondations': typeof HeaderSearchRechercherFondationsRoute
   '/api/feedback/nps': typeof ApiFeedbackNpsRoute
   '/api/ping/$slug': typeof ApiPingSlugRoute
   '/api/test/session': typeof ApiTestSessionRoute
+  '/collectivite/$slug/amenagement-et-batiment': typeof CollectiviteSlugAmenagementEtBatimentRoute
+  '/collectivite/$slug/economie-locale': typeof CollectiviteSlugEconomieLocaleRoute
+  '/collectivite/$slug/finances': typeof CollectiviteSlugFinancesRoute
+  '/collectivite/$slug/identite': typeof CollectiviteSlugIdentiteRoute
+  '/collectivite/$slug/urbanisme': typeof CollectiviteSlugUrbanismeRoute
   '/entreprise/$slug/annonces': typeof EntrepriseSlugAnnoncesRoute
   '/entreprise/$slug/dirigeants': typeof EntrepriseSlugDirigeantsRoute
   '/entreprise/$slug/divers': typeof EntrepriseSlugDiversRoute
@@ -812,11 +825,6 @@ export interface FileRoutesByTo {
   '/connexion/habilitation/prestataires': typeof HeaderConnexionConnexionHabilitationPrestatairesRoute
   '/connexion/habilitation/refusee': typeof HeaderConnexionConnexionHabilitationRefuseeRoute
   '/connexion/habilitation/requise': typeof HeaderConnexionConnexionHabilitationRequiseRoute
-  '/collectivite/$slug/amenagement-et-batiment': typeof HeaderDefaultCollectiviteSlugAmenagementEtBatimentRoute
-  '/collectivite/$slug/economie-locale': typeof HeaderDefaultCollectiviteSlugEconomieLocaleRoute
-  '/collectivite/$slug/finances': typeof HeaderDefaultCollectiviteSlugFinancesRoute
-  '/collectivite/$slug/identite': typeof HeaderDefaultCollectiviteSlugIdentiteRoute
-  '/collectivite/$slug/urbanisme': typeof HeaderDefaultCollectiviteSlugUrbanismeRoute
   '/erreur/introuvable/$slug': typeof HeaderDefaultErreurIntrouvableSlugRoute
   '/faq/modifier/$slug': typeof HeaderDefaultFaqModifierSlugRoute
   '/api/auth/agent-connect/callback': typeof ApiAuthAgentConnectCallbackRoute
@@ -847,6 +855,7 @@ export interface FileRoutesById {
   '/health': typeof HealthRoute
   '/protected-siren.txt': typeof ProtectedSirenDottxtRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/collectivite/$slug': typeof CollectiviteSlugRouteRouteWithChildren
   '/entreprise/$slug': typeof EntrepriseSlugRouteRouteWithChildren
   '/fondation/$slug': typeof FondationSlugRouteRouteWithChildren
   '/_header-default/accessibilite': typeof HeaderDefaultAccessibiliteRoute
@@ -863,7 +872,6 @@ export interface FileRoutesById {
   '/api/inpi-pdf': typeof ApiInpiPdfRoute
   '/api/protected-siren': typeof ApiProtectedSirenRoute
   '/_header-home/': typeof HeaderHomeIndexRoute
-  '/_header-default/collectivite/$slug': typeof HeaderDefaultCollectiviteSlugRouteRouteWithChildren
   '/_header-compte/compte/accueil': typeof HeaderCompteCompteAccueilRoute
   '/_header-compte/compte/mes-groupes': typeof HeaderCompteCompteMesGroupesRoute
   '/_header-connexion/connexion/au-revoir': typeof HeaderConnexionConnexionAuRevoirRoute
@@ -886,10 +894,16 @@ export interface FileRoutesById {
   '/_header-public/a-propos/stats': typeof HeaderPublicAProposStatsRoute
   '/_header-public/donnees/api': typeof HeaderPublicDonneesApiRoute
   '/_header-search/rechercher/carte': typeof HeaderSearchRechercherCarteRoute
+  '/_header-search/rechercher/collectivites': typeof HeaderSearchRechercherCollectivitesRoute
   '/_header-search/rechercher/fondations': typeof HeaderSearchRechercherFondationsRoute
   '/api/feedback/nps': typeof ApiFeedbackNpsRoute
   '/api/ping/$slug': typeof ApiPingSlugRoute
   '/api/test/session': typeof ApiTestSessionRoute
+  '/collectivite/$slug/amenagement-et-batiment': typeof CollectiviteSlugAmenagementEtBatimentRoute
+  '/collectivite/$slug/economie-locale': typeof CollectiviteSlugEconomieLocaleRoute
+  '/collectivite/$slug/finances': typeof CollectiviteSlugFinancesRoute
+  '/collectivite/$slug/identite': typeof CollectiviteSlugIdentiteRoute
+  '/collectivite/$slug/urbanisme': typeof CollectiviteSlugUrbanismeRoute
   '/entreprise/$slug/annonces': typeof EntrepriseSlugAnnoncesRoute
   '/entreprise/$slug/dirigeants': typeof EntrepriseSlugDirigeantsRoute
   '/entreprise/$slug/divers': typeof EntrepriseSlugDiversRoute
@@ -913,11 +927,6 @@ export interface FileRoutesById {
   '/_header-connexion/connexion/habilitation/prestataires': typeof HeaderConnexionConnexionHabilitationPrestatairesRoute
   '/_header-connexion/connexion/habilitation/refusee': typeof HeaderConnexionConnexionHabilitationRefuseeRoute
   '/_header-connexion/connexion/habilitation/requise': typeof HeaderConnexionConnexionHabilitationRequiseRoute
-  '/_header-default/collectivite/$slug/amenagement-et-batiment': typeof HeaderDefaultCollectiviteSlugAmenagementEtBatimentRoute
-  '/_header-default/collectivite/$slug/economie-locale': typeof HeaderDefaultCollectiviteSlugEconomieLocaleRoute
-  '/_header-default/collectivite/$slug/finances': typeof HeaderDefaultCollectiviteSlugFinancesRoute
-  '/_header-default/collectivite/$slug/identite': typeof HeaderDefaultCollectiviteSlugIdentiteRoute
-  '/_header-default/collectivite/$slug/urbanisme': typeof HeaderDefaultCollectiviteSlugUrbanismeRoute
   '/_header-default/erreur/introuvable/$slug': typeof HeaderDefaultErreurIntrouvableSlugRoute
   '/_header-default/faq/modifier/$slug': typeof HeaderDefaultFaqModifierSlugRoute
   '/api/auth/agent-connect/callback': typeof ApiAuthAgentConnectCallbackRoute
@@ -942,6 +951,7 @@ export interface FileRouteTypes {
     | '/health'
     | '/protected-siren.txt'
     | '/robots.txt'
+    | '/collectivite/$slug'
     | '/entreprise/$slug'
     | '/fondation/$slug'
     | '/accessibilite'
@@ -957,7 +967,6 @@ export interface FileRouteTypes {
     | '/api/hide-personal-data'
     | '/api/inpi-pdf'
     | '/api/protected-siren'
-    | '/collectivite/$slug'
     | '/compte/accueil'
     | '/compte/mes-groupes'
     | '/connexion/au-revoir'
@@ -980,10 +989,16 @@ export interface FileRouteTypes {
     | '/a-propos/stats'
     | '/donnees/api'
     | '/rechercher/carte'
+    | '/rechercher/collectivites'
     | '/rechercher/fondations'
     | '/api/feedback/nps'
     | '/api/ping/$slug'
     | '/api/test/session'
+    | '/collectivite/$slug/amenagement-et-batiment'
+    | '/collectivite/$slug/economie-locale'
+    | '/collectivite/$slug/finances'
+    | '/collectivite/$slug/identite'
+    | '/collectivite/$slug/urbanisme'
     | '/entreprise/$slug/annonces'
     | '/entreprise/$slug/dirigeants'
     | '/entreprise/$slug/divers'
@@ -1007,11 +1022,6 @@ export interface FileRouteTypes {
     | '/connexion/habilitation/prestataires'
     | '/connexion/habilitation/refusee'
     | '/connexion/habilitation/requise'
-    | '/collectivite/$slug/amenagement-et-batiment'
-    | '/collectivite/$slug/economie-locale'
-    | '/collectivite/$slug/finances'
-    | '/collectivite/$slug/identite'
-    | '/collectivite/$slug/urbanisme'
     | '/erreur/introuvable/$slug'
     | '/faq/modifier/$slug'
     | '/api/auth/agent-connect/callback'
@@ -1034,6 +1044,7 @@ export interface FileRouteTypes {
     | '/health'
     | '/protected-siren.txt'
     | '/robots.txt'
+    | '/collectivite/$slug'
     | '/accessibilite'
     | '/export-sirene'
     | '/historique-des-modifications'
@@ -1047,7 +1058,6 @@ export interface FileRouteTypes {
     | '/api/hide-personal-data'
     | '/api/inpi-pdf'
     | '/api/protected-siren'
-    | '/collectivite/$slug'
     | '/compte/accueil'
     | '/compte/mes-groupes'
     | '/connexion/au-revoir'
@@ -1070,10 +1080,16 @@ export interface FileRouteTypes {
     | '/a-propos/stats'
     | '/donnees/api'
     | '/rechercher/carte'
+    | '/rechercher/collectivites'
     | '/rechercher/fondations'
     | '/api/feedback/nps'
     | '/api/ping/$slug'
     | '/api/test/session'
+    | '/collectivite/$slug/amenagement-et-batiment'
+    | '/collectivite/$slug/economie-locale'
+    | '/collectivite/$slug/finances'
+    | '/collectivite/$slug/identite'
+    | '/collectivite/$slug/urbanisme'
     | '/entreprise/$slug/annonces'
     | '/entreprise/$slug/dirigeants'
     | '/entreprise/$slug/divers'
@@ -1097,11 +1113,6 @@ export interface FileRouteTypes {
     | '/connexion/habilitation/prestataires'
     | '/connexion/habilitation/refusee'
     | '/connexion/habilitation/requise'
-    | '/collectivite/$slug/amenagement-et-batiment'
-    | '/collectivite/$slug/economie-locale'
-    | '/collectivite/$slug/finances'
-    | '/collectivite/$slug/identite'
-    | '/collectivite/$slug/urbanisme'
     | '/erreur/introuvable/$slug'
     | '/faq/modifier/$slug'
     | '/api/auth/agent-connect/callback'
@@ -1131,6 +1142,7 @@ export interface FileRouteTypes {
     | '/health'
     | '/protected-siren.txt'
     | '/robots.txt'
+    | '/collectivite/$slug'
     | '/entreprise/$slug'
     | '/fondation/$slug'
     | '/_header-default/accessibilite'
@@ -1147,7 +1159,6 @@ export interface FileRouteTypes {
     | '/api/inpi-pdf'
     | '/api/protected-siren'
     | '/_header-home/'
-    | '/_header-default/collectivite/$slug'
     | '/_header-compte/compte/accueil'
     | '/_header-compte/compte/mes-groupes'
     | '/_header-connexion/connexion/au-revoir'
@@ -1170,10 +1181,16 @@ export interface FileRouteTypes {
     | '/_header-public/a-propos/stats'
     | '/_header-public/donnees/api'
     | '/_header-search/rechercher/carte'
+    | '/_header-search/rechercher/collectivites'
     | '/_header-search/rechercher/fondations'
     | '/api/feedback/nps'
     | '/api/ping/$slug'
     | '/api/test/session'
+    | '/collectivite/$slug/amenagement-et-batiment'
+    | '/collectivite/$slug/economie-locale'
+    | '/collectivite/$slug/finances'
+    | '/collectivite/$slug/identite'
+    | '/collectivite/$slug/urbanisme'
     | '/entreprise/$slug/annonces'
     | '/entreprise/$slug/dirigeants'
     | '/entreprise/$slug/divers'
@@ -1197,11 +1214,6 @@ export interface FileRouteTypes {
     | '/_header-connexion/connexion/habilitation/prestataires'
     | '/_header-connexion/connexion/habilitation/refusee'
     | '/_header-connexion/connexion/habilitation/requise'
-    | '/_header-default/collectivite/$slug/amenagement-et-batiment'
-    | '/_header-default/collectivite/$slug/economie-locale'
-    | '/_header-default/collectivite/$slug/finances'
-    | '/_header-default/collectivite/$slug/identite'
-    | '/_header-default/collectivite/$slug/urbanisme'
     | '/_header-default/erreur/introuvable/$slug'
     | '/_header-default/faq/modifier/$slug'
     | '/api/auth/agent-connect/callback'
@@ -1232,6 +1244,7 @@ export interface RootRouteChildren {
   HealthRoute: typeof HealthRoute
   ProtectedSirenDottxtRoute: typeof ProtectedSirenDottxtRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
+  CollectiviteSlugRouteRoute: typeof CollectiviteSlugRouteRouteWithChildren
   EntrepriseSlugRouteRoute: typeof EntrepriseSlugRouteRouteWithChildren
   FondationSlugRouteRoute: typeof FondationSlugRouteRouteWithChildren
   ApiExportSireneRoute: typeof ApiExportSireneRoute
@@ -1432,6 +1445,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiProtectedSirenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/collectivite/$slug': {
+      id: '/collectivite/$slug'
+      path: '/collectivite/$slug'
+      fullPath: '/collectivite/$slug'
+      preLoaderRoute: typeof CollectiviteSlugRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/entreprise/$slug': {
       id: '/entreprise/$slug'
       path: '/entreprise/$slug'
@@ -1507,13 +1527,6 @@ declare module '@tanstack/react-router' {
       path: '/administration/$slug'
       fullPath: '/administration/$slug'
       preLoaderRoute: typeof HeaderDefaultAdministrationSlugRouteImport
-      parentRoute: typeof HeaderDefaultRouteRoute
-    }
-    '/_header-default/collectivite/$slug': {
-      id: '/_header-default/collectivite/$slug'
-      path: '/collectivite/$slug'
-      fullPath: '/collectivite/$slug'
-      preLoaderRoute: typeof HeaderDefaultCollectiviteSlugRouteRouteImport
       parentRoute: typeof HeaderDefaultRouteRoute
     }
     '/_header-default/definitions/': {
@@ -1635,6 +1648,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HeaderSearchRechercherCarteRouteImport
       parentRoute: typeof HeaderSearchRouteRoute
     }
+    '/_header-search/rechercher/collectivites': {
+      id: '/_header-search/rechercher/collectivites'
+      path: '/rechercher/collectivites'
+      fullPath: '/rechercher/collectivites'
+      preLoaderRoute: typeof HeaderSearchRechercherCollectivitesRouteImport
+      parentRoute: typeof HeaderSearchRouteRoute
+    }
     '/_header-search/rechercher/fondations': {
       id: '/_header-search/rechercher/fondations'
       path: '/rechercher/fondations'
@@ -1662,6 +1682,41 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/test/session'
       preLoaderRoute: typeof ApiTestSessionRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/collectivite/$slug/amenagement-et-batiment': {
+      id: '/collectivite/$slug/amenagement-et-batiment'
+      path: '/amenagement-et-batiment'
+      fullPath: '/collectivite/$slug/amenagement-et-batiment'
+      preLoaderRoute: typeof CollectiviteSlugAmenagementEtBatimentRouteImport
+      parentRoute: typeof CollectiviteSlugRouteRoute
+    }
+    '/collectivite/$slug/economie-locale': {
+      id: '/collectivite/$slug/economie-locale'
+      path: '/economie-locale'
+      fullPath: '/collectivite/$slug/economie-locale'
+      preLoaderRoute: typeof CollectiviteSlugEconomieLocaleRouteImport
+      parentRoute: typeof CollectiviteSlugRouteRoute
+    }
+    '/collectivite/$slug/finances': {
+      id: '/collectivite/$slug/finances'
+      path: '/finances'
+      fullPath: '/collectivite/$slug/finances'
+      preLoaderRoute: typeof CollectiviteSlugFinancesRouteImport
+      parentRoute: typeof CollectiviteSlugRouteRoute
+    }
+    '/collectivite/$slug/identite': {
+      id: '/collectivite/$slug/identite'
+      path: '/identite'
+      fullPath: '/collectivite/$slug/identite'
+      preLoaderRoute: typeof CollectiviteSlugIdentiteRouteImport
+      parentRoute: typeof CollectiviteSlugRouteRoute
+    }
+    '/collectivite/$slug/urbanisme': {
+      id: '/collectivite/$slug/urbanisme'
+      path: '/urbanisme'
+      fullPath: '/collectivite/$slug/urbanisme'
+      preLoaderRoute: typeof CollectiviteSlugUrbanismeRouteImport
+      parentRoute: typeof CollectiviteSlugRouteRoute
     }
     '/entreprise/$slug/': {
       id: '/entreprise/$slug/'
@@ -1802,41 +1857,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/a-propos/equipe/'
       preLoaderRoute: typeof HeaderDefaultAProposEquipeIndexRouteImport
       parentRoute: typeof HeaderDefaultRouteRoute
-    }
-    '/_header-default/collectivite/$slug/amenagement-et-batiment': {
-      id: '/_header-default/collectivite/$slug/amenagement-et-batiment'
-      path: '/amenagement-et-batiment'
-      fullPath: '/collectivite/$slug/amenagement-et-batiment'
-      preLoaderRoute: typeof HeaderDefaultCollectiviteSlugAmenagementEtBatimentRouteImport
-      parentRoute: typeof HeaderDefaultCollectiviteSlugRouteRoute
-    }
-    '/_header-default/collectivite/$slug/economie-locale': {
-      id: '/_header-default/collectivite/$slug/economie-locale'
-      path: '/economie-locale'
-      fullPath: '/collectivite/$slug/economie-locale'
-      preLoaderRoute: typeof HeaderDefaultCollectiviteSlugEconomieLocaleRouteImport
-      parentRoute: typeof HeaderDefaultCollectiviteSlugRouteRoute
-    }
-    '/_header-default/collectivite/$slug/finances': {
-      id: '/_header-default/collectivite/$slug/finances'
-      path: '/finances'
-      fullPath: '/collectivite/$slug/finances'
-      preLoaderRoute: typeof HeaderDefaultCollectiviteSlugFinancesRouteImport
-      parentRoute: typeof HeaderDefaultCollectiviteSlugRouteRoute
-    }
-    '/_header-default/collectivite/$slug/identite': {
-      id: '/_header-default/collectivite/$slug/identite'
-      path: '/identite'
-      fullPath: '/collectivite/$slug/identite'
-      preLoaderRoute: typeof HeaderDefaultCollectiviteSlugIdentiteRouteImport
-      parentRoute: typeof HeaderDefaultCollectiviteSlugRouteRoute
-    }
-    '/_header-default/collectivite/$slug/urbanisme': {
-      id: '/_header-default/collectivite/$slug/urbanisme'
-      path: '/urbanisme'
-      fullPath: '/collectivite/$slug/urbanisme'
-      preLoaderRoute: typeof HeaderDefaultCollectiviteSlugUrbanismeRouteImport
-      parentRoute: typeof HeaderDefaultCollectiviteSlugRouteRoute
     }
     '/_header-default/erreur/introuvable/$slug': {
       id: '/_header-default/erreur/introuvable/$slug'
@@ -1988,33 +2008,6 @@ const HeaderConnexionRouteRouteChildren: HeaderConnexionRouteRouteChildren = {
 const HeaderConnexionRouteRouteWithChildren =
   HeaderConnexionRouteRoute._addFileChildren(HeaderConnexionRouteRouteChildren)
 
-interface HeaderDefaultCollectiviteSlugRouteRouteChildren {
-  HeaderDefaultCollectiviteSlugAmenagementEtBatimentRoute: typeof HeaderDefaultCollectiviteSlugAmenagementEtBatimentRoute
-  HeaderDefaultCollectiviteSlugEconomieLocaleRoute: typeof HeaderDefaultCollectiviteSlugEconomieLocaleRoute
-  HeaderDefaultCollectiviteSlugFinancesRoute: typeof HeaderDefaultCollectiviteSlugFinancesRoute
-  HeaderDefaultCollectiviteSlugIdentiteRoute: typeof HeaderDefaultCollectiviteSlugIdentiteRoute
-  HeaderDefaultCollectiviteSlugUrbanismeRoute: typeof HeaderDefaultCollectiviteSlugUrbanismeRoute
-}
-
-const HeaderDefaultCollectiviteSlugRouteRouteChildren: HeaderDefaultCollectiviteSlugRouteRouteChildren =
-  {
-    HeaderDefaultCollectiviteSlugAmenagementEtBatimentRoute:
-      HeaderDefaultCollectiviteSlugAmenagementEtBatimentRoute,
-    HeaderDefaultCollectiviteSlugEconomieLocaleRoute:
-      HeaderDefaultCollectiviteSlugEconomieLocaleRoute,
-    HeaderDefaultCollectiviteSlugFinancesRoute:
-      HeaderDefaultCollectiviteSlugFinancesRoute,
-    HeaderDefaultCollectiviteSlugIdentiteRoute:
-      HeaderDefaultCollectiviteSlugIdentiteRoute,
-    HeaderDefaultCollectiviteSlugUrbanismeRoute:
-      HeaderDefaultCollectiviteSlugUrbanismeRoute,
-  }
-
-const HeaderDefaultCollectiviteSlugRouteRouteWithChildren =
-  HeaderDefaultCollectiviteSlugRouteRoute._addFileChildren(
-    HeaderDefaultCollectiviteSlugRouteRouteChildren,
-  )
-
 interface HeaderDefaultRouteRouteChildren {
   HeaderDefaultAccessibiliteRoute: typeof HeaderDefaultAccessibiliteRoute
   HeaderDefaultExportSireneRoute: typeof HeaderDefaultExportSireneRoute
@@ -2024,7 +2017,6 @@ interface HeaderDefaultRouteRouteChildren {
   HeaderDefaultPartagerRoute: typeof HeaderDefaultPartagerRoute
   HeaderDefaultPersonneRoute: typeof HeaderDefaultPersonneRoute
   HeaderDefaultViePriveeRoute: typeof HeaderDefaultViePriveeRoute
-  HeaderDefaultCollectiviteSlugRouteRoute: typeof HeaderDefaultCollectiviteSlugRouteRouteWithChildren
   HeaderDefaultAProposBudgetRoute: typeof HeaderDefaultAProposBudgetRoute
   HeaderDefaultAProposCommentCaMarcheRoute: typeof HeaderDefaultAProposCommentCaMarcheRoute
   HeaderDefaultAProposDonneesExtraitKbisRoute: typeof HeaderDefaultAProposDonneesExtraitKbisRoute
@@ -2057,8 +2049,6 @@ const HeaderDefaultRouteRouteChildren: HeaderDefaultRouteRouteChildren = {
   HeaderDefaultPartagerRoute: HeaderDefaultPartagerRoute,
   HeaderDefaultPersonneRoute: HeaderDefaultPersonneRoute,
   HeaderDefaultViePriveeRoute: HeaderDefaultViePriveeRoute,
-  HeaderDefaultCollectiviteSlugRouteRoute:
-    HeaderDefaultCollectiviteSlugRouteRouteWithChildren,
   HeaderDefaultAProposBudgetRoute: HeaderDefaultAProposBudgetRoute,
   HeaderDefaultAProposCommentCaMarcheRoute:
     HeaderDefaultAProposCommentCaMarcheRoute,
@@ -2142,18 +2132,43 @@ const HeaderPublicRouteRouteWithChildren =
 
 interface HeaderSearchRouteRouteChildren {
   HeaderSearchRechercherCarteRoute: typeof HeaderSearchRechercherCarteRoute
+  HeaderSearchRechercherCollectivitesRoute: typeof HeaderSearchRechercherCollectivitesRoute
   HeaderSearchRechercherFondationsRoute: typeof HeaderSearchRechercherFondationsRoute
   HeaderSearchRechercherIndexRoute: typeof HeaderSearchRechercherIndexRoute
 }
 
 const HeaderSearchRouteRouteChildren: HeaderSearchRouteRouteChildren = {
   HeaderSearchRechercherCarteRoute: HeaderSearchRechercherCarteRoute,
+  HeaderSearchRechercherCollectivitesRoute:
+    HeaderSearchRechercherCollectivitesRoute,
   HeaderSearchRechercherFondationsRoute: HeaderSearchRechercherFondationsRoute,
   HeaderSearchRechercherIndexRoute: HeaderSearchRechercherIndexRoute,
 }
 
 const HeaderSearchRouteRouteWithChildren =
   HeaderSearchRouteRoute._addFileChildren(HeaderSearchRouteRouteChildren)
+
+interface CollectiviteSlugRouteRouteChildren {
+  CollectiviteSlugAmenagementEtBatimentRoute: typeof CollectiviteSlugAmenagementEtBatimentRoute
+  CollectiviteSlugEconomieLocaleRoute: typeof CollectiviteSlugEconomieLocaleRoute
+  CollectiviteSlugFinancesRoute: typeof CollectiviteSlugFinancesRoute
+  CollectiviteSlugIdentiteRoute: typeof CollectiviteSlugIdentiteRoute
+  CollectiviteSlugUrbanismeRoute: typeof CollectiviteSlugUrbanismeRoute
+}
+
+const CollectiviteSlugRouteRouteChildren: CollectiviteSlugRouteRouteChildren = {
+  CollectiviteSlugAmenagementEtBatimentRoute:
+    CollectiviteSlugAmenagementEtBatimentRoute,
+  CollectiviteSlugEconomieLocaleRoute: CollectiviteSlugEconomieLocaleRoute,
+  CollectiviteSlugFinancesRoute: CollectiviteSlugFinancesRoute,
+  CollectiviteSlugIdentiteRoute: CollectiviteSlugIdentiteRoute,
+  CollectiviteSlugUrbanismeRoute: CollectiviteSlugUrbanismeRoute,
+}
+
+const CollectiviteSlugRouteRouteWithChildren =
+  CollectiviteSlugRouteRoute._addFileChildren(
+    CollectiviteSlugRouteRouteChildren,
+  )
 
 interface EntrepriseSlugRouteRouteChildren {
   EntrepriseSlugAnnoncesRoute: typeof EntrepriseSlugAnnoncesRoute
@@ -2214,6 +2229,7 @@ const rootRouteChildren: RootRouteChildren = {
   HealthRoute: HealthRoute,
   ProtectedSirenDottxtRoute: ProtectedSirenDottxtRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
+  CollectiviteSlugRouteRoute: CollectiviteSlugRouteRouteWithChildren,
   EntrepriseSlugRouteRoute: EntrepriseSlugRouteRouteWithChildren,
   FondationSlugRouteRoute: FondationSlugRouteRouteWithChildren,
   ApiExportSireneRoute: ApiExportSireneRoute,

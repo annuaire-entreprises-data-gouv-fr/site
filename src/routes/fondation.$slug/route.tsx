@@ -12,7 +12,6 @@ import { BannerManager } from "#/components/banner/banner-manager";
 import { NPSBanner } from "#/components/banner/nps";
 import Footer from "#/components/footer";
 import { Header } from "#/components/header/header";
-import { LeaveFondation } from "#/components/header/leave-fondation";
 import { Question } from "#/components/question";
 import {
   EntrepriseSectionsSkeleton,
@@ -221,30 +220,18 @@ function RouteComponent() {
 
 function FondationLayout({
   children,
-  uniteLegale,
+  uniteLegale: _,
 }: {
   children: ReactNode;
   uniteLegale: IUniteLegale | null;
 }) {
-  const { from } = Route.useSearch();
-
-  const isFromEntrepriseSearch =
-    from === "entreprise" || (from === null && !!uniteLegale);
-
   return (
     <>
-      {!isFromEntrepriseSearch && <LeaveFondation />}
       <NPSBanner />
       <BannerManager />
       <Header
-        searchPath={
-          isFromEntrepriseSearch ? undefined : "/rechercher/fondations"
-        }
-        searchPlaceholder={
-          isFromEntrepriseSearch
-            ? undefined
-            : "Chercher un fonds ou une fondation"
-        }
+        searchPath="/rechercher/fondations"
+        searchPlaceholder="Chercher un fonds ou une fondation"
         useAgentBanner={true}
         useAgentCTA={true}
         useSearchBar={true}

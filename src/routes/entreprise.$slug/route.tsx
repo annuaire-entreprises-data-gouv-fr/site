@@ -13,7 +13,6 @@ import { NPSBanner } from "#/components/banner/nps";
 import { ErrorSireneDoublonExplanations } from "#/components/error-explanations";
 import Footer from "#/components/footer";
 import { Header } from "#/components/header/header";
-import { LeaveFondation } from "#/components/header/leave-fondation";
 import { Question } from "#/components/question";
 import {
   EntreprisePageSkeleton,
@@ -195,7 +194,6 @@ function EntrepriseLayout({
   uniteLegale: IUniteLegale;
 }) {
   const { pathname } = useLocation();
-  const { from } = Route.useSearch();
 
   const fiche = useMemo(() => {
     const result = entrepriseFicheSchema.safeParse(pathname.split("/")[3]);
@@ -205,7 +203,6 @@ function EntrepriseLayout({
     return result.data;
   }, [pathname]);
 
-  const isFromFondation = isFondation(uniteLegale) && from === "fondation";
   const isFondationsEnabled = useFeatureFlag("fondations_enabled");
 
   const pageContent = uniteLegale.oldSiren ? (
@@ -233,18 +230,9 @@ function EntrepriseLayout({
 
   return (
     <>
-      {isFromFondation && <LeaveFondation />}
       <NPSBanner />
       <BannerManager />
-      <Header
-        searchPath={isFromFondation ? "/rechercher/fondations" : undefined}
-        searchPlaceholder={
-          isFromFondation ? "Chercher un fonds ou une fondation" : undefined
-        }
-        useAgentBanner={true}
-        useAgentCTA={true}
-        useSearchBar={true}
-      />
+      <Header useAgentBanner={true} useAgentCTA={true} useSearchBar={true} />
       <main className="fr-container" style={getUniteLegaleTheme(uniteLegale)}>
         {pageContent}
       </main>
