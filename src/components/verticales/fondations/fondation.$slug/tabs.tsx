@@ -1,18 +1,9 @@
 import { useLocation } from "@tanstack/react-router";
+import type { ITab } from "#/components/title-section/tabs";
+import styles from "#/components/title-section/tabs/styles.module.css";
+import TabLink from "#/components/title-section/tabs/tab-link";
 import { PrintNever } from "#/components-ui/print-visibility";
-import { useAuth } from "#/contexts/auth.context";
-import type { IAgentInfo } from "#/models/authentication/agent";
-import type { IUniteLegale } from "#/models/core/types";
-import { FICHE, getUniteLegaleTabs, type ITab } from "../title-section/tabs";
-import styles from "../title-section/tabs/styles.module.css";
-import TabLink from "../title-section/tabs/tab-link";
 
-export const FONDATIONS_HANDLED_TABS: FICHE[] = [
-  FICHE.INFORMATION,
-  FICHE.DIRIGEANTS,
-  FICHE.DOCUMENTS,
-  FICHE.FINANCES,
-];
 const fondationTabs: Pick<ITab, "label" | "to" | "width">[] = [
   { label: "Fiche résumé", to: "/fondation/$slug", width: "80px" },
   { label: "Dirigeants", to: "/fondation/$slug/dirigeants" },
@@ -26,9 +17,7 @@ const fondationTabs: Pick<ITab, "label" | "to" | "width">[] = [
 ];
 
 export const getFondationTabs = (
-  fondationRNF: string,
-  uniteLegale: IUniteLegale | null,
-  user: IAgentInfo | null
+  fondationRNF: string
 ): Omit<ITab, "ficheType">[] => {
   const tabs: Omit<ITab, "ficheType">[] = fondationTabs.map((tab) => ({
     ...tab,
@@ -36,28 +25,13 @@ export const getFondationTabs = (
     shouldDisplay: true,
   }));
 
-  if (uniteLegale) {
-    tabs.push(
-      ...getUniteLegaleTabs(uniteLegale, user).filter(
-        ({ ficheType }) => !FONDATIONS_HANDLED_TABS.includes(ficheType)
-      )
-    );
-  }
-
   return tabs;
 };
 
-export function TabsFondation({
-  fondationRNF,
-  uniteLegale,
-}: {
-  fondationRNF: string;
-  uniteLegale: IUniteLegale | null;
-}) {
-  const { user } = useAuth();
+export function TabsFondation({ fondationRNF }: { fondationRNF: string }) {
   const pathname = useLocation({ select: (location) => location.pathname });
 
-  const tabs = getFondationTabs(fondationRNF, uniteLegale, user);
+  const tabs = getFondationTabs(fondationRNF);
 
   return (
     <PrintNever>
@@ -68,10 +42,7 @@ export function TabsFondation({
             <TabLink
               active={
                 pathname.replace(/\/$/, "") ===
-                  to?.replace("$slug", fondationRNF) ||
-                (!!uniteLegale &&
-                  pathname.replace(/\/$/, "") ===
-                    to?.replace("$slug", uniteLegale?.siren))
+                to?.replace("$slug", fondationRNF)
               }
               key={label}
               label={label}

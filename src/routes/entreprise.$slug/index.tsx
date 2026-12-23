@@ -32,12 +32,10 @@ import {
   isAssociation,
   isAvocat,
   isCollectiviteTerritoriale,
-  isFondation,
   isServicePublic,
 } from "#/models/core/types";
 import { getProtectedSiren } from "#/models/protected-siren";
 import { getRechercheEntrepriseSourcesLastModified } from "#/models/recherche-entreprise-modified";
-import { getFeatureFlagFn } from "#/server-functions/public/feature-flags";
 import { getBaseUrl } from "#/utils/get-base-url";
 import {
   shouldNotIndex,
@@ -109,20 +107,6 @@ export const Route = createFileRoute("/entreprise/$slug/")({
     }
 
     const { uniteLegale } = loaderData;
-
-    if (
-      isFondation(uniteLegale) &&
-      (await getFeatureFlagFn({ data: { featureFlag: "fondations_enabled" } }))
-    ) {
-      throw redirect({
-        to: "/fondation/$slug",
-        params: { slug: uniteLegale.complements.numeroRnf },
-        search: {
-          from: "entreprise",
-        },
-        statusCode: 308,
-      });
-    }
 
     if (
       uniteLegale.chemin &&

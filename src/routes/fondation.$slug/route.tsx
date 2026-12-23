@@ -6,7 +6,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect } from "react";
 import z from "zod";
-import { TitleFondation } from "#/components/title-fondation-section";
+import { TitleFondation } from "#/components/verticales/fondations/fondation.$slug/title";
 import { FondationLayout } from "#/components/verticales/fondations/layout";
 import { fondationLayoutQueryKey } from "#/components/verticales/fondations/query-key";
 import { useAuth } from "#/contexts/auth.context";

@@ -1,16 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { EspaceAgentSummarySection } from "#/components/espace-agent-components/summary-section";
-import EtablissementListeSection from "#/components/etablissement-liste-section";
-import EtablissementSection from "#/components/etablissement-section";
-import FondationInseeSection from "#/components/screens/fondation.$slug/insee-section";
+import { createFileRoute } from "@tanstack/react-router";
 import FondationSummarySection from "#/components/screens/fondation.$slug/summary-section";
-import { HorizontalSeparator } from "#/components-ui/horizontal-separator";
-import { Icon } from "#/components-ui/icon/wrapper";
 import { useAuth } from "#/contexts/auth.context";
-import {
-  ApplicationRights,
-  hasRights,
-} from "#/models/authentication/user/rights";
 import {
   fondationPageDescription,
   fondationPageTitle,
@@ -18,7 +8,6 @@ import {
 import { meta } from "#/utils/seo";
 import { HeaderDefaultError } from "./-error";
 import { Route as FondationLayoutRoute } from "./route";
-import styles from "./style.module.css";
 
 export const Route = createFileRoute("/fondation/$slug/")({
   loader: async ({ parentMatchPromise }) => {
@@ -59,51 +48,14 @@ export const Route = createFileRoute("/fondation/$slug/")({
 function RouteComponent() {
   const { fondation, uniteLegale, isLegacyProtected } =
     FondationLayoutRoute.useLoaderData();
-  const { from } = FondationLayoutRoute.useSearch();
   const { user } = useAuth();
 
-  const isFromEntrepriseSearch =
-    from === "entreprise" || (from === null && !!uniteLegale);
-
   return (
-    <>
-      <FondationSummarySection
-        fondation={fondation}
-        isLegacyProtected={isLegacyProtected}
-        uniteLegale={uniteLegale}
-        user={user}
-      />
-      {!!uniteLegale && (
-        <>
-          {isFromEntrepriseSearch && (
-            <div className={styles.leaveUniteLegale}>
-              <Icon size={24} slug="lightbulbFill" />
-              <span>
-                Retrouvez encore plus de Fonds et Fondations avec{" "}
-                <Link params={{ slug: "fondations" }} to="/lp/$slug">
-                  notre moteur de recherche dédié
-                </Link>
-              </span>
-            </div>
-          )}
-          <FondationInseeSection uniteLegale={uniteLegale} user={user} />
-          {hasRights({ user }, ApplicationRights.isAgent) && (
-            <EspaceAgentSummarySection uniteLegale={uniteLegale} user={user} />
-          )}
-          <HorizontalSeparator />
-          {uniteLegale.siege && (
-            <EtablissementSection
-              etablissement={uniteLegale.siege}
-              isLegacyProtected={isLegacyProtected}
-              uniteLegale={uniteLegale}
-              usedInEntreprisePage={true}
-              user={user}
-              withDenomination={false}
-            />
-          )}
-          <EtablissementListeSection uniteLegale={uniteLegale} />
-        </>
-      )}
-    </>
+    <FondationSummarySection
+      fondation={fondation}
+      isLegacyProtected={isLegacyProtected}
+      uniteLegale={uniteLegale}
+      user={user}
+    />
   );
 }

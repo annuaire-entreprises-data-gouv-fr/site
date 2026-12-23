@@ -4,12 +4,9 @@ import {
   stripSearchParams,
 } from "@tanstack/react-router";
 import z from "zod";
-import DonneesFinancieresAssociation from "#/components/screens/donnees-financieres.$slug/donnees-financieres-association";
-import DonneesFinancieresSociete from "#/components/screens/donnees-financieres.$slug/donnees-financieres-societe";
 import IndicateursFinanciersFondationSection from "#/components/screens/fondation.$slug/donnees-financieres/indicateurs-financiers";
 import { NotFound } from "#/components/screens/not-found";
 import { useAuth } from "#/contexts/auth.context";
-import { isAssociation } from "#/models/core/types";
 import {
   fondationPageDescription,
   fondationPageTitle,
@@ -66,52 +63,29 @@ export const Route = createFileRoute("/fondation/$slug/donnees-financieres")({
 });
 
 function RouteComponent() {
-  const { fondation, uniteLegale } = Route.useLoaderData();
+  const { fondation } = Route.useLoaderData();
   const { user } = useAuth();
 
-  const summaryItems = (
-    <li>
-      <a href="#indicateurs-financiers-rnf">Indicateurs financiers du RNF</a>
-    </li>
-  );
-  const rnfSections = (
-    <IndicateursFinanciersFondationSection
-      fondation={fondation}
-      key={`indicateurs-${fondation.id}`}
-      user={user}
-    />
-  );
-
-  if (!uniteLegale) {
-    return (
-      <>
-        <nav aria-labelledby="finances-fondation-summary-title">
-          <strong id="finances-fondation-summary-title">
-            Informations financières disponibles :
-          </strong>
-          <ul>{summaryItems}</ul>
-          <br />
-        </nav>
-        {rnfSections}
-      </>
-    );
-  }
-
-  return isAssociation(uniteLegale) ? (
-    <DonneesFinancieresAssociation
-      additionalSummaryItems={summaryItems}
-      uniteLegale={uniteLegale}
-      user={user}
-    >
-      {rnfSections}
-    </DonneesFinancieresAssociation>
-  ) : (
-    <DonneesFinancieresSociete
-      additionalSummaryItems={summaryItems}
-      uniteLegale={uniteLegale}
-      user={user}
-    >
-      {rnfSections}
-    </DonneesFinancieresSociete>
+  return (
+    <>
+      <nav aria-labelledby="finances-fondation-summary-title">
+        <strong id="finances-fondation-summary-title">
+          Informations financières disponibles :
+        </strong>
+        <ul>
+          <li>
+            <a href="#indicateurs-financiers-rnf">
+              Indicateurs financiers du RNF
+            </a>
+          </li>
+        </ul>
+        <br />
+      </nav>
+      <IndicateursFinanciersFondationSection
+        fondation={fondation}
+        key={`indicateurs-${fondation.id}`}
+        user={user}
+      />
+    </>
   );
 }

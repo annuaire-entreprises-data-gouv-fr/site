@@ -6,10 +6,10 @@ import {
   EntrepriseTitleSkeleton,
 } from "#/components/screens/entreprise.$slug/skeleton";
 import { NotFound } from "#/components/screens/not-found";
-import { TitleFondation } from "#/components/title-fondation-section";
 import { useAuth } from "#/contexts/auth.context";
 import { HeaderDefaultError } from "#/routes/fondation.$slug/-error";
 import type { IFondationLayoutData } from "#/server-functions/public/fondation-layout";
+import { TitleFondation } from "./fondation.$slug/title";
 import { FondationLayout } from "./layout";
 import { fondationLayoutQueryKey } from "./query-key";
 

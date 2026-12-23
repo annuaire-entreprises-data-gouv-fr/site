@@ -20,17 +20,15 @@ import {
 } from "#/components/screens/entreprise.$slug/skeleton";
 import { NotFound } from "#/components/screens/not-found";
 import SocialNetworks from "#/components/social-network";
-import { TitleFondation } from "#/components/title-fondation-section";
 import Title from "#/components/title-section";
 import { BackToTop } from "#/components-ui/back-to-top";
-import { useFeatureFlag } from "#/hooks/use-feature-flag";
 import {
   UNITE_LEGALE_STALE_TIME,
   uniteLegaleQueryKey,
   useCachedUniteLegale,
   useSeedUniteLegaleQueryCache,
 } from "#/hooks/use-unite-legale-query-cache";
-import { type IUniteLegale, isFondation } from "#/models/core/types";
+import type { IUniteLegale } from "#/models/core/types";
 import { getUniteLegaleFromSlugFn } from "#/server-functions/public/unite-legale";
 import { getUniteLegaleTheme } from "#/utils/get-unite-legale-theme";
 import {
@@ -203,8 +201,6 @@ function EntrepriseLayout({
     return result.data;
   }, [pathname]);
 
-  const isFondationsEnabled = useFeatureFlag("fondations_enabled");
-
   const pageContent = uniteLegale.oldSiren ? (
     <ErrorSireneDoublonExplanations
       newSiren={uniteLegale.siren}
@@ -212,18 +208,10 @@ function EntrepriseLayout({
     />
   ) : (
     <>
-      {isFondation(uniteLegale) && isFondationsEnabled.isEnabled ? (
-        <TitleFondation
-          fondationName={uniteLegale.nomComplet}
-          fondationRNF={uniteLegale.complements.numeroRnf}
-          uniteLegale={uniteLegale}
-        />
-      ) : (
-        <Title
-          ficheType={ENTREPRISE_TAB_TO_FICHE[fiche]}
-          uniteLegale={uniteLegale}
-        />
-      )}
+      <Title
+        ficheType={ENTREPRISE_TAB_TO_FICHE[fiche]}
+        uniteLegale={uniteLegale}
+      />
       {children}
     </>
   );

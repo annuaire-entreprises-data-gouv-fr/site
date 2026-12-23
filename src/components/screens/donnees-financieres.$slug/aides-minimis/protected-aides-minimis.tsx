@@ -1,4 +1,4 @@
-import { useLocation, useNavigate, useSearch } from "@tanstack/react-router";
+import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useCallback, useMemo } from "react";
 import type { IMinimis } from "#/clients/api-data-gouv/minimis/interface";
 import LocalPageCounter from "#/components/search-results/results-pagination/local-pagination";
@@ -65,13 +65,9 @@ export default function AidesMinimisProtected({
   const { "aides-minimis-page": currentPage = 1 } = useSearch({
     strict: false,
   });
-  const from = useLocation({
-    select: ({ pathname }) =>
-      pathname.startsWith("/fondation/")
-        ? "/fondation/$slug/donnees-financieres"
-        : "/entreprise/$slug/donnees-financieres",
+  const navigate = useNavigate({
+    from: "/entreprise/$slug/donnees-financieres",
   });
-  const navigate = useNavigate({ from });
   const onPageChange = useCallback(
     (page: number) => {
       navigate({

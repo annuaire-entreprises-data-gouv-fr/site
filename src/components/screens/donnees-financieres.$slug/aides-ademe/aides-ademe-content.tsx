@@ -1,4 +1,4 @@
-import { useLocation, useNavigate, useSearch } from "@tanstack/react-router";
+import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useCallback } from "react";
 import type { IAidesADEME } from "#/clients/api-data-gouv/aide-ademe/interface";
 import NonRenseigne from "#/components/non-renseigne";
@@ -36,13 +36,9 @@ export default function AidesADEMEContent({
   uniteLegale: IUniteLegale;
 }) {
   const { "aides-ademe-page": currentPage = 1 } = useSearch({ strict: false });
-  const from = useLocation({
-    select: ({ pathname }) =>
-      pathname.startsWith("/fondation/")
-        ? "/fondation/$slug/donnees-financieres"
-        : "/entreprise/$slug/donnees-financieres",
+  const navigate = useNavigate({
+    from: "/entreprise/$slug/donnees-financieres",
   });
-  const navigate = useNavigate({ from });
   const onPageChange = useCallback(
     (page: number) => {
       navigate({

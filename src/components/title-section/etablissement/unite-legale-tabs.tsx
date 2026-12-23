@@ -1,8 +1,7 @@
 import { Link } from "#/components/link";
-import { getFondationTabs } from "#/components/title-fondation-section/tabs";
 import { useFeatureFlag } from "#/hooks/use-feature-flag";
 import type { IAgentInfo } from "#/models/authentication/agent";
-import { type IUniteLegale, isFondation } from "#/models/core/types";
+import type { IUniteLegale } from "#/models/core/types";
 import { getUniteLegaleTabs } from "../tabs";
 import styles from "../tabs/styles.module.css";
 
@@ -10,19 +9,15 @@ export const TabsForEtablissement: React.FC<{
   uniteLegale: IUniteLegale;
   user: IAgentInfo | null;
 }> = ({ uniteLegale, user }) => {
-  const isFondationsEnabled = useFeatureFlag("fondations_enabled");
   const isCollectiviteTerritorialeEnabled = useFeatureFlag(
     "collectivite_territoriale_enabled"
   );
 
-  const tabs =
-    isFondation(uniteLegale) && isFondationsEnabled.isEnabled
-      ? getFondationTabs(uniteLegale.complements.numeroRnf, uniteLegale, user)
-      : getUniteLegaleTabs(uniteLegale, user, {
-          hideCollectiviteTab:
-            isCollectiviteTerritorialeEnabled.isLoading ||
-            !isCollectiviteTerritorialeEnabled.isEnabled,
-        });
+  const tabs = getUniteLegaleTabs(uniteLegale, user, {
+    hideCollectiviteTab:
+      isCollectiviteTerritorialeEnabled.isLoading ||
+      !isCollectiviteTerritorialeEnabled.isEnabled,
+  });
   return (
     <ul className={styles.titleTabsEtablissement}>
       {tabs
