@@ -34,6 +34,14 @@ const generateServerFnId = ({
 };
 
 const config = defineConfig({
+  server: {
+    headers: {
+      // Vite lets browsers cache pre-bundled dependencies for a year. Modules
+      // left over from a previous dependency cache then break the client with
+      // "504 (Outdated Optimize Dep)".
+      "Cache-Control": "no-store",
+    },
+  },
   css: {
     lightningcss: {
       errorRecovery: true,
