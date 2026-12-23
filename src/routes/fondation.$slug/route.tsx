@@ -4,95 +4,22 @@ import {
   Outlet,
   stripSearchParams,
 } from "@tanstack/react-router";
-import { createServerFn } from "@tanstack/react-start";
-import { getRequestHeader } from "@tanstack/react-start/server";
-import { type ReactNode, useEffect } from "react";
+import { useEffect } from "react";
 import z from "zod";
-import { BannerManager } from "#/components/banner/banner-manager";
-import { NPSBanner } from "#/components/banner/nps";
-import Footer from "#/components/footer";
-import { Header } from "#/components/header/header";
-import { Question } from "#/components/question";
-import {
-  EntrepriseSectionsSkeleton,
-  EntrepriseTitleSkeleton,
-} from "#/components/screens/entreprise.$slug/skeleton";
-import { NotFound } from "#/components/screens/not-found";
-import SocialNetworks from "#/components/social-network";
 import { TitleFondation } from "#/components/title-fondation-section";
-import { BackToTop } from "#/components-ui/back-to-top";
+import { FondationLayout } from "#/components/verticales/fondations/layout";
+import { fondationLayoutQueryKey } from "#/components/verticales/fondations/query-key";
 import { useAuth } from "#/contexts/auth.context";
 import {
   UNITE_LEGALE_STALE_TIME,
   useSeedUniteLegaleQueryCache,
 } from "#/hooks/use-unite-legale-query-cache";
-import type { IAgentInfo } from "#/models/authentication/agent";
-import { getUserQueryKey } from "#/models/authentication/user/query-key";
-import type { IUniteLegale } from "#/models/core/types";
-import { getProtectedSiren } from "#/models/protected-siren";
-import { getRechercheEntrepriseSourcesLastModified } from "#/models/recherche-entreprise-modified";
-import { getFondationFromSlugWithErrorHandling } from "#/server-functions/public/fondation.server";
-import { getUniteLegaleFromSlugFn } from "#/server-functions/public/unite-legale";
-import { defaultUniteLegaleTheme } from "#/utils/get-unite-legale-theme";
-import { extractSirenFromSiret } from "#/utils/helpers";
-import isUserAgentABot from "#/utils/user-agent";
-import { HeaderDefaultError } from "./-error";
-
-const loadFondationLayout = createServerFn({ method: "POST" })
-  .validator(
-    z.object({
-      slug: z.string(),
-      page: z.number().default(1),
-    })
-  )
-  .handler(async ({ data: { slug, page } }) => {
-    const [fondation, sourcesLastModified] = await Promise.all([
-      getFondationFromSlugWithErrorHandling(slug, page),
-      getRechercheEntrepriseSourcesLastModified(),
-    ]);
-
-    let uniteLegale: IUniteLegale | null = null;
-
-    if (fondation.siret) {
-      const siren = extractSirenFromSiret(fondation.siret);
-
-      uniteLegale = await getUniteLegaleFromSlugFn({
-        data: {
-          slug: siren,
-          page,
-        },
-      }).catch(() => null);
-    }
-
-    const userAgent = getRequestHeader("user-agent") || "";
-    const isBot = isUserAgentABot(userAgent);
-
-    const protectedSiren = uniteLegale
-      ? await getProtectedSiren(uniteLegale.siren)
-      : null;
-    return {
-      isLegacyProtected: protectedSiren?.isLegacy ?? null,
-      fondation,
-      uniteLegale,
-      isBot,
-      sourcesLastModified,
-    };
-  });
-
-type IFondationLayoutData = Awaited<ReturnType<typeof loadFondationLayout>>;
-
-/**
- * Fondation layout data is anonymised depending on the user's rights (through
- * its unité légale), hence the user in the key
- */
-const fondationLayoutQueryKey = (
-  user: IAgentInfo | null,
-  slug: string,
-  page?: number
-) => {
-  const key = ["fondation-layout", getUserQueryKey(user), slug];
-  return page === undefined ? key : [...key, page];
-};
+import { loadFondationLayout } from "#/server-functions/public/fondation-layout";
+import {
+  RouteErrorComponent,
+  RouteNotFoundComponent,
+  RoutePendingComponent,
+} from "../../components/verticales/fondations/route-states";
 
 export const Route = createFileRoute("/fondation/$slug")({
   validateSearch: z.object({
@@ -147,44 +74,9 @@ export const Route = createFileRoute("/fondation/$slug")({
   pendingMs: 100,
   pendingMinMs: 300,
   pendingComponent: RoutePendingComponent,
-  errorComponent: HeaderDefaultError,
-  notFoundComponent: () => <NotFound withWrapper={false} />,
+  errorComponent: RouteErrorComponent,
+  notFoundComponent: RouteNotFoundComponent,
 });
-
-function RoutePendingComponent() {
-  const { slug } = Route.useParams();
-  const queryClient = useQueryClient();
-  const { user } = useAuth();
-
-  // Same fondation already loaded (e.g. other page): keep its title and tabs
-  const cached = queryClient
-    .getQueriesData<IFondationLayoutData>({
-      queryKey: fondationLayoutQueryKey(user, slug),
-    })
-    .find(([, data]) => data)?.[1];
-
-  if (cached) {
-    return (
-      <FondationLayout uniteLegale={cached.uniteLegale}>
-        <TitleFondation
-          fondationName={cached.fondation.title}
-          fondationRNF={cached.fondation.id}
-          uniteLegale={cached.uniteLegale}
-        />
-        <EntrepriseSectionsSkeleton />
-      </FondationLayout>
-    );
-  }
-
-  return (
-    <FondationLayout uniteLegale={null}>
-      <div style={defaultUniteLegaleTheme}>
-        <EntrepriseTitleSkeleton withDescription={false} />
-        <EntrepriseSectionsSkeleton />
-      </div>
-    </FondationLayout>
-  );
-}
 
 function RouteComponent() {
   const loaderData = Route.useLoaderData();
@@ -215,34 +107,5 @@ function RouteComponent() {
       />
       <Outlet />
     </FondationLayout>
-  );
-}
-
-function FondationLayout({
-  children,
-  uniteLegale: _,
-}: {
-  children: ReactNode;
-  uniteLegale: IUniteLegale | null;
-}) {
-  return (
-    <>
-      <NPSBanner />
-      <BannerManager />
-      <Header
-        searchPath="/rechercher/fondations"
-        searchPlaceholder="Chercher un fonds ou une fondation"
-        useAgentBanner={true}
-        useAgentCTA={true}
-        useSearchBar={true}
-      />
-      <main className="fr-container">
-        <div className="content-container">{children}</div>
-      </main>
-      <SocialNetworks />
-      <Question />
-      <Footer />
-      <BackToTop />
-    </>
   );
 }
