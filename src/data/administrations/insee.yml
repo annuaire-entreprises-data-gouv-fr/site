@@ -27,7 +27,7 @@ dataSources:
           - association
       - label: Informations des structures de l’ESS
   - label: Code Officiel Géographique (COG)
-    apiSlug: recherche-entreprise
+    apiSlug: decoupage-administratif
     datagouvLink: https://www.data.gouv.fr/fr/datasets/code-officiel-geographique-cog/
     data:
       - label: Code Officiel Géographique

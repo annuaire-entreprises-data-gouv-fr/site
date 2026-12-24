@@ -11,6 +11,11 @@
 #   site: true
 
 ---
+- date: 24/12/2026
+  target:
+    site: true
+  body: |
+    Le nom et le code Insee des communes, ainsi que le nom, les départements et les régions des EPCI, proviennent désormais de l’API Découpage administratif afin d’afficher des informations à jour.
 - date: 09/12/2026
   target:
     agent: true

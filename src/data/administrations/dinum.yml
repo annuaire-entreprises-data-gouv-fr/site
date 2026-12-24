@@ -25,6 +25,10 @@ apiMonitors:
     apiSlug: ban
     apiDocumentationLink: https://www.data.gouv.fr/fr/dataservices/api-adresse-base-adresse-nationale-ban/
     updownIoId: 58pf
+  - apiName: API Découpage administratif
+    apiSlug: decoupage-administratif
+    apiDocumentationLink: https://www.data.gouv.fr/dataservices/api-decoupage-administratif-api-geo
+    updownIoId: 36xm
 dataSources:
   - label: Base Adresse Nationale
     apiSlug: ban
