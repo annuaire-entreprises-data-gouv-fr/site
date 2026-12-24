@@ -8,19 +8,23 @@ import { TwoColumnTable } from "#/components/table/simple";
 import FAQLink from "#/components-ui/faq-link";
 import { useFetchGeoColter } from "#/hooks/fetch/geo-colter";
 import { EAdministration } from "#/models/administrations/e-administration";
-import type { ICollectiviteTerritoriale } from "#/models/core/types";
+import {
+  type ICollectiviteTerritoriale,
+  isCollectiviteTerritorialeCommune,
+} from "#/models/core/types";
 import { AsyncDataSectionClient } from "../section/data-section/client";
 
 const CollectiviteTerritorialeSection: React.FC<{
   uniteLegale: ICollectiviteTerritoriale;
 }> = ({ uniteLegale }) => {
   const {
-    colter: { codeInsee = "", elus = [], niveau = "" },
+    colter: { codeInsee = "", elus = [] },
   } = uniteLegale;
 
   const geoResponse = useFetchGeoColter(uniteLegale);
 
-  const shouldDisplayCollectiviteLink = codeInsee && niveau === "commune";
+  const shouldDisplayCollectiviteLink =
+    codeInsee && isCollectiviteTerritorialeCommune(uniteLegale);
   return (
     <AsyncDataSectionClient
       data={geoResponse}
