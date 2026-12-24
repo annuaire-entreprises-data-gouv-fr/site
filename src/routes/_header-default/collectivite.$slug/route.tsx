@@ -31,7 +31,7 @@ import {
 import { meta } from "#/utils/seo";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "carte-facile/carte-facile.css";
-import { clientGeo } from "#/clients/api-geo";
+import { clientGeoCommuneBySiren } from "#/clients/api-geo";
 import { CollectiviteSidenav } from "#/components/collectivite/sidenav";
 import {
   useCachedUniteLegale,
@@ -42,7 +42,6 @@ import {
   collectiviteTheme,
   getUniteLegaleTheme,
 } from "#/utils/get-unite-legale-theme";
-import { getCodeInseeToUse } from "#/utils/helpers/collectivites";
 import { HeaderDefaultError } from "../-error";
 
 const loadCollectivitePage = createServerFn({ method: "POST" })
@@ -69,9 +68,7 @@ const loadCollectivitePage = createServerFn({ method: "POST" })
       });
     }
 
-    const geoCommune = await clientGeo(
-      getCodeInseeToUse(uniteLegale.colter.codeInsee)
-    );
+    const geoCommune = await clientGeoCommuneBySiren(uniteLegale.siren);
 
     return { uniteLegale, sourcesLastModified, geoCommune };
   });

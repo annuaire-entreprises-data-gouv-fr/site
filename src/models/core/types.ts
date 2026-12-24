@@ -354,12 +354,25 @@ export const isCollectiviteTerritoriale = (
 ): toBeDetermined is ICollectiviteTerritoriale =>
   (toBeDetermined as ICollectiviteTerritoriale).colter.codeColter !== null;
 
+export const isCollectiviteTerritorialeEPCI = (
+  collectiviteTerritoriale: ICollectiviteTerritoriale
+): boolean =>
+  collectiviteTerritoriale.colter.niveau === "EPCI" ||
+  collectiviteTerritoriale.colter.niveau === "Métropole de Lyon";
+
 export const isCollectiviteTerritorialeCommune = (
   collectiviteTerritoriale: ICollectiviteTerritoriale
 ): boolean =>
   collectiviteTerritoriale.colter.niveau === "Commune" ||
-  collectiviteTerritoriale.colter.niveau === "Ville de Paris" ||
-  collectiviteTerritoriale.colter.niveau === "Métropole de Lyon";
+  collectiviteTerritoriale.colter.niveau === "Ville de Paris";
+
+export const isCollectiviteTerritorialeDepartement = (
+  collectiviteTerritoriale: ICollectiviteTerritoriale
+): boolean => collectiviteTerritoriale.colter.niveau === "Département";
+
+export const isCollectiviteTerritorialeRegion = (
+  collectiviteTerritoriale: ICollectiviteTerritoriale
+): boolean => collectiviteTerritoriale.colter.niveau === "Région";
 
 /** COMMON ERRORS */
 

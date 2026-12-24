@@ -159,12 +159,16 @@ const routes = {
     site: "https://www.education.gouv.fr/annuaire",
   },
   geo: {
-    commune: (codeInsee: string) =>
-      `https://geo.api.gouv.fr/communes/${codeInsee}?fields=code,nom,siren,codesPostaux,departement,region,population,type,epci,surface,centre,contour,mairie,bbox`,
+    commune: (siren: string) =>
+      `https://geo.api.gouv.fr/communes?siren=${siren}&fields=code,nom,siren,codesPostaux,departement,region,population,type,epci,surface,centre,contour,mairie,bbox`,
     communes: "https://geo.api.gouv.fr/communes",
     departements: "https://geo.api.gouv.fr/departements",
+    departement: (siren: string) =>
+      `https://geo.api.gouv.fr/departements?siren=${siren}`,
     regions: "https://geo.api.gouv.fr/regions",
+    region: (siren: string) => `https://geo.api.gouv.fr/regions?siren=${siren}`,
     epcis: "https://geo.api.gouv.fr/epcis",
+    epci: (siren: string) => `https://geo.api.gouv.fr/epcis/${siren}`,
   },
   economieLocale: {
     effectifsSalaries: (envName: string, codeInsee: string) =>
