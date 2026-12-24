@@ -28,7 +28,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "3.1193.0",
+    "@aws-sdk/client-s3": "3.1194.0",
     "@react-spring/web": "10.1.2",
     "@sentry/tanstackstart-react": "11.28.0",
     "@tanstack/react-devtools": "0.10.17",
