@@ -51,7 +51,7 @@
     "openid-client": "6.9.1",
     "qrcode": "1.5.4",
     "react": "19.3.1",
-    "react-chartjs-2": "6.0.1",
+    "react-chartjs-2": "6.0.2",
     "react-dom": "19.3.1",
     "react-error-boundary": "6.1.7",
     "react-select": "5.10.2",
