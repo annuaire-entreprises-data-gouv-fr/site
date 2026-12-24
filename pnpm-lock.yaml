@@ -209,8 +209,8 @@ importers:
         specifier: 2.1.1
         version: 2.1.1
       crawler-user-agents:
-        specifier: 1.95.0
-        version: 1.95.0
+        specifier: 1.97.0
+        version: 1.97.0
       entities:
         specifier: 9.0.0
         version: 9.0.0
@@ -2465,8 +2465,8 @@ packages:
       typescript:
         optional: true
 
-  crawler-user-agents@1.95.0:
-    resolution: {integrity: sha512-/6QgSvY9Z+9KWIA7HFd4vMDZGg+8Tilfa8Jhk7gy+vpn1DURSWbHVr1fqoD+G4s6UWh8K6tY3AomeU3zqFKohQ==}
+  crawler-user-agents@1.97.0:
+    resolution: {integrity: sha512-g214mDKn0Yo1FAnKdzqR9dRqCvlquHYXbrILpyWgdg4KsAVUSzAEpYIntwfNKZD6JnCpXEAYpYYtweNjAPcIdA==}
 
   crossws@0.4.17:
     resolution: {integrity: sha512-YG2kyfafNXKmu7e6k64yrj6whrw7m5sBIsOSXOlJ/72X3TQWRQuw8DhvXFDcBk8HF77PnTSygnm7xpYCTnFpow==}
@@ -6390,7 +6390,7 @@ snapshots:
     optionalDependencies:
       typescript: 7.1.2
 
-  crawler-user-agents@1.95.0: {}
+  crawler-user-agents@1.97.0: {}
 
   crossws@0.4.17(srvx@1.0.10):
     optionalDependencies:
