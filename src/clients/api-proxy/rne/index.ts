@@ -97,7 +97,11 @@ function aggregateDirigeants(
       const personneMorale = dirigeant as IRNEPersonneMoraleProxyResponse;
 
       const existingDirigeant = newDirigeants.find(
-        (item) => isPersonneMorale(item) && item.siren === personneMorale.siren
+        (item) =>
+          isPersonneMorale(item) &&
+          item.siren === personneMorale.siren &&
+          // foreign companies and public bodies may have no siren
+          (item.siren || item.denomination === personneMorale.denomination)
       );
 
       if (existingDirigeant) {

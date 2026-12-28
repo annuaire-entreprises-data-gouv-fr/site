@@ -8,9 +8,11 @@ import type {
   IPersonneMoraleMergedIGInpi,
 } from "#/models/rne/types";
 import { isPersonneMorale } from "#/utils/helpers/is-personne-morale";
-import { sortDirigeants } from "../dirigeants-open/content";
+import DirigeantIdentite from "../dirigeant-identite";
+import styles from "../dirigeants-table.module.css";
 import DisambiguationTooltip from "../disambiguation-tooltip";
 import EtatCivilInfos from "../etat-civil-infos";
+import { sortDirigeants } from "../helpers";
 import PersonneMoraleInfos from "../personne-morale-infos";
 import RolesInfos from "../roles-infos";
 
@@ -26,13 +28,20 @@ export default function DirigeantsContentProtected({
   const formatDirigeant = (
     dirigeant: IEtatCivilMergedIGInpi | IPersonneMoraleMergedIGInpi
   ) => {
+    const rolesInfos = (
+      <RolesInfos
+        natureJuridique={
+          dirigeant.isInIg && dirigeant.isInInpi
+            ? uniteLegale.natureJuridique
+            : undefined
+        }
+        roles={dirigeant.roles}
+      />
+    );
+
     if (isPersonneMorale(dirigeant)) {
       const infos = [
-        <RolesInfos
-          natureJuridique={uniteLegale.natureJuridique}
-          roles={dirigeant.roles}
-        />,
-        <>
+        <DirigeantIdentite dirigeant={dirigeant}>
           <PersonneMoraleInfos dirigeant={dirigeant} />
           <DisambiguationTooltip
             dataType="dirigeant"
@@ -40,7 +49,8 @@ export default function DirigeantsContentProtected({
             isInInpi={dirigeant.isInInpi}
             natureJuridique={uniteLegale.natureJuridique}
           />
-        </>,
+        </DirigeantIdentite>,
+        rolesInfos,
       ];
 
       if (dirigeant.siren) {
@@ -58,11 +68,7 @@ export default function DirigeantsContentProtected({
       return infos;
     }
     const infos = [
-      <RolesInfos
-        natureJuridique={uniteLegale.natureJuridique}
-        roles={dirigeant.roles}
-      />,
-      <>
+      <DirigeantIdentite dirigeant={dirigeant}>
         <EtatCivilInfos dirigeant={dirigeant} />
         <DisambiguationTooltip
           dataType="dirigeant"
@@ -70,7 +76,8 @@ export default function DirigeantsContentProtected({
           isInInpi={dirigeant.isInInpi}
           natureJuridique={uniteLegale.natureJuridique}
         />
-      </>,
+      </DirigeantIdentite>,
+      rolesInfos,
     ];
 
     if (dirigeant.dateNaissancePartial) {
@@ -83,10 +90,19 @@ export default function DirigeantsContentProtected({
 
   return (
     <FullTable
-      body={dirigeants.data
+      body={[...dirigeants.data]
         .sort(sortDirigeants)
         .map((dirigeant) => formatDirigeant(dirigeant))}
-      head={["Role", "Details", "Action"]}
+      columnWidths={["40%", "36%", "24%"]}
+      head={[
+        "Dirigeants",
+        <span className={styles.rolesHead} key="roles">
+          Rôles
+        </span>,
+        "Action",
+      ]}
+      mobileHead={["Dirigeant", "Rôle(s)", "Action"]}
+      verticalAlign="top"
     />
   );
 }

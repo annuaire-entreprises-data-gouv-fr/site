@@ -50,7 +50,7 @@ const mapToDomainObject = (
         nombre_parts,
         natureJuridique: personne_morale_attributes.forme_juridique,
         pays: adresse.pays,
-        role: "",
+        roles: [],
       } as IPersonneMoraleLiensCapitalistiques;
     }
     if (!personne_physique_attributes) {
@@ -84,7 +84,7 @@ const mapToDomainObject = (
       nom: formatLastName(nom),
       prenom,
       prenoms: formattedPrenoms,
-      role: "",
+      roles: [],
       nationalite: "",
       dateNaissancePartial: `${mois}-${annee}`,
       pays: adresse.pays,
@@ -98,7 +98,7 @@ const mapToDomainObject = (
         pourcentage: filiale.pourcentage_detention,
         natureJuridique: filiale.forme_juridique,
         pays: filiale.adresse.pays,
-        role: "",
+        roles: [],
       }) as IPersonneMoraleLiensCapitalistiques
   ),
 });

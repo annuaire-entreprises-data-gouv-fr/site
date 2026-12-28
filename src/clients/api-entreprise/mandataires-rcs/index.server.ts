@@ -96,7 +96,9 @@ const mapToDomainObject = (
       const existingDirigeant = newDirigeants.find(
         (item) =>
           isPersonneMorale(item) &&
-          item.siren === dirigeant.numero_identification
+          item.siren === dirigeant.numero_identification &&
+          // foreign companies and public bodies may have no siren
+          (item.siren || item.denomination === dirigeant.raison_sociale)
       );
 
       if (existingDirigeant) {

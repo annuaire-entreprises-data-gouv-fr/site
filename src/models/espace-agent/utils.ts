@@ -35,7 +35,8 @@ export function handleApiEntrepriseError(
 
 const createUniqueKey = (dirigeant: IEtatCivil | IPersonneMorale): string => {
   if ("siren" in dirigeant) {
-    return `pm-${dirigeant.siren}`;
+    // foreign companies and public bodies may have no siren
+    return `pm-${dirigeant.siren || dirigeant.denomination}`;
   }
   const prenoms = dirigeant.prenoms || "";
   const nom = dirigeant.nom || "";
@@ -91,11 +92,17 @@ export const mergeDirigeants = ({
         );
 
         if (existingRole) {
-          existingRole.dateDemission = role.dateDemission;
-          existingRole.estDemissionnaire = role.estDemissionnaire;
+          if (!existingRole.isInInpi || existingRole.estDemissionnaire) {
+            existingRole.dateDemission = role.dateDemission;
+            existingRole.estDemissionnaire = role.estDemissionnaire;
+          }
           existingRole.isInInpi = true;
         } else {
-          foundDirigeant.roles.push(role);
+          foundDirigeant.roles.push({
+            ...role,
+            isInInpi: true,
+            isInIg: false,
+          });
         }
       }
     } else {
@@ -103,6 +110,11 @@ export const mergeDirigeants = ({
         ...dirigeant,
         isInInpi: true,
         isInIg: false,
+        roles: dirigeant.roles.map((role) => ({
+          ...role,
+          isInInpi: true,
+          isInIg: false,
+        })),
       });
     }
   }

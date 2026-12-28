@@ -23,25 +23,29 @@ vi.mock("./mandataires-rcs", () => ({
 
 const SIREN = "552100554";
 
+const createRole = (label: string) => ({
+  label,
+  dateDemission: null,
+  estDemissionnaire: false,
+});
+
 const personnePhysique: IEtatCivil = {
   sexe: null,
   nom: "DUPONT",
   prenom: "Élodie",
   prenoms: "Élodie, Anne",
-  role: "Présidente",
+  roles: [createRole("Présidente")],
   dateNaissance: "1980-01-15",
   dateNaissancePartial: "1980-01",
   lieuNaissance: "Paris",
   nationalite: "Française",
-  estDemissionnaire: false,
-  dateDemission: null,
 };
 
 const personneMorale: IPersonneMorale = {
   siren: "784824153",
   denomination: "Société d'Audit",
   natureJuridique: "SAS",
-  role: "Commissaire aux comptes",
+  roles: [createRole("Commissaire aux comptes")],
 };
 
 const mockGetDirigeantsRNE = vi.mocked(getDirigeantsRNE);
@@ -151,13 +155,13 @@ describe("getDirigeantsProtected RNE/RCS mismatch", () => {
           nom: "du-pont",
           prenom: "ELODIE",
           prenoms: "ELODIE ANNE",
-          role: "PRESIDENTE!",
+          roles: [createRole("PRESIDENTE!")],
           dateNaissancePartial: "1980/01",
         },
         {
           ...personneMorale,
           denomination: "SOCIETE D AUDIT",
-          role: "COMMISSAIRE-AUX-COMPTES",
+          roles: [createRole("COMMISSAIRE-AUX-COMPTES")],
         },
       ]
     );
@@ -177,10 +181,21 @@ describe("getDirigeantsProtected RNE/RCS mismatch", () => {
   it("reports a different role", async () => {
     await fetchDirigeants(
       [personnePhysique],
-      [{ ...personnePhysique, role: "Directrice générale" }]
+      [{ ...personnePhysique, roles: [createRole("Directrice générale")] }]
     );
 
     expectMismatchToHaveBeenLogged();
+  });
+
+  it("does not report the same roles in a different order", async () => {
+    const roles = [createRole("Présidente"), createRole("Directrice générale")];
+
+    await fetchDirigeants(
+      [{ ...personnePhysique, roles }],
+      [{ ...personnePhysique, roles: [...roles].reverse() }]
+    );
+
+    expect(mockLogErrorInSentry).not.toHaveBeenCalled();
   });
 
   it("reports a different birthdate", async () => {

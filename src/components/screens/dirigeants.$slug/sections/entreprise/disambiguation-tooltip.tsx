@@ -21,18 +21,21 @@ export default function DisambiguationTooltip({
 
   return (
     <>
-      {" ("}
-      {!isInIg && (
-        <FAQLink tooltipLabel="incohérence">
-          Ce {dataType} n‘apparait pas dans les données d‘Infogreffe.
-        </FAQLink>
-      )}
-      {!isInInpi && (
-        <FAQLink tooltipLabel="incohérence">
-          Ce {dataType} n‘apparait pas dans les données de l‘INPI.
-        </FAQLink>
-      )}
-      {")"}
+      {" "}
+      <span style={{ display: "inline-block" }}>
+        (
+        {!isInIg && (
+          <FAQLink tooltipLabel="incohérence">
+            Ce {dataType} n‘apparait pas dans les données d‘Infogreffe.
+          </FAQLink>
+        )}
+        {!isInInpi && (
+          <FAQLink tooltipLabel="incohérence">
+            Ce {dataType} n‘apparait pas dans les données de l‘INPI.
+          </FAQLink>
+        )}
+        )
+      </span>
     </>
   );
 }

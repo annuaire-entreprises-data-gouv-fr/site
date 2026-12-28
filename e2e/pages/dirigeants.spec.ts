@@ -39,6 +39,44 @@ test.describe("Dirigeants ESSOR ENERGIES (SOLARSUD)", () => {
   });
 });
 
+test.describe("Rôles des dirigeants", () => {
+  for (const { section, isAgent } of [
+    { section: "#dirigeants-section", isAgent: false },
+    { section: "#dirigeants-section-protected", isAgent: true },
+  ]) {
+    test(`Should group roles by dirigeant and flag resignations in ${section}`, async ({
+      page,
+      context,
+    }) => {
+      if (isAgent) {
+        await login(page, context);
+      }
+      await goto(page, "/entreprise/990000010/dirigeants");
+      const table = page.locator(section).getByRole("table");
+      await expect(table.getByRole("columnheader")).toHaveText([
+        "Dirigeants",
+        "Rôles",
+        "Action",
+      ]);
+
+      const directrice = table
+        .getByRole("row")
+        .filter({ hasText: "septembre 1983" });
+      await expect(directrice).toHaveCount(1);
+      await expect(directrice.getByRole("listitem")).toHaveText([
+        "DIRECTRICE",
+        "SECRETAIRE GENERALE Démissionnaire depuis le 4 mars 2024",
+      ]);
+
+      // dirigeants without any ongoing role are listed last
+      await expect(table.getByRole("row").last()).toContainText("Paul DURAND");
+      await expect(
+        table.getByRole("row").last().getByRole("listitem")
+      ).toHaveText("TRESORIER Démissionnaire depuis le 20 novembre 2023");
+    });
+  }
+});
+
 test.describe("Diffusion des dirigeants", () => {
   for (const { siren, protection } of [
     { siren: "908595879", protection: "legacy" },

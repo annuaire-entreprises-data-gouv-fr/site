@@ -1,0 +1,87 @@
+/*
+ * A dotted line links each dirigeant to their role(s):
+ *
+ *   Jean DUPONT ·········┬··· PRESIDENT
+ *                        └··· DIRECTEUR GENERAL
+ */
+.dirigeant,
+.roles {
+  --line: 2px dotted var(--border-plain-grey);
+  --line-height: 1.5rem;
+  --line-middle: calc(var(--line-height) / 2 - 1px);
+
+  line-height: var(--line-height);
+}
+
+.rolesHead,
+.roles > li {
+  padding-left: 34px;
+}
+
+.dirigeant {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+
+.dirigeant::after {
+  flex: 1 0 24px;
+  height: 0;
+  margin-top: var(--line-middle);
+  /* cover the cell padding to reach the roles */
+  margin-right: -10px;
+  content: "";
+  border-top: var(--line);
+}
+
+.roles {
+  padding: 0;
+  margin: 0 0 8px;
+  list-style: none;
+}
+
+.roles > li {
+  position: relative;
+  padding-bottom: 6px;
+}
+
+.roles > li:last-child {
+  padding-bottom: 0;
+}
+
+.roles > li::before {
+  position: absolute;
+  top: var(--line-middle);
+  left: 0;
+  width: 26px;
+  content: "";
+  border-top: var(--line);
+}
+
+.roles > li:not(:last-child)::after {
+  position: absolute;
+  top: var(--line-middle);
+  bottom: calc(-1 * var(--line-middle));
+  left: 0;
+  content: "";
+  border-left: var(--line);
+}
+
+.demissionnaire {
+  color: var(--text-mention-grey);
+}
+
+/* cells are stacked, see FullTable */
+@media only screen and (min-width: 1px) and (max-width: 992px) {
+  .dirigeant {
+    display: inline;
+  }
+
+  .dirigeant::after {
+    display: none;
+  }
+
+  .roles {
+    margin: 4px 0 4px 4px;
+  }
+}
