@@ -225,6 +225,7 @@ export interface IUniteLegaleComplements {
   estSocieteMission: boolean;
   estUai: boolean;
   idFinessJuridiques: string[];
+  nomDomaine: string | null;
   numeroRnf: string | null;
   statutEntrepreneurSpectacle: string;
   typeEntrepriseInclusive: string;
@@ -258,6 +259,7 @@ export const createDefaultUniteLegaleComplements =
     aAideADEME: false,
     estAvocat: false,
     numeroRnf: null,
+    nomDomaine: null,
   });
 
 export interface IEtablissementComplements {
