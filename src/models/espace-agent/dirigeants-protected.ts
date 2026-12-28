@@ -45,7 +45,12 @@ const normalizeDirigeant = (dirigeant: IDirigeants[number]) => {
       type: "personneMorale",
       siren: normalizeComparableValue(dirigeant.siren),
       denomination: normalizeComparableValue(dirigeant.denomination),
-      role: normalizeComparableValue(dirigeant.role),
+      role: normalizeComparableValue(
+        dirigeant.roles
+          .map((role) => role.label)
+          .sort()
+          .join()
+      ),
     });
   }
 
@@ -54,7 +59,12 @@ const normalizeDirigeant = (dirigeant: IDirigeants[number]) => {
     nom: normalizeComparableValue(dirigeant.nom),
     prenom: normalizeComparableValue(dirigeant.prenom),
     prenoms: normalizeComparableValue(dirigeant.prenoms),
-    role: normalizeComparableValue(dirigeant.role),
+    role: normalizeComparableValue(
+      dirigeant.roles
+        .map((role) => role.label)
+        .sort()
+        .join()
+    ),
     dateNaissance: getComparableBirthdate(dirigeant),
   });
 };

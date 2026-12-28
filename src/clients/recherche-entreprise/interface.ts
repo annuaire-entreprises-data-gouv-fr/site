@@ -64,6 +64,7 @@ export interface IResult {
 export interface IDirigeant {
   annee_de_naissance: string;
   date_de_naissance: string;
+  date_demission: string | null;
   denomination: string;
   nationalite: string;
   nom: string;

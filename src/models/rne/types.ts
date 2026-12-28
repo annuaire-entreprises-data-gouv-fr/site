@@ -19,10 +19,8 @@ export interface IDocumentsRNE {
 }
 
 export interface IEtatCivil {
-  dateDemission: string | null;
   dateNaissance?: string;
   dateNaissancePartial?: string;
-  estDemissionnaire: boolean;
   isProtected?: boolean;
   lieuNaissance?: string;
   nationalite?: string;
@@ -30,7 +28,7 @@ export interface IEtatCivil {
   nomUsage?: string;
   prenom: string;
   prenoms: string;
-  role: string | null;
+  roles: IRole[];
   sexe: "M" | "F" | null;
 }
 
@@ -49,7 +47,7 @@ export type IEtatCivilMergedIGInpi = IEtatCivil & {
 export interface IPersonneMorale {
   denomination: string;
   natureJuridique: string | null;
-  role: string | null;
+  roles: IRole[];
   siren: string;
 }
 
@@ -99,6 +97,8 @@ export interface IDirigeantsWithMetadataMergedIGInpi {
 }
 
 export interface IRole {
+  dateDemission: string | null;
+  estDemissionnaire: boolean;
   isInIg?: boolean;
   isInInpi?: boolean;
   label: string;

@@ -1,16 +1,13 @@
 import routes from "#/clients/routes";
 import type { IAgentScope } from "#/models/authentication/agent/scopes/constants";
-import type {
-  IDirigeants,
-  IEtatCivil,
-  IPersonneMorale,
-} from "#/models/rne/types";
+import type { IDirigeants } from "#/models/rne/types";
 import {
   formatFirstNames,
   formatLastName,
   formatRole,
   type Siren,
 } from "#/utils/helpers";
+import { isPersonneMorale } from "#/utils/helpers/is-personne-morale";
 import clientAPIEntreprise, {
   type IAPIEntrepriseResponse,
 } from "../client.server";
@@ -55,26 +52,75 @@ export const clientApiEntrepriseMandatairesRCS = async (
 
 const mapToDomainObject = (
   response: IAPIEntrepriseMandatairesRCS
-): IDirigeants =>
-  response.data.map(({ data: dirigeant }) => {
+): IDirigeants => {
+  const newDirigeants: IDirigeants = [];
+
+  for (const { data: dirigeant } of response.data) {
     if (dirigeant.type === "personne_physique") {
       const { prenom, prenoms } = formatFirstNames(dirigeant.prenom, " ");
+      const nom = formatLastName(dirigeant.nom);
 
-      return {
-        sexe: null,
-        nom: formatLastName(dirigeant.nom),
-        prenom,
-        prenoms,
-        role: formatRole(dirigeant.fonction),
-        lieuNaissance: dirigeant.lieu_naissance,
-        dateNaissance: dirigeant.date_naissance,
-        dateNaissancePartial: dirigeant.date_naissance?.slice(0, 7),
-      } as IEtatCivil;
+      const existingDirigeant = newDirigeants.find(
+        (item) =>
+          !isPersonneMorale(item) &&
+          item.prenoms === prenoms &&
+          item.nom === nom &&
+          item.dateNaissance === dirigeant.date_naissance
+      );
+
+      if (existingDirigeant) {
+        existingDirigeant.roles.push({
+          label: formatRole(dirigeant.fonction),
+          estDemissionnaire: false,
+          dateDemission: null,
+        });
+      } else {
+        newDirigeants.push({
+          sexe: null,
+          nom: formatLastName(dirigeant.nom),
+          prenom,
+          prenoms,
+          roles: [
+            {
+              label: formatRole(dirigeant.fonction),
+              estDemissionnaire: false,
+              dateDemission: null,
+            },
+          ],
+          lieuNaissance: dirigeant.lieu_naissance,
+          dateNaissance: dirigeant.date_naissance,
+          dateNaissancePartial: dirigeant.date_naissance?.slice(0, 7),
+        });
+      }
+    } else {
+      const existingDirigeant = newDirigeants.find(
+        (item) =>
+          isPersonneMorale(item) &&
+          item.siren === dirigeant.numero_identification
+      );
+
+      if (existingDirigeant) {
+        existingDirigeant.roles.push({
+          label: formatRole(dirigeant.fonction),
+          estDemissionnaire: false,
+          dateDemission: null,
+        });
+      } else {
+        newDirigeants.push({
+          siren: dirigeant.numero_identification,
+          denomination: dirigeant.raison_sociale,
+          natureJuridique: null,
+          roles: [
+            {
+              label: formatRole(dirigeant.fonction),
+              estDemissionnaire: false,
+              dateDemission: null,
+            },
+          ],
+        });
+      }
     }
-    return {
-      siren: dirigeant.numero_identification,
-      denomination: dirigeant.raison_sociale,
-      natureJuridique: null,
-      role: formatRole(dirigeant.fonction),
-    } as IPersonneMorale;
-  });
+  }
+
+  return newDirigeants;
+};

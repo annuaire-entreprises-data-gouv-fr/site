@@ -102,13 +102,20 @@ export const mapToDirigeantModel = (
     nom = "",
     qualite = "",
     date_de_naissance = "",
+    date_demission = null,
     nationalite = "",
   } = dirigeant;
   if (dirigeant.siren) {
     return {
       siren,
       denomination: `${denomination}${sigle ? ` (${sigle})` : ""}`,
-      role: formatRole(qualite),
+      roles: [
+        {
+          label: formatRole(qualite),
+          dateDemission: date_demission,
+          estDemissionnaire: !!date_demission,
+        },
+      ],
     } as IPersonneMorale;
   }
   const { prenom, prenoms } = formatFirstNames(dirigeant.prenoms, " ");
@@ -118,11 +125,15 @@ export const mapToDirigeantModel = (
     nom: formatLastName(nom),
     prenom,
     prenoms,
-    role: formatRole(qualite),
+    roles: [
+      {
+        label: formatRole(qualite),
+        dateDemission: date_demission,
+        estDemissionnaire: !!date_demission,
+      },
+    ],
     nationalite,
     dateNaissancePartial: date_de_naissance,
-    estDemissionnaire: false,
-    dateDemission: null,
   };
 };
 
@@ -135,11 +146,9 @@ export const mapToElusModel = (eluRaw: any): IEtatCivil => {
     nom: formatLastName(nom),
     prenom,
     prenoms,
-    role: fonction,
+    roles: [{ label: fonction, dateDemission: null, estDemissionnaire: false }],
     dateNaissancePartial: annee_de_naissance,
     lieuNaissance: "",
-    estDemissionnaire: false,
-    dateDemission: null,
   };
 };
 
