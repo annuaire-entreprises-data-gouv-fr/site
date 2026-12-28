@@ -44,6 +44,12 @@ const dirigeants: IRNEProxyResponse["dirigeants"] = [
     natureJuridique: "SAS",
     role: "Administrateur",
   },
+  {
+    denomination: "AUDIT TEMOIN",
+    siren: "990000077",
+    natureJuridique: "SAS",
+    role: "Commissaire aux comptes titulaire",
+  },
 ];
 
 export const rneDefaultHandler: HttpResponseResolver = ({ request }) => {

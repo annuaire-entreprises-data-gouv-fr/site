@@ -1,6 +1,6 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import type { IEtatCivil, IRole } from "#/models/rne/types";
-import { sortDirigeants } from "./helpers";
+import { isCommissaireAuxComptes, sortDirigeants } from "./helpers";
 import RolesInfos from "./roles-infos";
 
 const createRole = (
@@ -79,5 +79,31 @@ describe("sortDirigeants", () => {
       "PROTEGE",
       "DEMISSIONNAIRE",
     ]);
+  });
+});
+
+describe("isCommissaireAuxComptes", () => {
+  it.each([
+    [["COMMISSAIRE AUX COMPTES TITULAIRE"], true],
+    [["COMMISSAIRE AUX COMPTES SUPPLEANT"], true],
+    [
+      [
+        "COMMISSAIRE AUX COMPTES TITULAIRE",
+        "COMMISSAIRE AUX COMPTES SUPPLEANT",
+      ],
+      true,
+    ],
+    [["COMMISSAIRE AUX COMPTES TITULAIRE", "ADMINISTRATEUR"], false],
+    [["PRESIDENT"], false],
+    [[], false],
+  ])("%j is %s", (labels, expected) => {
+    expect(
+      isCommissaireAuxComptes(
+        createDirigeant(
+          "NOM",
+          labels.map((label) => createRole(label))
+        )
+      )
+    ).toBe(expected);
   });
 });

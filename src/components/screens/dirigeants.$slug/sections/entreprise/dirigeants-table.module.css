@@ -1,6 +1,70 @@
-.roles {
-  padding-left: 1rem;
+.category {
+  --category-background: var(--unite-legale-theme-background);
+  --category-text: var(--unite-legale-theme-text);
+
+  margin-top: 24px;
+  border: 1px solid var(--category-background);
+  border-radius: 4px;
+}
+
+.category.protected {
+  --category-background: var(--annuaire-colors-espaceAgentPastel);
+  --category-text: var(--annuaire-colors-espaceAgent);
+}
+
+.categoryHeader {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 16px;
+  color: var(--category-text);
+  background: var(--category-background);
+}
+
+.categoryHeader h3 {
   margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.8rem;
+  color: inherit;
+}
+
+.categoryCount {
+  padding: 0 9px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  background: #fff;
+  border-radius: 1rem;
+}
+
+.categoryBody {
+  padding: 12px 16px;
+}
+
+@media (min-width: 993px) {
+  .categoryBody tbody tr {
+    border-top: 1px solid var(--border-default-grey);
+  }
+
+  .categoryBody tbody td {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}
+
+@media only screen and (min-width: 1px) and (max-width: 992px) {
+  .categoryBody {
+    padding: 0 16px;
+  }
+
+  .categoryBody tbody tr:not(:last-of-type) {
+    border-bottom-color: var(--border-default-grey);
+  }
+}
+
+.roles {
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
 .demissionnaire {

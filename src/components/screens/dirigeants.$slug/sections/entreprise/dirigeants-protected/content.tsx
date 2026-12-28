@@ -1,5 +1,4 @@
 import { Link } from "#/components/link";
-import { FullTable } from "#/components/table/full";
 import { SeePersonPageLink } from "#/components-ui/see-personn-page-link";
 import type { IUniteLegale } from "#/models/core/types";
 import type {
@@ -9,9 +8,9 @@ import type {
 } from "#/models/rne/types";
 import { isPersonneMorale } from "#/utils/helpers/is-personne-morale";
 import DirigeantIdentite from "../dirigeant-identite";
+import DirigeantsTables from "../dirigeants-tables";
 import DisambiguationTooltip from "../disambiguation-tooltip";
 import EtatCivilInfos from "../etat-civil-infos";
-import { sortDirigeants } from "../helpers";
 import PersonneMoraleInfos from "../personne-morale-infos";
 import RolesInfos from "../roles-infos";
 
@@ -88,14 +87,10 @@ export default function DirigeantsContentProtected({
   };
 
   return (
-    <FullTable
-      body={[...dirigeants.data]
-        .sort(sortDirigeants)
-        .map((dirigeant) => formatDirigeant(dirigeant))}
-      columnWidths={["40%", "36%", "24%"]}
-      head={["Dirigeants", "Rôles", "Action"]}
-      mobileHead={["Dirigeant", "Rôle(s)", "Action"]}
-      verticalAlign="top"
+    <DirigeantsTables
+      dirigeants={dirigeants.data}
+      formatDirigeant={formatDirigeant}
+      isProtected
     />
   );
 }

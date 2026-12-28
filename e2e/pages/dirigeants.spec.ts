@@ -52,7 +52,7 @@ test.describe("Rôles des dirigeants", () => {
         await login(page, context);
       }
       await goto(page, "/entreprise/990000010/dirigeants");
-      const table = page.locator(section).getByRole("table");
+      const table = page.locator(section).getByRole("table").first();
       await expect(table.getByRole("columnheader")).toHaveText([
         "Dirigeants",
         "Rôles",
@@ -75,6 +75,47 @@ test.describe("Rôles des dirigeants", () => {
       ).toHaveText("TRESORIER Démissionnaire depuis le 20 novembre 2023");
     });
   }
+});
+
+test.describe("Catégories de dirigeants", () => {
+  for (const { section, isAgent, commissaires } of [
+    {
+      section: "#dirigeants-section",
+      isAgent: false,
+      commissaires: ["AUDIT TEMOIN"],
+    },
+    {
+      section: "#dirigeants-section-protected",
+      isAgent: true,
+      commissaires: ["BCRH & ASSOCIES", "AUDIT TEMOIN"],
+    },
+  ]) {
+    test(`Should list commissaires aux comptes separately in ${section}`, async ({
+      page,
+      context,
+    }) => {
+      if (isAgent) {
+        await login(page, context);
+      }
+      await goto(page, "/entreprise/990000010/dirigeants");
+      await expect(
+        page.locator(section).getByRole("heading", { level: 3 })
+      ).toHaveText(["Dirigeants et associés", "Commissaires aux comptes"]);
+
+      const tables = page.locator(section).getByRole("table");
+      await expect(tables.first()).not.toContainText("COMMISSAIRE AUX COMPTES");
+      await expect(tables.last().locator("tbody tr")).toContainText(
+        commissaires
+      );
+    });
+  }
+
+  test("Should not display an empty category", async ({ page }) => {
+    await goto(page, "/entreprise/487444697/dirigeants");
+    await expect(
+      page.locator("#dirigeants-section").getByRole("heading", { level: 3 })
+    ).toHaveText(["Dirigeants et associés"]);
+  });
 });
 
 test.describe("Diffusion des dirigeants", () => {

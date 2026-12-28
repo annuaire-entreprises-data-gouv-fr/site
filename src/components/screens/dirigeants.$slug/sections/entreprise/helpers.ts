@@ -10,6 +10,15 @@ export const isDemissionnaire = ({
   roles.length > 0 && roles.every((role) => role.estDemissionnaire);
 
 /**
+ * Commissaires aux comptes have no other role than titulaire or suppléant
+ */
+export const isCommissaireAuxComptes = ({
+  roles,
+}: IEtatCivil | IPersonneMorale): boolean =>
+  roles.length > 0 &&
+  roles.every(({ label }) => label.startsWith("COMMISSAIRE AUX COMPTES"));
+
+/**
  * Remove identical roles and list the ongoing ones first
  */
 export const getRolesToDisplay = (roles: IRole[]): IRole[] => {
