@@ -57,11 +57,15 @@ describe("RolesInfos", () => {
 });
 
 describe("sortDirigeants", () => {
-  it("puts last only the dirigeants who resigned from every role", () => {
+  it("puts protected identities, then fully resigned dirigeants, last", () => {
     const dirigeants = [
       createDirigeant("DEMISSIONNAIRE", [
         createRole("ADMINISTRATEUR", "2024-03-04"),
       ]),
+      {
+        ...createDirigeant("PROTEGE", [createRole("ADMINISTRATEUR")]),
+        isProtected: true,
+      },
       createDirigeant("PRESIDENT", [createRole("PRESIDENT")]),
       createDirigeant("DIRECTEUR", [
         createRole("ADMINISTRATEUR", "2024-03-04"),
@@ -72,6 +76,7 @@ describe("sortDirigeants", () => {
     expect(dirigeants.sort(sortDirigeants).map(({ nom }) => nom)).toEqual([
       "DIRECTEUR",
       "PRESIDENT",
+      "PROTEGE",
       "DEMISSIONNAIRE",
     ]);
   });

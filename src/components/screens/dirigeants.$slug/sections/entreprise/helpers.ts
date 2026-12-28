@@ -29,18 +29,26 @@ export const getRolesToDisplay = (roles: IRole[]): IRole[] => {
   ];
 };
 
+/**
+ * Ongoing dirigeants first, then the ones whose identity is protected, then the
+ * ones who resigned from every role
+ */
+const getDirigeantRank = (dirigeant: IEtatCivil | IPersonneMorale) => {
+  if (isDemissionnaire(dirigeant)) {
+    return 2;
+  }
+  return !isPersonneMorale(dirigeant) && dirigeant.isProtected ? 1 : 0;
+};
+
 export function sortDirigeants(
   a: IEtatCivil | IPersonneMorale,
   b: IEtatCivil | IPersonneMorale
 ): -1 | 1 | 0 {
-  const isDemissionnaireA = isDemissionnaire(a);
-  const isDemissionnaireB = isDemissionnaire(b);
+  const rankA = getDirigeantRank(a);
+  const rankB = getDirigeantRank(b);
 
-  if (isDemissionnaireA && !isDemissionnaireB) {
-    return 1;
-  }
-  if (!isDemissionnaireA && isDemissionnaireB) {
-    return -1;
+  if (rankA !== rankB) {
+    return rankA < rankB ? -1 : 1;
   }
 
   const roleA = getRolesToDisplay(a.roles)[0]?.label;

@@ -9,7 +9,6 @@ import type {
 } from "#/models/rne/types";
 import { isPersonneMorale } from "#/utils/helpers/is-personne-morale";
 import DirigeantIdentite from "../dirigeant-identite";
-import styles from "../dirigeants-table.module.css";
 import DisambiguationTooltip from "../disambiguation-tooltip";
 import EtatCivilInfos from "../etat-civil-infos";
 import { sortDirigeants } from "../helpers";
@@ -94,13 +93,7 @@ export default function DirigeantsContentProtected({
         .sort(sortDirigeants)
         .map((dirigeant) => formatDirigeant(dirigeant))}
       columnWidths={["40%", "36%", "24%"]}
-      head={[
-        "Dirigeants",
-        <span className={styles.rolesHead} key="roles">
-          Rôles
-        </span>,
-        "Action",
-      ]}
+      head={["Dirigeants", "Rôles", "Action"]}
       mobileHead={["Dirigeant", "Rôle(s)", "Action"]}
       verticalAlign="top"
     />
