@@ -4,6 +4,7 @@ import { labelsAndCertificatesSources } from "#/components/badges-section/labels
 import AvisSituationLink from "#/components/justificatifs/avis-situation-link";
 import ExtraitRNELink from "#/components/justificatifs/extrait-rne-link";
 import { Link } from "#/components/link";
+import OpcoCell from "#/components/opco-cell";
 import { Section } from "#/components/section";
 import { CopyPaste } from "#/components/table/copy-paste";
 import { TwoColumnTable } from "#/components/table/simple";
@@ -168,6 +169,14 @@ const EtablissementSection: React.FC<IProps> = ({
               />,
             ],
           ],
+          ...(etablissement.complements.aOpco
+            ? [
+                [
+                  "Opérateur de compétences (OPCO)",
+                  <OpcoCell key="opco" siret={etablissement.siret} />,
+                ],
+              ]
+            : []),
           ["", <br />],
         ]
       : []),
@@ -209,6 +218,9 @@ const EtablissementSection: React.FC<IProps> = ({
           EAdministration.INSEE,
           EAdministration.DGFIP,
           ...labelsAndCertificatesSources(uniteLegale),
+          ...(etablissement.complements.aOpco
+            ? [EAdministration.FRANCE_COMPETENCES]
+            : []),
         ]}
         title={
           usedInEntreprisePage

@@ -32,6 +32,7 @@ export const EAdministration = {
   BANQUE_DE_FRANCE: "banque-de-france",
   CNIL: "cnil",
   CONSEIL_NATIONAL_DES_BARREAUX: "conseil-national-des-barreaux",
+  FRANCE_COMPETENCES: "france-competences",
 } as const;
 export type EAdministration =
   (typeof EAdministration)[keyof typeof EAdministration];

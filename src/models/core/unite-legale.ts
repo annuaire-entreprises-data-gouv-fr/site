@@ -232,11 +232,24 @@ class UniteLegaleBuilder {
       }
     }
 
+    const siegeInsee = uniteLegaleInsee.siege;
+    const siegeRechercheEntreprise = uniteLegaleRechercheEntreprise.siege;
+
     /**
      * Default case, both API answered
      */
     return {
       ...uniteLegaleInsee,
+      siege: {
+        ...siegeInsee,
+        complements: {
+          ...siegeInsee.complements,
+          // Insee does not know about OPCO
+          aOpco:
+            siegeInsee.siret === siegeRechercheEntreprise.siret &&
+            siegeRechercheEntreprise.complements.aOpco,
+        },
+      },
       // The uniteLegale from rechercheEntreprise properly removes sigle for non diffusible personnes morales
       nomComplet: isPersonneMoraleFromNatureJuridique(
         uniteLegaleInsee.natureJuridique

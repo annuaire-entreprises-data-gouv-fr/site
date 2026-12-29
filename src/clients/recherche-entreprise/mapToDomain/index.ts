@@ -173,6 +173,7 @@ export const mapToEtablissement = (
     liste_id_organisme_formation = [],
     liste_rge = [],
     liste_uai = [],
+    a_opco = false,
     statut_diffusion_etablissement,
   } = etablissement;
 
@@ -236,6 +237,7 @@ export const mapToEtablissement = (
       idOrganismeFormation: liste_id_organisme_formation || [],
       idRge: liste_rge || [],
       idUai: liste_uai || [],
+      aOpco: a_opco,
     },
     listeIdcc: (liste_idcc || []).map((idcc) => {
       // as etablissement will undergo a refacto, we prefer a simpler implem with no title

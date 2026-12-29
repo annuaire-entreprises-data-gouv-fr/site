@@ -10,6 +10,7 @@
         "nombre_etablissements": 42,
         "nombre_etablissements_ouverts": 29,
         "siege": {
+          "a_opco": true,
           "activite_principale": "43.21A",
           "activite_principale_naf25": "43.21G",
           "activite_principale_registre_metier": "4321AB",
@@ -96,6 +97,7 @@
         "statut_diffusion": "O",
         "matching_etablissements": [
           {
+            "a_opco": true,
             "activite_principale": "43.21A",
             "activite_principale_naf25": "43.21G",
             "ancien_siege": false,

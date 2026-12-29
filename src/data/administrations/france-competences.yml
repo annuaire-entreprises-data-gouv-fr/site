@@ -1,0 +1,14 @@
+slug: france-competences
+short: France compétences
+long: France compétences
+site: https://www.francecompetences.fr/
+contact: https://www.francecompetences.fr/contactez-nous/
+estServicePublic: true
+dataSources:
+  - label: Table SIRET-OPCO
+    apiSlug: table-siret-opco
+    datagouvLink: https://www.data.gouv.fr/datasets/table-siret-opco
+    data:
+      - label: Opérateur de compétences (OPCO)
+description: |
+  France compétences est l’institution nationale publique chargée du financement, de la régulation, du contrôle et de l’évaluation du système de la formation professionnelle et de l’apprentissage. Elle publie la table de correspondance entre les établissements et leurs opérateurs de compétences (OPCO).

@@ -261,6 +261,7 @@ export const createDefaultUniteLegaleComplements =
   });
 
 export interface IEtablissementComplements {
+  aOpco: boolean;
   // this is used to determined if etablissement belongs to an EI - useful to determinie wether we should use insee
   estEntrepreneurIndividuel: boolean;
   estPersonneMorale: boolean;
@@ -280,6 +281,7 @@ export const createDefaultEtablissementComplements =
     idOrganismeFormation: [],
     idRge: [],
     idUai: [],
+    aOpco: false,
   });
 
 export interface IAssociation extends Omit<IUniteLegale, "association"> {
