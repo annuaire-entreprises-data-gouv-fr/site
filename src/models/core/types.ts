@@ -34,7 +34,6 @@ export interface IEtablissement {
   etatAdministratif: IETATADMINSTRATIF;
   latitude: string;
   libelleActivitePrincipale: string;
-  libelleActivitePrincipaleNaf25: string;
   listeIdcc: { idcc: string; title: string }[];
   longitude: string;
   nic: string;
@@ -73,7 +72,6 @@ export const createDefaultEtablissement = (): IEtablissement => ({
   commune: "",
   activitePrincipale: "",
   libelleActivitePrincipale: "",
-  libelleActivitePrincipaleNaf25: "",
   trancheEffectif: "",
   anneeTrancheEffectif: "",
   latitude: "",
@@ -128,7 +126,6 @@ export interface IUniteLegale extends IEtablissementsList {
   immatriculation: IUniteLegaleImmatriculation | null;
   isNbEtablissementOuvertReliable: boolean;
   libelleActivitePrincipale: string;
-  libelleActivitePrincipaleNaf25: string;
   libelleNatureJuridique: string;
   listeIdcc: { idcc: string; title: string }[];
   natureJuridique: string;
@@ -161,7 +158,6 @@ export const createDefaultUniteLegale = (siren: Siren): IUniteLegale => {
     etablissements: createEtablissementsList([siege]),
     activitePrincipale: "",
     libelleActivitePrincipale: "",
-    libelleActivitePrincipaleNaf25: "",
     dateCreation: "",
     dateFermeture: "",
     dateDerniereMiseAJour: "",

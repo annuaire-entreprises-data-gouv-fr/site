@@ -159,7 +159,6 @@ export const mapToEtablissement = (
     est_siege = false,
     ancien_siege = false,
     nom_commercial = "",
-    activite_principale = "",
     activite_principale_naf25 = "",
     date_creation = "",
     date_debut_activite = "",
@@ -219,12 +218,10 @@ export const mapToEtablissement = (
       siret
     ),
     denomination: nom_commercial,
-    libelleActivitePrincipale:
-      libelleFromCodeNAFWithoutNomenclature(activite_principale),
-    libelleActivitePrincipaleNaf25: libelleFromCodeNAFWithoutNomenclature(
+    libelleActivitePrincipale: libelleFromCodeNAFWithoutNomenclature(
       activite_principale_naf25
     ),
-    activitePrincipale: activite_principale,
+    activitePrincipale: activite_principale_naf25,
     dateCreation: parseDateCreationInsee(date_creation),
     dateDebutActivite: date_debut_activite ?? "",
     dateFermeture: date_fermeture ?? "",

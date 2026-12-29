@@ -183,13 +183,11 @@ const mapEtablissementToDomainObject = (
 
   // get last periode to obtain most recent data
   const {
-    activitePrincipaleEtablissement,
     denominationUsuelleEtablissement,
     enseigne1Etablissement,
     enseigne2Etablissement,
     enseigne3Etablissement,
     etatAdministratifEtablissement,
-    nomenclatureActivitePrincipaleEtablissement,
   } = periodesEtablissement[0];
 
   const enseigne =
@@ -278,15 +276,11 @@ const mapEtablissementToDomainObject = (
     enseigne,
     denomination: denominationUsuelleEtablissement || "",
     dateCreation: parseDateCreationInsee(dateCreationEtablissement),
-    activitePrincipale: activitePrincipaleEtablissement,
+    activitePrincipale: activitePrincipaleNAF25Etablissement,
     libelleActivitePrincipale: libelleFromCodeNAF(
-      activitePrincipaleEtablissement,
-      nomenclatureActivitePrincipaleEtablissement,
-      false
-    ),
-    libelleActivitePrincipaleNaf25: libelleFromCodeNAF(
       activitePrincipaleNAF25Etablissement,
-      "NAF2025"
+      "NAF2025",
+      false
     ),
     dateDerniereMiseAJour: new Date().toISOString(),
     dateMiseAJourInsee: dateDernierTraitementEtablissement,

@@ -291,13 +291,10 @@ const mapToUniteLegale = (result: IResult, pageEtablissements: number) => {
     aAccesEspaceAgent: !!result.admin?.a_acces_espace_agent,
     natureJuridique: nature_juridique || "",
     libelleActivitePrincipale: libelleFromCodeNAFWithoutNomenclature(
-      result.activite_principale,
+      result.activite_principale_naf25,
       false
     ),
-    libelleActivitePrincipaleNaf25: libelleFromCodeNAFWithoutNomenclature(
-      result.activite_principale_naf25
-    ),
-    activitePrincipale: result.activite_principale,
+    activitePrincipale: result.activite_principale_naf25,
     oppositionDiffusionCommerciale: opposition_diffusion_commerciale,
     dirigeants: dirigeants.map(mapToDirigeantModel),
     complements: {
