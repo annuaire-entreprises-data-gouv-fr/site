@@ -43,12 +43,16 @@ const dirigeants: IRNEProxyResponse["dirigeants"] = [
     siren: "990000069",
     natureJuridique: "SAS",
     role: "Administrateur",
+    estDemissionnaire: false,
+    dateDemission: null,
   },
   {
     denomination: "AUDIT TEMOIN",
     siren: "990000077",
     natureJuridique: "SAS",
     role: "Commissaire aux comptes titulaire",
+    estDemissionnaire: false,
+    dateDemission: null,
   },
 ];
 

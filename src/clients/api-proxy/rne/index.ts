@@ -107,8 +107,8 @@ function aggregateDirigeants(
       if (existingDirigeant) {
         existingDirigeant.roles.push({
           label: formatRole(dirigeant.role),
-          dateDemission: null,
-          estDemissionnaire: false,
+          dateDemission: personneMorale.dateDemission,
+          estDemissionnaire: personneMorale.estDemissionnaire,
         });
       } else {
         newDirigeants.push({
@@ -118,8 +118,8 @@ function aggregateDirigeants(
           roles: [
             {
               label: formatRole(personneMorale.role),
-              estDemissionnaire: false,
-              dateDemission: null,
+              dateDemission: personneMorale.dateDemission,
+              estDemissionnaire: personneMorale.estDemissionnaire,
             },
           ],
         });

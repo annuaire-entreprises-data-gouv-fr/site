@@ -7,7 +7,7 @@ import FAQLink from "#/components-ui/faq-link";
 import { EAdministration } from "#/models/administrations/e-administration";
 import type { IAgentInfo } from "#/models/authentication/agent";
 import type { IUniteLegale } from "#/models/core/types";
-import { formatDate } from "#/utils/helpers";
+import { formatDate, pluralize } from "#/utils/helpers";
 
 const formatDateCloture = (DDMM: string) => {
   if (DDMM && DDMM.length === 4) {
@@ -16,12 +16,13 @@ const formatDateCloture = (DDMM: string) => {
   return DDMM;
 };
 
-const toExternalHref = (domain: string) => {
-  if (domain.startsWith("https://") || domain.startsWith("http://")) {
-    return domain;
-  }
-  return `https://${domain}`;
-};
+const NomsDomaineList = ({ nomsDomaine }: { nomsDomaine: string[] }) => (
+  <ul className="no-style">
+    {nomsDomaine.map((nomDomaine) => (
+      <li key={nomDomaine}>{nomDomaine}</li>
+    ))}
+  </ul>
+);
 
 export const UniteLegaleImmatriculationSection = ({
   uniteLegale,
@@ -103,17 +104,13 @@ export const UniteLegaleImmatriculationSection = ({
                       ],
                     ]
                   : []),
-                ...(complements.nomDomaine
+                ...(complements.nomsDomaine.length > 0
                   ? [
                       [
-                        "Nom de domaine",
-                        <a
-                          href={toExternalHref(complements.nomDomaine)}
-                          rel="noopener noreferrer"
-                          target="_blank"
-                        >
-                          {complements.nomDomaine}
-                        </a>,
+                        `Nom${pluralize(complements.nomsDomaine)} de domaine`,
+                        <NomsDomaineList
+                          nomsDomaine={complements.nomsDomaine}
+                        />,
                       ],
                     ]
                   : []),

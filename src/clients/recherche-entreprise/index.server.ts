@@ -214,7 +214,7 @@ const mapToUniteLegale = (result: IResult, pageEtablissements: number) => {
     bilan_ges_renseigne = false,
     a_aide_minimis = false,
     a_aide_ademe = false,
-    nom_domaine = null,
+    noms_de_domaine = [],
   } = complements || {};
 
   const nomComplet = (result.nom_complet || "Nom inconnu").toUpperCase();
@@ -328,7 +328,7 @@ const mapToUniteLegale = (result: IResult, pageEtablissements: number) => {
       aAideADEME: a_aide_ademe,
       estAvocat: est_avocat,
       numeroRnf: numero_rnf,
-      nomDomaine: nom_domaine,
+      nomsDomaine: noms_de_domaine,
     },
     immatriculation: mapToImmatriculation(immatriculation),
     association: {
