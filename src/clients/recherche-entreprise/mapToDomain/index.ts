@@ -2,7 +2,7 @@ import {
   createDefaultEtablissement,
   type IEtablissement,
 } from "#/models/core/types";
-import type { IEtatCivil, IPersonneMorale } from "#/models/rne/types";
+import type { IDirigeants, IEtatCivil } from "#/models/rne/types";
 import {
   extractNicFromSiret,
   extractSirenFromSiret,
@@ -20,6 +20,7 @@ import {
   parseDateCreationInsee,
   statuDiffusionFromStatutDiffusionInsee,
 } from "#/utils/helpers/insee-variables";
+import { isPersonneMorale } from "#/utils/helpers/is-personne-morale";
 import { getCapital } from "#/utils/helpers/rne-variables";
 import type {
   IDirigeant,
@@ -92,38 +93,72 @@ export const mapToSiege = (
   return mapToEtablissement(siege, natureJuridique);
 };
 
-export const mapToDirigeantModel = (
-  dirigeant: IDirigeant
-): IEtatCivil | IPersonneMorale => {
-  const {
-    siren = "",
-    sigle = "",
-    denomination = "",
-    nom = "",
-    qualite = "",
-    date_de_naissance = "",
-    nationalite = "",
-  } = dirigeant;
-  if (dirigeant.siren) {
-    return {
-      siren,
-      denomination: `${denomination}${sigle ? ` (${sigle})` : ""}`,
-      role: formatRole(qualite),
-    } as IPersonneMorale;
-  }
-  const { prenom, prenoms } = formatFirstNames(dirigeant.prenoms, " ");
+export const aggregateDirigeants = (dirigeants: IDirigeant[]): IDirigeants => {
+  const newDirigeants: IDirigeants = [];
 
-  return {
-    sexe: null,
-    nom: formatLastName(nom),
-    prenom,
-    prenoms,
-    role: formatRole(qualite),
-    nationalite,
-    dateNaissancePartial: date_de_naissance,
-    estDemissionnaire: false,
-    dateDemission: null,
-  };
+  for (const dirigeant of dirigeants) {
+    const role = {
+      label: formatRole(dirigeant.qualite),
+      dateDemission: dirigeant.date_demission ?? null,
+      estDemissionnaire: !!dirigeant.date_demission,
+    };
+
+    if (dirigeant.siren || dirigeant.denomination) {
+      const { sigle } = dirigeant;
+      // foreign companies and public bodies may have no siren
+      const siren = dirigeant.siren || "";
+      const denomination = `${dirigeant.denomination || ""}${sigle ? ` (${sigle})` : ""}`;
+
+      const existingDirigeant = newDirigeants.find(
+        (item) =>
+          isPersonneMorale(item) &&
+          item.siren === siren &&
+          (item.siren || item.denomination === denomination)
+      );
+
+      if (existingDirigeant) {
+        existingDirigeant.roles.push(role);
+      } else {
+        newDirigeants.push({
+          siren,
+          denomination,
+          natureJuridique: null,
+          roles: [role],
+        });
+      }
+    } else {
+      const { prenom, prenoms } = formatFirstNames(dirigeant.prenoms, " ");
+      const nom = formatLastName(dirigeant.nom);
+      const dateNaissancePartial = dirigeant.date_de_naissance ?? "";
+
+      const existingDirigeant = newDirigeants.find(
+        (item) =>
+          // masked names ("[PROTÉGÉ]", "[NON-DIFFUSIBLE]") may be different people
+          nom &&
+          !nom.startsWith("[") &&
+          !isPersonneMorale(item) &&
+          item.nom === nom &&
+          item.prenoms === prenoms &&
+          item.dateNaissancePartial === dateNaissancePartial
+      );
+
+      if (existingDirigeant) {
+        existingDirigeant.roles.push(role);
+      } else {
+        newDirigeants.push({
+          sexe: null,
+          nom,
+          prenom,
+          prenoms,
+          roles: [role],
+          nationalite: dirigeant.nationalite ?? "",
+          dateNaissancePartial,
+        });
+      }
+    }
+  }
+
+  return newDirigeants;
 };
 
 export const mapToElusModel = (eluRaw: any): IEtatCivil => {
@@ -135,11 +170,9 @@ export const mapToElusModel = (eluRaw: any): IEtatCivil => {
     nom: formatLastName(nom),
     prenom,
     prenoms,
-    role: fonction,
+    roles: [{ label: fonction, dateDemission: null, estDemissionnaire: false }],
     dateNaissancePartial: annee_de_naissance,
     lieuNaissance: "",
-    estDemissionnaire: false,
-    dateDemission: null,
   };
 };
 

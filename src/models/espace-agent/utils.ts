@@ -9,10 +9,7 @@ import type {
   IDirigeants,
   IDirigeantsMergedIGInpi,
   IEtatCivil,
-  IEtatCivilMergedIGInpi,
   IPersonneMorale,
-  IPersonneMoraleMergedIGInpi,
-  IRole,
 } from "#/models/rne/types";
 import { isPersonneMorale } from "#/utils/helpers/is-personne-morale";
 import { logErrorInSentry } from "#/utils/sentry";
@@ -38,7 +35,8 @@ export function handleApiEntrepriseError(
 
 const createUniqueKey = (dirigeant: IEtatCivil | IPersonneMorale): string => {
   if ("siren" in dirigeant) {
-    return `pm-${dirigeant.siren}`;
+    // foreign companies and public bodies may have no siren
+    return `pm-${dirigeant.siren || dirigeant.denomination}`;
   }
   const prenoms = dirigeant.prenoms || "";
   const nom = dirigeant.nom || "";
@@ -62,86 +60,64 @@ export const mergeDirigeants = ({
   rne: IDirigeants;
   rcs: IDirigeants;
 }): IDirigeantsMergedIGInpi => {
-  const mergeRolesData: Record<string, Record<string, IRole>> = {};
-
-  const dirigeantsRNEResult: (
-    | IEtatCivilMergedIGInpi
-    | IPersonneMoraleMergedIGInpi
-  )[] = [];
-  const dirigeantsRCSResult: (
-    | IEtatCivilMergedIGInpi
-    | IPersonneMoraleMergedIGInpi
-  )[] = [];
-
-  for (const dirigeant of dirigeantsRCS) {
-    const currentDirigeantKey = createUniqueKey(dirigeant);
-    const role = dirigeant.role || "";
-
-    dirigeantsRCSResult.push({
-      ...dirigeant,
-      isInIg: true,
+  const result: IDirigeantsMergedIGInpi = dirigeantsRCS.map((dirigeant) => ({
+    ...dirigeant,
+    isInInpi: false,
+    isInIg: true,
+    roles: dirigeant.roles.map((role) => ({
+      ...role,
       isInInpi: false,
-      roles: [],
-    });
-
-    if (!mergeRolesData[currentDirigeantKey]) {
-      mergeRolesData[currentDirigeantKey] = {};
-    }
-    const foundCleanedRole = mergeRolesData[currentDirigeantKey][role];
-    if (role !== "") {
-      if (foundCleanedRole) {
-        foundCleanedRole.isInIg = true;
-      } else {
-        mergeRolesData[currentDirigeantKey][role] = {
-          label: role,
-          isInInpi: false,
-          isInIg: true,
-        };
-      }
-    }
-  }
+      isInIg: true,
+    })),
+  }));
 
   for (const dirigeant of dirigeantsRNE) {
     const currentDirigeantKey = createUniqueKey(dirigeant);
-    const role = dirigeant.role || "";
 
-    const foundDirigeant = dirigeantsRCSResult.find(
+    const foundDirigeant = result.find(
       (d) => createUniqueKey(d) === currentDirigeantKey
     );
 
     if (foundDirigeant) {
       foundDirigeant.isInInpi = true;
+
       if (!(isPersonneMorale(dirigeant) || isPersonneMorale(foundDirigeant))) {
         foundDirigeant.nom = dirigeant.nom;
+        foundDirigeant.nomUsage = dirigeant.nomUsage;
+      }
+
+      for (const role of dirigeant.roles) {
+        const existingRole = foundDirigeant.roles.find(
+          (item) => item.label === role.label
+        );
+
+        if (existingRole) {
+          if (!existingRole.isInInpi || existingRole.estDemissionnaire) {
+            existingRole.dateDemission = role.dateDemission;
+            existingRole.estDemissionnaire = role.estDemissionnaire;
+          }
+          existingRole.isInInpi = true;
+        } else {
+          foundDirigeant.roles.push({
+            ...role,
+            isInInpi: true,
+            isInIg: false,
+          });
+        }
       }
     } else {
-      dirigeantsRNEResult.push({
+      result.push({
         ...dirigeant,
         isInInpi: true,
         isInIg: false,
-        roles: [],
-      });
-    }
-
-    if (!mergeRolesData[currentDirigeantKey]) {
-      mergeRolesData[currentDirigeantKey] = {};
-    }
-    const foundCleanedRole = mergeRolesData[currentDirigeantKey][role];
-    if (role !== "") {
-      if (foundCleanedRole) {
-        foundCleanedRole.isInInpi = true;
-      } else {
-        mergeRolesData[currentDirigeantKey][role] = {
-          label: role,
+        roles: dirigeant.roles.map((role) => ({
+          ...role,
           isInInpi: true,
           isInIg: false,
-        };
-      }
+        })),
+      });
     }
   }
 
-  return [...dirigeantsRNEResult, ...dirigeantsRCSResult].map((dirigeant) => ({
-    ...dirigeant,
-    roles: Object.values(mergeRolesData[createUniqueKey(dirigeant)]),
-  }));
+  return result;
 };

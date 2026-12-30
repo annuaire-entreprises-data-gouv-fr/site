@@ -29,7 +29,7 @@ import {
 import { httpGet } from "#/utils/network";
 import type { IResult, ISearchResponse } from "./interface";
 import {
-  mapToDirigeantModel,
+  aggregateDirigeants,
   mapToElusModel,
   mapToEtablissement,
   mapToImmatriculation,
@@ -299,7 +299,7 @@ const mapToUniteLegale = (result: IResult, pageEtablissements: number) => {
     ),
     activitePrincipale: result.activite_principale,
     oppositionDiffusionCommerciale: opposition_diffusion_commerciale,
-    dirigeants: dirigeants.map(mapToDirigeantModel),
+    dirigeants: aggregateDirigeants(dirigeants),
     complements: {
       estBio: est_bio,
       estEss: est_ess,

@@ -1,17 +1,13 @@
 import routes from "#/clients/routes";
 import constants from "#/models/constants";
-import type {
-  IDirigeants,
-  IEtatCivil,
-  IObservations,
-  IPersonneMorale,
-} from "#/models/rne/types";
+import type { IDirigeants, IObservations } from "#/models/rne/types";
 import {
   formatFirstNames,
   formatLastName,
   formatRole,
   type Siren,
 } from "#/utils/helpers";
+import { isPersonneMorale } from "#/utils/helpers/is-personne-morale";
 import { clientAPIProxy } from "../client.server";
 import type {
   IRNEEtatCivilProxyResponse,
@@ -86,41 +82,94 @@ const mapToDomainObject = ({
 }: IRNEProxyResponse): {
   observations: IObservations;
   dirigeants: IDirigeants;
-} => {
-  const newDirigeants = dirigeants.map((dirigeant) => {
-    if (!("siren" in dirigeant || "denomination" in dirigeant)) {
+} => ({
+  observations: mapObservationsToDomainObject(observations),
+  dirigeants: aggregateDirigeants(dirigeants),
+});
+
+function aggregateDirigeants(
+  dirigeants: IRNEProxyResponse["dirigeants"]
+): IDirigeants {
+  const newDirigeants: IDirigeants = [];
+
+  for (const dirigeant of dirigeants) {
+    if ("siren" in dirigeant) {
+      const personneMorale = dirigeant as IRNEPersonneMoraleProxyResponse;
+
+      const existingDirigeant = newDirigeants.find(
+        (item) =>
+          isPersonneMorale(item) &&
+          item.siren === personneMorale.siren &&
+          // foreign companies and public bodies may have no siren
+          (item.siren || item.denomination === personneMorale.denomination)
+      );
+
+      if (existingDirigeant) {
+        existingDirigeant.roles.push({
+          label: formatRole(dirigeant.role),
+          dateDemission: null,
+          estDemissionnaire: false,
+        });
+      } else {
+        newDirigeants.push({
+          siren: personneMorale.siren,
+          denomination: personneMorale.denomination,
+          natureJuridique: personneMorale.natureJuridique,
+          roles: [
+            {
+              label: formatRole(personneMorale.role),
+              estDemissionnaire: false,
+              dateDemission: null,
+            },
+          ],
+        });
+      }
+    } else {
       const etatCivil = dirigeant as IRNEEtatCivilProxyResponse;
 
       const { prenom, prenoms } = formatFirstNames(etatCivil.prenom, ", ");
 
-      return {
-        sexe: null,
-        nom: formatLastName(etatCivil.nom),
-        nomUsage: formatLastName(etatCivil.nomUsage),
-        dateNaissance: "",
-        dateNaissancePartial: etatCivil.dateNaissancePartial,
-        prenom,
-        prenoms,
-        role: formatRole(etatCivil.role),
-        estDemissionnaire: etatCivil.estDemissionnaire,
-        dateDemission: etatCivil.dateDemission,
-      } as IEtatCivil;
+      const nom = formatLastName(etatCivil.nom);
+      const nomUsage = formatLastName(etatCivil.nomUsage);
+
+      const existingDirigeant = newDirigeants.find(
+        (item) =>
+          !isPersonneMorale(item) &&
+          item.nom === nom &&
+          item.nomUsage === nomUsage &&
+          item.prenoms === prenoms &&
+          item.dateNaissancePartial === dirigeant.dateNaissancePartial
+      );
+
+      if (existingDirigeant) {
+        existingDirigeant.roles.push({
+          label: formatRole(dirigeant.role),
+          dateDemission: dirigeant.dateDemission,
+          estDemissionnaire: dirigeant.estDemissionnaire,
+        });
+      } else {
+        newDirigeants.push({
+          sexe: null,
+          nom: formatLastName(etatCivil.nom),
+          nomUsage: formatLastName(etatCivil.nomUsage),
+          dateNaissance: "",
+          dateNaissancePartial: etatCivil.dateNaissancePartial,
+          prenom,
+          prenoms,
+          roles: [
+            {
+              label: formatRole(etatCivil.role),
+              dateDemission: etatCivil.dateDemission,
+              estDemissionnaire: etatCivil.estDemissionnaire,
+            },
+          ],
+        });
+      }
     }
-    const personneMorale = dirigeant as IRNEPersonneMoraleProxyResponse;
+  }
 
-    return {
-      siren: personneMorale.siren,
-      denomination: personneMorale.denomination,
-      natureJuridique: personneMorale.natureJuridique,
-      role: formatRole(personneMorale.role),
-    } as IPersonneMorale;
-  });
-
-  return {
-    observations: mapObservationsToDomainObject(observations),
-    dirigeants: newDirigeants,
-  };
-};
+  return newDirigeants;
+}
 
 function mapObservationsToDomainObject(
   observations: IRNEObservationsFallbackProxyResponse

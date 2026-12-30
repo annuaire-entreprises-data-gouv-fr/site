@@ -1,5 +1,4 @@
 import { Link } from "#/components/link";
-import { FullTable } from "#/components/table/full";
 import FAQLink from "#/components-ui/faq-link";
 import { SeePersonPageLink } from "#/components-ui/see-personn-page-link";
 import { useAuth } from "#/contexts/auth.context";
@@ -14,8 +13,11 @@ import type {
   IPersonneMorale,
 } from "#/models/rne/types";
 import { isPersonneMorale } from "#/utils/helpers/is-personne-morale";
+import DirigeantIdentite from "../dirigeant-identite";
+import DirigeantsTables from "../dirigeants-tables";
 import EtatCivilInfos from "../etat-civil-infos";
 import PersonneMoraleInfos from "../personne-morale-infos";
+import RolesInfos from "../roles-infos";
 
 interface IDirigeantContentProps {
   dirigeants: IDirigeantsWithMetadata;
@@ -31,8 +33,10 @@ export default function DirigeantsContent({
   const formatDirigeant = (dirigeant: IEtatCivil | IPersonneMorale) => {
     if (isPersonneMorale(dirigeant)) {
       const infos = [
-        dirigeant.role,
-        <PersonneMoraleInfos dirigeant={dirigeant} />,
+        <DirigeantIdentite dirigeant={dirigeant}>
+          <PersonneMoraleInfos dirigeant={dirigeant} />
+        </DirigeantIdentite>,
+        <RolesInfos roles={dirigeant.roles} />,
       ];
 
       if (dirigeant.siren) {
@@ -56,7 +60,12 @@ export default function DirigeantsContent({
     ) : (
       <EtatCivilInfos dirigeant={dirigeant} />
     );
-    const infos = [dirigeant.role, etatCivilInfos];
+    const infos = [
+      <DirigeantIdentite dirigeant={dirigeant}>
+        {etatCivilInfos}
+      </DirigeantIdentite>,
+      <RolesInfos roles={dirigeant.roles} />,
+    ];
 
     if (!dirigeant.isProtected && dirigeant.dateNaissancePartial) {
       infos.push(
@@ -76,57 +85,9 @@ export default function DirigeantsContent({
   };
 
   return (
-    <FullTable
-      body={dirigeants.data
-        .sort(sortDirigeants)
-        .map((dirigeant) => formatDirigeant(dirigeant))}
-      head={["Role", "Details", "Action"]}
+    <DirigeantsTables
+      dirigeants={dirigeants.data}
+      formatDirigeant={formatDirigeant}
     />
   );
-}
-
-export function sortDirigeants(
-  a: IEtatCivil | IPersonneMorale,
-  b: IEtatCivil | IPersonneMorale
-): -1 | 1 | 0 {
-  const estDemissionnaireA =
-    "estDemissionnaire" in a ? a.estDemissionnaire : false;
-  const estDemissionnaireB =
-    "estDemissionnaire" in b ? b.estDemissionnaire : false;
-
-  if (estDemissionnaireA && !estDemissionnaireB) {
-    return 1;
-  }
-  if (!estDemissionnaireA && estDemissionnaireB) {
-    return -1;
-  }
-
-  const roleA = a.role;
-  const roleB = b.role;
-  if (roleA === roleB) {
-    if (isPersonneMorale(a) && isPersonneMorale(b)) {
-      // same role, sort by denomination
-      return a.denomination < b.denomination ? -1 : 1;
-    }
-    if (!(isPersonneMorale(a) || isPersonneMorale(b))) {
-      // same role, sort by name
-      if (a.nom === b.nom) {
-        if (a.prenoms === b.prenoms) {
-          return 0;
-        }
-        return a.prenoms < b.prenoms ? -1 : 1;
-      }
-      return a.nom < b.nom ? -1 : 1;
-    }
-  }
-  if (roleA == null) {
-    return 1;
-  }
-  if (roleB == null) {
-    return -1;
-  }
-  if (roleA.match(/^[\d]+/) && roleB.match(/^[\d]+/)) {
-    return Number.parseInt(roleA, 10) < Number.parseInt(roleB, 10) ? -1 : 1;
-  }
-  return roleA < roleB ? -1 : 1;
 }

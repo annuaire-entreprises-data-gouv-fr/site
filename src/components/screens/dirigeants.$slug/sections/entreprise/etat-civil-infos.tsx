@@ -18,27 +18,14 @@ export default function EtatCivilInfos({
 
   return (
     <span>
-      <span>
-        {nomComplet}
-        {dirigeant.dateNaissance || dirigeant.dateNaissancePartial
-          ? `, né(e) ${
-              dirigeant.dateNaissance
-                ? `le ${formatDateLong(dirigeant.dateNaissance)}`
-                : `en ${formatDatePartial(dirigeant.dateNaissancePartial)}`
-            }${dirigeant.lieuNaissance ? `, à ${dirigeant.lieuNaissance}` : ""}`
-          : ""}
-      </span>
-      {dirigeant.estDemissionnaire && (
-        <>
-          <br />
-          <i>
-            {dirigeant.dateDemission
-              ? "démissionnaire depuis le " +
-                formatDateLong(dirigeant.dateDemission)
-              : "démissionnaire"}
-          </i>
-        </>
-      )}
+      {nomComplet}
+      {dirigeant.dateNaissance || dirigeant.dateNaissancePartial
+        ? `, né(e) ${
+            dirigeant.dateNaissance
+              ? `le ${formatDateLong(dirigeant.dateNaissance)}`
+              : `en ${formatDatePartial(dirigeant.dateNaissancePartial)}`
+          }${dirigeant.lieuNaissance ? `, à ${dirigeant.lieuNaissance}` : ""}`
+        : ""}
     </span>
   );
 }

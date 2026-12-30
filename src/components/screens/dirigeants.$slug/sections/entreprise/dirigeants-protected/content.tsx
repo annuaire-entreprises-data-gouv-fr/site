@@ -1,5 +1,4 @@
 import { Link } from "#/components/link";
-import { FullTable } from "#/components/table/full";
 import { SeePersonPageLink } from "#/components-ui/see-personn-page-link";
 import type { IUniteLegale } from "#/models/core/types";
 import type {
@@ -8,7 +7,8 @@ import type {
   IPersonneMoraleMergedIGInpi,
 } from "#/models/rne/types";
 import { isPersonneMorale } from "#/utils/helpers/is-personne-morale";
-import { sortDirigeants } from "../dirigeants-open/content";
+import DirigeantIdentite from "../dirigeant-identite";
+import DirigeantsTables from "../dirigeants-tables";
 import DisambiguationTooltip from "../disambiguation-tooltip";
 import EtatCivilInfos from "../etat-civil-infos";
 import PersonneMoraleInfos from "../personne-morale-infos";
@@ -26,13 +26,20 @@ export default function DirigeantsContentProtected({
   const formatDirigeant = (
     dirigeant: IEtatCivilMergedIGInpi | IPersonneMoraleMergedIGInpi
   ) => {
+    const rolesInfos = (
+      <RolesInfos
+        natureJuridique={
+          dirigeant.isInIg && dirigeant.isInInpi
+            ? uniteLegale.natureJuridique
+            : undefined
+        }
+        roles={dirigeant.roles}
+      />
+    );
+
     if (isPersonneMorale(dirigeant)) {
       const infos = [
-        <RolesInfos
-          natureJuridique={uniteLegale.natureJuridique}
-          roles={dirigeant.roles}
-        />,
-        <>
+        <DirigeantIdentite dirigeant={dirigeant}>
           <PersonneMoraleInfos dirigeant={dirigeant} />
           <DisambiguationTooltip
             dataType="dirigeant"
@@ -40,7 +47,8 @@ export default function DirigeantsContentProtected({
             isInInpi={dirigeant.isInInpi}
             natureJuridique={uniteLegale.natureJuridique}
           />
-        </>,
+        </DirigeantIdentite>,
+        rolesInfos,
       ];
 
       if (dirigeant.siren) {
@@ -58,11 +66,7 @@ export default function DirigeantsContentProtected({
       return infos;
     }
     const infos = [
-      <RolesInfos
-        natureJuridique={uniteLegale.natureJuridique}
-        roles={dirigeant.roles}
-      />,
-      <>
+      <DirigeantIdentite dirigeant={dirigeant}>
         <EtatCivilInfos dirigeant={dirigeant} />
         <DisambiguationTooltip
           dataType="dirigeant"
@@ -70,7 +74,8 @@ export default function DirigeantsContentProtected({
           isInInpi={dirigeant.isInInpi}
           natureJuridique={uniteLegale.natureJuridique}
         />
-      </>,
+      </DirigeantIdentite>,
+      rolesInfos,
     ];
 
     if (dirigeant.dateNaissancePartial) {
@@ -82,11 +87,10 @@ export default function DirigeantsContentProtected({
   };
 
   return (
-    <FullTable
-      body={dirigeants.data
-        .sort(sortDirigeants)
-        .map((dirigeant) => formatDirigeant(dirigeant))}
-      head={["Role", "Details", "Action"]}
+    <DirigeantsTables
+      dirigeants={dirigeants.data}
+      formatDirigeant={formatDirigeant}
+      isProtected
     />
   );
 }

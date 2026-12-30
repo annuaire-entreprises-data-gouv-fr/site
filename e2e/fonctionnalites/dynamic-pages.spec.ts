@@ -3,7 +3,9 @@ import { expect, goto, test } from "../support/test";
 test.describe("Dirigeants and élus pages", () => {
   test("Dirigeant page loads", async ({ page }) => {
     await goto(page, "/entreprise/843701079/dirigeants");
-    await expect(page.getByText("Details").first()).toBeVisible();
+    await expect(
+      page.getByRole("columnheader", { name: "Dirigeants" })
+    ).toBeVisible();
     await expect(
       page.getByText("Lionel, Andre BERTRAND").first()
     ).toBeVisible();

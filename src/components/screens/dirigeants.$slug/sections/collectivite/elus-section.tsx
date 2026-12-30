@@ -30,7 +30,7 @@ const ElusSection: React.FC<{ uniteLegale: IUniteLegale }> = ({
     }`;
 
     const infos = [
-      elu.role ?? <NonRenseigne />,
+      elu.roles[0]?.label ?? <NonRenseigne />,
       nomComplet,
       <span>
         {capitalize(formatDatePartial(elu.dateNaissancePartial) ?? "") || (
@@ -73,8 +73,8 @@ const ElusSection: React.FC<{ uniteLegale: IUniteLegale }> = ({
 export default ElusSection;
 
 function sortElus(a: IEtatCivil, b: IEtatCivil): -1 | 1 | 0 {
-  const roleA = a.role;
-  const roleB = b.role;
+  const roleA = a.roles[0]?.label;
+  const roleB = b.roles[0]?.label;
   if (roleA === roleB) {
     // same role, sort by name
     if (a.nom === b.nom) {

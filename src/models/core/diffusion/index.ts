@@ -184,10 +184,8 @@ const isDirigeantProtected = (
 };
 const anonymiseDirigeant = <T extends IEtatCivil>(dirigeant: T): T => ({
   ...dirigeant,
-  dateDemission: null,
   dateNaissance: undefined,
   dateNaissancePartial: undefined,
-  estDemissionnaire: false,
   lieuNaissance: undefined,
   nationalite: undefined,
   isProtected: true,
@@ -195,7 +193,11 @@ const anonymiseDirigeant = <T extends IEtatCivil>(dirigeant: T): T => ({
   nomUsage: "",
   prenom: "",
   prenoms: "",
-  role: dirigeant.role,
+  roles: dirigeant.roles.map(({ label }) => ({
+    label,
+    dateDemission: null,
+    estDemissionnaire: false,
+  })),
   sexe: null,
 });
 /**

@@ -16,6 +16,8 @@
     site: true
   body: |
     Ajout de l’opérateur de compétences (OPCO) dans la fiche des établissements, à partir des données publiées par France compétences.
+    
+    Dans l'onglet « Dirigeants », regroupement des rôles et démissions par dirigeant et affichage à part des commissaires aux comptes.
 - date: 24/12/2026
   target:
     site: true

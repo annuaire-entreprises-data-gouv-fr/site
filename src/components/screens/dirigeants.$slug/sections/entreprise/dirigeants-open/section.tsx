@@ -10,6 +10,7 @@ import { EAdministration } from "#/models/administrations/e-administration";
 import type { IUniteLegale } from "#/models/core/types";
 import { getRneDirigeantsFn } from "#/server-functions/public/data-fetching";
 import { pluralize } from "#/utils/helpers";
+import { isDemissionnaire } from "../helpers";
 import DirigeantsContent from "./content";
 
 interface IProps {
@@ -42,6 +43,7 @@ export default function DirigeantsSection({ uniteLegale }: IProps) {
     >
       {(dirigeants) => {
         const plural = pluralize(dirigeants.data);
+        const demissionnaires = dirigeants.data.filter(isDemissionnaire);
         return (
           <>
             {dirigeants.metadata?.isFallback && <InpiPartiallyDownWarning />}
@@ -55,7 +57,10 @@ export default function DirigeantsSection({ uniteLegale }: IProps) {
               <>
                 <p>
                   Cette entreprise possède {dirigeants.data.length} dirigeant
-                  {plural} enregistré{plural} au{" "}
+                  {plural}
+                  {demissionnaires.length > 0 &&
+                    `, dont ${demissionnaires.length} démissionnaire${pluralize(demissionnaires)},`}{" "}
+                  enregistré{plural} au{" "}
                   <strong>Registre National des Entreprises (RNE)</strong> tenu
                   par l’
                   <INPI />. Pour en savoir plus, vous pouvez consulter{" "}

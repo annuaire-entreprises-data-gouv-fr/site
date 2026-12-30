@@ -20,12 +20,7 @@ export default function PersonneMoraleInfos({
       ) : (
         ""
       )}
-      {dirigeant.natureJuridique && (
-        <>
-          <br />
-          {dirigeant.natureJuridique}
-        </>
-      )}
+      {dirigeant.natureJuridique && `, ${dirigeant.natureJuridique}`}
     </>
   );
 }
