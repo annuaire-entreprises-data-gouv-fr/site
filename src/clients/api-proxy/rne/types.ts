@@ -8,7 +8,9 @@ export interface IRNEEtatCivilProxyResponse {
   role: string;
 }
 export interface IRNEPersonneMoraleProxyResponse {
+  dateDemission: string | null;
   denomination: string;
+  estDemissionnaire: boolean;
   natureJuridique: string;
   role: string;
   siren: string;

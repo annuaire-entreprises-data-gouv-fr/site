@@ -25,6 +25,8 @@ const personneMorale = {
   denomination: "HOLDING TEMOIN",
   natureJuridique: "SAS",
   role: "Administrateur",
+  estDemissionnaire: false,
+  dateDemission: null,
 };
 
 describe("clientRNEImmatriculation dirigeants", () => {
