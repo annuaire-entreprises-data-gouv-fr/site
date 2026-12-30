@@ -75,6 +75,7 @@ export interface IDirigeant {
 }
 
 export interface IEtablissementCore {
+  a_opco: boolean;
   activite_principale: string;
   activite_principale_naf25: string;
   adresse: string;

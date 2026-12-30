@@ -11,6 +11,11 @@
 #   site: true
 
 ---
+- date: 29/12/2026
+  target:
+    site: true
+  body: |
+    Ajout de l’opérateur de compétences (OPCO) dans la fiche des établissements, à partir des données publiées par France compétences.
 - date: 24/12/2026
   target:
     site: true
