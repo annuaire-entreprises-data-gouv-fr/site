@@ -16,6 +16,13 @@ const formatDateCloture = (DDMM: string) => {
   return DDMM;
 };
 
+const toExternalHref = (domain: string) => {
+  if (domain.startsWith("https://") || domain.startsWith("http://")) {
+    return domain;
+  }
+  return `https://${domain}`;
+};
+
 export const UniteLegaleImmatriculationSection = ({
   uniteLegale,
   rneLastModified,
@@ -25,7 +32,7 @@ export const UniteLegaleImmatriculationSection = ({
   rneLastModified: string | null;
   user: IAgentInfo | null;
 }) => {
-  const { immatriculation } = uniteLegale;
+  const { immatriculation, complements } = uniteLegale;
 
   if (!immatriculation) {
     return null;
@@ -93,6 +100,20 @@ export const UniteLegaleImmatriculationSection = ({
                       [
                         "Date de radiation",
                         formatDate(immatriculation?.dateRadiation),
+                      ],
+                    ]
+                  : []),
+                ...(complements.nomDomaine
+                  ? [
+                      [
+                        "Nom de domaine",
+                        <a
+                          href={toExternalHref(complements.nomDomaine)}
+                          rel="noopener noreferrer"
+                          target="_blank"
+                        >
+                          {complements.nomDomaine}
+                        </a>,
                       ],
                     ]
                   : []),
