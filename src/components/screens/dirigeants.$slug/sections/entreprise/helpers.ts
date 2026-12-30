@@ -19,24 +19,12 @@ export const isCommissaireAuxComptes = ({
   roles.every(({ label }) => label.startsWith("COMMISSAIRE AUX COMPTES"));
 
 /**
- * Remove identical roles and list the ongoing ones first
+ * List ongoing roles first
  */
-export const getRolesToDisplay = (roles: IRole[]): IRole[] => {
-  const uniqueRoles = roles.filter(
-    (role, index) =>
-      roles.findIndex(
-        (other) =>
-          other.label === role.label &&
-          other.estDemissionnaire === role.estDemissionnaire &&
-          other.dateDemission === role.dateDemission
-      ) === index
-  );
-
-  return [
-    ...uniqueRoles.filter((role) => !role.estDemissionnaire),
-    ...uniqueRoles.filter((role) => role.estDemissionnaire),
-  ];
-};
+export const getRolesToDisplay = (roles: IRole[]): IRole[] => [
+  ...roles.filter((role) => !role.estDemissionnaire),
+  ...roles.filter((role) => role.estDemissionnaire),
+];
 
 /**
  * Ongoing dirigeants first, then the ones whose identity is protected, then the

@@ -41,14 +41,6 @@ describe("RolesInfos", () => {
     ]);
   });
 
-  it("displays identical roles only once", () => {
-    render(
-      <RolesInfos roles={[createRole("PRESIDENT"), createRole("PRESIDENT")]} />
-    );
-
-    expect(getDisplayedRoles()).toEqual(["PRESIDENT"]);
-  });
-
   it("displays a placeholder when the role is unknown", () => {
     render(<RolesInfos roles={[createRole("")]} />);
 
