@@ -26,6 +26,9 @@ export default function TempIncidentBanner({
   const { isEnabled: isAssociationsAgentIncidentEnabled } = useFeatureFlag(
     "associations_agent_incident_banner_displayed"
   );
+  const { isEnabled: naf2025AnnouncementEnabled } = useFeatureFlag(
+    "naf2025_announcement_banner_displayed"
+  );
 
   const isAssociationsAgentIncidentDisplayed =
     isAssociationsAgentIncidentEnabled && isAgent;
@@ -47,6 +50,14 @@ export default function TempIncidentBanner({
       associationsAgent: `
   🚨 Le service de consultation des documents actes et statuts des associations rencontre actuellement des instabilités.
   Le problème a été signalé à notre fournisseur de données. Nous sommes désolés pour la gêne occasionnée.`,
+      naf2025Announcement: (
+        <span>
+          Passage à la NAF 2025 : la nouvelle nomenclature d'activités de
+          l'Insee entre en vigueur le 1er janvier 2027.
+          <br />À partir du 6 janvier 2027, l'Annuaire des Entreprises affichera
+          uniquement les codes NAF 2025 pour les entreprises en activité.
+        </span>
+      ),
     }),
     []
   );
@@ -57,7 +68,8 @@ export default function TempIncidentBanner({
       isProconnectIncidentEnabled ||
       isPartnersDataIncidentEnabled ||
       isInseeIncidentEnabled ||
-      isAssociationsAgentIncidentDisplayed
+      isAssociationsAgentIncidentDisplayed ||
+      naf2025AnnouncementEnabled
     )
   ) {
     return null;
@@ -73,6 +85,8 @@ export default function TempIncidentBanner({
     message = TEMP_INCIDENT_BANNER.insee;
   } else if (isAssociationsAgentIncidentDisplayed) {
     message = TEMP_INCIDENT_BANNER.associationsAgent;
+  } else if (naf2025AnnouncementEnabled) {
+    message = TEMP_INCIDENT_BANNER.naf2025Announcement;
   }
 
   return (
