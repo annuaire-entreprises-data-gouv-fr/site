@@ -104,16 +104,6 @@ export const UniteLegaleImmatriculationSection = ({
                       ],
                     ]
                   : []),
-                ...(complements.nomsDomaine.length > 0
-                  ? [
-                      [
-                        `Nom${pluralize(complements.nomsDomaine)} de domaine`,
-                        <NomsDomaineList
-                          nomsDomaine={complements.nomsDomaine}
-                        />,
-                      ],
-                    ]
-                  : []),
                 [
                   "Dirigeants",
                   <Link
@@ -137,6 +127,16 @@ export const UniteLegaleImmatriculationSection = ({
                     → Consulter les annonces
                   </Link>,
                 ],
+                ...(complements.nomsDomaine.length > 0
+                  ? [
+                      [
+                        `Nom${pluralize(complements.nomsDomaine)} de domaine`,
+                        <NomsDomaineList
+                          nomsDomaine={complements.nomsDomaine}
+                        />,
+                      ],
+                    ]
+                  : []),
               ]
             : []),
         ]}
