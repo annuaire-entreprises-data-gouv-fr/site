@@ -52,7 +52,7 @@ export default function TempIncidentBanner({
   Le problème a été signalé à notre fournisseur de données. Nous sommes désolés pour la gêne occasionnée.`,
       naf2025Announcement: (
         <span>
-          Passage à la NAF 2025 : la nouvelle nomenclature d'activités de
+          ℹ️ Passage à la NAF 2025 : la nouvelle nomenclature d'activités de
           l'Insee entre en vigueur le 1er janvier 2027.
           <br />À partir du 6 janvier 2027, l'Annuaire des Entreprises affichera
           uniquement les codes NAF 2025 pour les entreprises en activité.
