@@ -88,10 +88,10 @@ export const libelleFromCodeNAFWithoutNomenclature = (
   addCode = true
 ) => {
   for (const nomenclature of [
+    codesNAF2025,
     codesNAFRev2,
     codesNAFRev1,
     codesNAF1993,
-    codesNAF2025,
     codesNAP,
   ]) {
     const label = nomenclature[code];

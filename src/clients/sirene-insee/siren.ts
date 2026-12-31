@@ -158,8 +158,6 @@ const mapToDomainObject = (
   const {
     nicSiegeUniteLegale,
     dateDebut,
-    activitePrincipaleUniteLegale = "",
-    nomenclatureActivitePrincipaleUniteLegale,
     categorieJuridiqueUniteLegale,
     denominationUniteLegale,
     economieSocialeSolidaireUniteLegale,
@@ -176,14 +174,10 @@ const mapToDomainObject = (
     categorieJuridiqueUniteLegale
   );
 
-  const libelleActivitePrincipaleUniteLegale = libelleFromCodeNAF(
-    activitePrincipaleUniteLegale,
-    nomenclatureActivitePrincipaleUniteLegale,
-    false
-  );
   const libelleActivitePrincipaleNaf25UniteLegale = libelleFromCodeNAF(
     activitePrincipaleNAF25UniteLegale,
-    "NAF2025"
+    "NAF2025",
+    false
   );
 
   const siege = createDefaultEtablissement();
@@ -195,7 +189,6 @@ const mapToDomainObject = (
     siege.dateCreation = dateDebut;
     siege.activitePrincipale = "";
     siege.libelleActivitePrincipale = "";
-    siege.libelleActivitePrincipaleNaf25 = "";
     siege.estSiege = true;
     siege.trancheEffectif = "";
   }
@@ -248,9 +241,8 @@ const mapToDomainObject = (
       libelleNatureJuridique: libelleFromCategoriesJuridiques(
         categorieJuridiqueUniteLegale
       ),
-      activitePrincipale: activitePrincipaleUniteLegale,
-      libelleActivitePrincipale: libelleActivitePrincipaleUniteLegale,
-      libelleActivitePrincipaleNaf25: libelleActivitePrincipaleNaf25UniteLegale,
+      activitePrincipale: activitePrincipaleNAF25UniteLegale,
+      libelleActivitePrincipale: libelleActivitePrincipaleNaf25UniteLegale,
       etablissements: createEtablissementsList([siege]),
       dateCreation: parseDateCreationInsee(dateCreationUniteLegale),
       dateDerniereMiseAJour: new Date().toISOString(),
