@@ -27,6 +27,21 @@ export const getRolesToDisplay = (roles: IRole[]): IRole[] => [
 ];
 
 /**
+ * A role is a duplicate when an identical one is listed before it
+ */
+export const isDuplicatedRole = (
+  role: IRole,
+  index: number,
+  roles: IRole[]
+): boolean =>
+  roles.findIndex(
+    (other) =>
+      other.label === role.label &&
+      other.estDemissionnaire === role.estDemissionnaire &&
+      other.dateDemission === role.dateDemission
+  ) < index;
+
+/**
  * Ongoing dirigeants first, then the ones whose identity is protected, then the
  * ones who resigned from every role
  */

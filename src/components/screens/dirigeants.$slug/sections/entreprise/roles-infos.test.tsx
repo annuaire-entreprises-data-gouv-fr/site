@@ -41,6 +41,46 @@ describe("RolesInfos", () => {
     ]);
   });
 
+  it("displays identical roles and flags the repeated ones", () => {
+    render(
+      <RolesInfos
+        roles={[
+          createRole("DIRECTEUR", "2024-03-04"),
+          createRole("PRESIDENT"),
+          createRole("DIRECTEUR", "2024-03-04"),
+          createRole("PRESIDENT"),
+          createRole("PRESIDENT"),
+        ]}
+      />
+    );
+
+    expect(getDisplayedRoles()).toEqual([
+      "PRESIDENT",
+      "PRESIDENT (doublon)",
+      "PRESIDENT (doublon)",
+      "DIRECTEUR Démissionnaire depuis le 4 mars 2024",
+      "DIRECTEUR Démissionnaire depuis le 4 mars 2024 (doublon)",
+    ]);
+  });
+
+  it("does not flag the same role with another resignation status or date", () => {
+    render(
+      <RolesInfos
+        roles={[
+          createRole("PRESIDENT"),
+          createRole("PRESIDENT", "2024-03-04"),
+          createRole("PRESIDENT", "2020-01-15"),
+        ]}
+      />
+    );
+
+    expect(getDisplayedRoles()).toEqual([
+      "PRESIDENT",
+      "PRESIDENT Démissionnaire depuis le 4 mars 2024",
+      "PRESIDENT Démissionnaire depuis le 15 janvier 2020",
+    ]);
+  });
+
   it("displays a placeholder when the role is unknown", () => {
     render(<RolesInfos roles={[createRole("")]} />);
 
