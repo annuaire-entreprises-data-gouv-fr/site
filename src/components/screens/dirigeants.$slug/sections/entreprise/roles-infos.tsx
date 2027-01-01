@@ -4,7 +4,7 @@ import type { IRole } from "#/models/rne/types";
 import { formatDateLong } from "#/utils/helpers";
 import styles from "./dirigeants-table.module.css";
 import DisambiguationTooltip from "./disambiguation-tooltip";
-import { getRolesToDisplay } from "./helpers";
+import { getRolesToDisplay, isDuplicatedRole } from "./helpers";
 
 export default function RolesInfos({
   roles,
@@ -15,7 +15,7 @@ export default function RolesInfos({
 }) {
   return (
     <ul className={styles.roles}>
-      {getRolesToDisplay(roles).map((role, index) => (
+      {getRolesToDisplay(roles).map((role, index, displayedRoles) => (
         <li key={`${role.label}-${index}`}>
           <span
             className={
@@ -33,6 +33,7 @@ export default function RolesInfos({
                   ` depuis le ${formatDateLong(role.dateDemission)}`}
               </>
             )}
+            {isDuplicatedRole(role, index, displayedRoles) && " (doublon)"}
           </span>
           {natureJuridique && (
             <DisambiguationTooltip
